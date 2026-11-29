@@ -46,8 +46,8 @@ function Inner({ userId, name }: { userId: string; name: string }) {
         action={{ label: "Check-in", onClick: () => go("checkin") }}
         chat={tab === "messages"}
       >
-        {tab === "home" ? <Home meId={userId} name={name} go={go} version={version} onCheckIn={() => go("checkin")} /> : null}
-        {tab === "checkin" ? <CheckIn meId={userId} version={version} onBack={() => go("home")} onSaved={() => setVersion((v) => v + 1)} /> : null}
+        {tab === "home" || tab === "checkin" ? <Home meId={userId} name={name} go={go} version={version} onCheckIn={() => go("checkin")} /> : null}
+        {tab === "checkin" ? <CheckIn meId={userId} version={version} onBack={() => go("home")} onChat={() => go("messages")} onSaved={() => setVersion((v) => v + 1)} /> : null}
         {tab === "schedule" ? <Schedule meId={userId} onBack={() => go("home")} /> : null}
         {tab === "messages" ? <Messages meId={userId} onBack={() => go("home")} /> : null}
         {tab === "training" ? <Training meId={userId} view={view} go={go} /> : null}

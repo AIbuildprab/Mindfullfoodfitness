@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { signOut } from "@/lib/auth";
 import { scrollTopSoon } from "@/lib/scroll-top";
 import type { NavItem } from "@/lib/dashboard-nav";
@@ -142,20 +142,50 @@ export function ClientShell({ items, active, onSelect, name, badges, action, hom
   );
 }
 
-export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+export function Sheet({ title, subtitle, onClose, children, wide }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+  const panel = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
+  useEffect(() => {
+    close.current = onClose;
+  });
+
+  // A modal owns the keyboard: focus moves in, Escape closes, the page behind stops scrolling,
+  // and focus goes back to whatever opened it.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panel.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close.current();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+      opener?.focus?.();
+    };
+  }, []);
+
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-[#0B0B0C]/50 p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
-      <button className="absolute inset-0 cursor-default" aria-label="Close" onClick={onClose} />
-      <div className={`relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-6 text-[#0B0B0C] sm:rounded-3xl ${wide ? "max-w-2xl" : "max-w-md"}`}>
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-extrabold">{title}</h2>
-          <button onClick={onClose} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F4EF] text-[#4A463E] hover:bg-[#ECE7DA]">
+      <button className="absolute inset-0 cursor-default" aria-label="Close" tabIndex={-1} onClick={onClose} />
+      <div ref={panel} tabIndex={-1} className={`relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl bg-white text-[#0B0B0C] outline-none sm:rounded-3xl ${wide ? "max-w-2xl" : "max-w-md"}`}>
+        {/* Padding lives on this inner wrapper so a sticky footer can sit flush with the panel's bottom edge. */}
+        <div className="p-6">
+        <div className="mb-5 flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-extrabold">{title}</h2>
+            {subtitle ? <p className="mt-0.5 text-sm text-[#6B665C]">{subtitle}</p> : null}
+          </div>
+          <button onClick={onClose} aria-label="Close" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F6F4EF] text-[#4A463E] hover:bg-[#ECE7DA]">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
         </div>
         {children}
+        </div>
       </div>
     </div>
   );
