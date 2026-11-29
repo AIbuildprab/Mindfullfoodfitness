@@ -1,4 +1,19 @@
-export type Exercise = { name: string; sets: number; reps: string };
+/** Stored as JSON, so every field after `reps` is optional and older workouts keep working. */
+export type Exercise = {
+  name: string;
+  sets: number;
+  reps: string;
+  /** Target load, free text so "60", "BW" and "RPE 8" all work. */
+  weight?: string;
+  rest_sec?: number;
+  /** Coaching cue shown to the client. */
+  note?: string;
+  muscle?: string;
+  /** Set when this exercise is grouped with the one above it. Grouped exercises share the head's set count. */
+  link?: "superset" | "circuit";
+  /** Optional demo video, http(s) only. */
+  video?: string;
+};
 
 export type Details = {
   client_id: string;
@@ -41,7 +56,30 @@ export type Meal = {
 };
 
 export type Food = { id: string; client_id: string; name: string; note: string | null; kind: "recommended" | "limit" };
-export type Checkin = { id: string; client_id: string; day: string; created_at: string; weight_kg: number | null; steps: number | null; sleep_hours: number | null; notes: string | null };
+export type Adherence = "yes" | "mostly" | "no";
+export type Checkin = {
+  id: string;
+  client_id: string;
+  day: string;
+  created_at: string;
+  weight_kg: number | null;
+  steps: number | null;
+  sleep_hours: number | null;
+  notes: string | null;
+  sleep_quality: number | null;
+  energy: number | null;
+  appetite: number | null;
+  digestion: number | null;
+  day_rating: number | null;
+  nutrition_adherence: Adherence | null;
+  training_adherence: Adherence | "rest" | null;
+  adherence_note: string | null;
+  win: string | null;
+  disruption: string | null;
+  support_needed: string | null;
+  question: string | null;
+  reviewed_at: string | null;
+};
 export type Habit = { id: string; client_id: string; label: string; sort: number; active: boolean };
 export type Measurement = { id: string; client_id: string; day: string; waist_cm: number | null; chest_cm: number | null; hips_cm: number | null; arm_cm: number | null; thigh_cm: number | null };
 export type Photo = { id: string; client_id: string; day: string; view: "front" | "side" | "back"; path: string };

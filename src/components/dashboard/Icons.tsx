@@ -1,6 +1,9 @@
 import type { NavIcon } from "@/lib/dashboard-nav";
 
 const paths: Record<NavIcon, string> = {
+  today: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8",
+  library: "M5 8.5 12 5l7 3.5-7 3.5zM5 12l7 3.5 7-3.5M5 15.5 12 19l7-3.5",
+  inbox: "M4 13l2.5-7h11L20 13v5H4zM4 13h5l1 2h4l1-2h5",
   home: "M3 11 12 4l9 7M5 10v10h14V10",
   schedule: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   messages: "M4 5h16v11H9l-5 4z",

@@ -82,7 +82,7 @@ export function FloatingTabBar({
                   if (e.detail === 0) onSelect(i.id);
                 }}
                 aria-current={active === i.id ? "page" : undefined}
-                className={`relative z-10 flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold outline-offset-[-2px] transition-colors duration-200 ${
+                className={`relative z-10 flex h-14 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold outline-offset-[-2px] transition-colors duration-200 ${
                   on ? "text-[#E4D18B]" : "text-white/65"
                 }`}
               >
@@ -94,7 +94,7 @@ export function FloatingTabBar({
                     </span>
                   ) : null}
                 </span>
-                {i.short}
+                {i.label}
               </button>
             );
           })}

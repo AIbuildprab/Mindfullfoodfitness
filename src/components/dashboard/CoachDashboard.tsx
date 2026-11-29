@@ -6,18 +6,21 @@ import { coachNav, coachViewIds } from "@/lib/dashboard-nav";
 import { useUnread } from "@/lib/data/hooks";
 import { ClientShell } from "./ClientShell";
 import { Clients } from "./coach/Clients";
-import { Inbox, InviteSheet, Library, Schedule, TrainingLog } from "./coach/Other";
+import { Inbox, InviteSheet, LibraryPage, Schedule, TrainingLog } from "./coach/Other";
 import { Overview, type Nav } from "./coach/Overview";
 
 type Route = { view: string; client: string; section: string };
 
 function Inner({ userId, name }: { userId: string; name: string }) {
   const params = useSearchParams();
-  const v = params.get("view") ?? "overview";
+  const raw = params.get("view") ?? "overview";
+  // Old links to the two template libraries now open the combined Library.
+  const legacy = raw === "nutrition" || raw === "workouts";
+  const v = legacy ? "library" : raw;
   const [route, setRoute] = useState<Route>({
     view: coachViewIds.includes(v) ? v : "overview",
     client: params.get("client") ?? "",
-    section: params.get("section") ?? "overview",
+    section: legacy ? raw : (params.get("section") ?? "overview"),
   });
   const [invite, setInvite] = useState(false);
   const unread = useUnread(userId, true);
@@ -28,7 +31,7 @@ function Inner({ userId, name }: { userId: string; name: string }) {
     const view = q.view ?? "overview";
     if (view !== "overview") sp.set("view", view);
     if (q.client && (view === "clients" || view === "messages")) sp.set("client", q.client);
-    if (q.section && view === "clients") sp.set("section", q.section);
+    if (q.section && (view === "clients" || view === "library")) sp.set("section", q.section);
     const qs = sp.toString();
     window.history.replaceState(null, "", qs ? `/coach?${qs}` : "/coach");
     setRoute({ view, client: view === "clients" || view === "messages" ? (q.client ?? "") : "", section: q.section ?? "overview" });
@@ -54,8 +57,7 @@ function Inner({ userId, name }: { userId: string; name: string }) {
         {view === "schedule" ? <Schedule /> : null}
         {view === "messages" ? <Inbox meId={userId} clientId={client} nav={nav} /> : null}
         {view === "clients" ? <Clients clientId={client} section={section} nav={nav} /> : null}
-        {view === "nutrition" ? <Library kind="nutrition" /> : null}
-        {view === "workouts" ? <Library kind="workouts" /> : null}
+        {view === "library" ? <LibraryPage kind={section === "nutrition" ? "nutrition" : "workouts"} onKind={(k) => nav({ view: "library", section: k })} /> : null}
         {view === "training-log" ? <TrainingLog nav={nav} /> : null}
       </ClientShell>
       {invite ? <InviteSheet onClose={() => setInvite(false)} /> : null}

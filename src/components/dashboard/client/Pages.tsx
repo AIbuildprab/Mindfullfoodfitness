@@ -5,14 +5,14 @@ import { addDays, dateOf, dayLong, iso, timeOf, today } from "@/lib/data/dates";
 import { db, must, useQuery } from "@/lib/data/hooks";
 import type { Checkin, Details, Food, Measurement, Meal, NutritionPlan, Photo, Session, Workout, WorkoutLog } from "@/lib/data/types";
 import { Thread } from "../Thread";
-import { card, EmptyCard, ErrorNote, H, linkBtn, Loading, PageHead, primaryBtn, Select, softBtn, Tabs, WeightLine } from "../light";
+import { BackIcon, card, EmptyCard, ErrorNote, H, linkBtn, Loading, PageHead, primaryBtn, Select, softBtn, Tabs, WeightLine } from "../light";
 import { Macros, sumMeals, CalorieRing } from "./Home";
 import { MealSheet, MeasurementSheet, WorkoutSheet } from "./Sheets";
 
 type Go = (tab: string, view?: string) => void;
 
 /* ------------------------------------------------------------ schedule */
-export function Schedule({ meId }: { meId: string }) {
+export function Schedule({ meId, onBack }: { meId: string; onBack: () => void }) {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const q = useQuery(async () => {
@@ -44,6 +44,7 @@ export function Schedule({ meId }: { meId: string }) {
 
   return (
     <>
+      <button onClick={onBack} className="mb-3 inline-flex h-9 items-center gap-1 rounded-full pr-3 text-sm font-bold text-[#4A463E] hover:text-[#0B0B0C]"><BackIcon />Today</button>
       <PageHead title="Book a session" sub="Pick a time from Paul’s availability." />
       {err ? <div className="mb-4"><ErrorNote message={err} /></div> : null}
       {q.error ? <ErrorNote message={q.error} onRetry={q.reload} /> : null}
@@ -156,7 +157,7 @@ export function Training({ meId, view, go }: { meId: string; view: string; go: G
           ))}
         </ul>
       )}
-      {workout ? <WorkoutSheet meId={meId} workout={workout} onClose={() => setWorkout(null)} onSaved={() => { plan.reload(); logs.reload(); }} /> : null}
+      {workout ? <WorkoutSheet meId={meId} workout={workout} history={logs.data ?? []} onClose={() => setWorkout(null)} onSaved={() => { plan.reload(); logs.reload(); }} /> : null}
     </>
   );
 }

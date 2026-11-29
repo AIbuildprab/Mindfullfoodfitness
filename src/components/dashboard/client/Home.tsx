@@ -265,7 +265,7 @@ export function Home({ meId, name, go, version, onCheckIn }: { meId: string; nam
               </div>
             )}
             <div className="mt-6"><Macros meals={meals.data ?? []} d={d} /></div>
-            <button onClick={onCheckIn} disabled={checkedToday} className={`${softBtn} mt-6 w-full`}>{checkedToday ? "Checked in today" : "Log today’s check-in"}</button>
+            <button onClick={onCheckIn} className={`${softBtn} mt-6 w-full`}>{checkedToday ? "Checked in today. Edit" : "Log today’s check-in"}</button>
           </section>
 
           <section className={card} aria-label="Message from Paul">

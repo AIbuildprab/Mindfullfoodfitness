@@ -15,18 +15,20 @@ export function Overview({ nav, invite, name }: { nav: Nav; invite: () => void; 
     const s = db();
     const start = new Date(); start.setHours(0, 0, 0, 0);
     const end = new Date(start); end.setDate(end.getDate() + 1);
-    const [checkins, workouts, unread, sessions, requested] = await Promise.all([
+    const [checkins, workouts, unread, sessions, requested, replies] = await Promise.all([
       s.from("checkins").select("client_id, day").gte("day", addDays(t, -6)),
       s.from("workouts").select("client_id").gte("scheduled_on", t),
       s.from("messages").select("client_id").is("read_at", null),
       s.from("sessions").select("*").gte("starts_at", start.toISOString()).lt("starts_at", end.toISOString()).neq("status", "cancelled").order("starts_at"),
       s.from("sessions").select("id", { count: "exact", head: true }).eq("status", "requested"),
+      s.from("checkins").select("client_id").is("reviewed_at", null).gte("day", addDays(t, -28)).or("question.not.is.null,support_needed.not.is.null"),
     ]);
     const unreadRows = must(unread) as { client_id: string }[];
     return {
       checkins: must(checkins) as { client_id: string; day: string }[],
       planned: new Set((must(workouts) as { client_id: string }[]).map((w) => w.client_id)),
       unread: unreadRows,
+      replies: must(replies) as { client_id: string }[],
       today: must(sessions) as Session[],
       requested: requested.count ?? 0,
     };
@@ -43,6 +45,8 @@ export function Overview({ nav, invite, name }: { nav: Nav; invite: () => void; 
     const flags: string[] = [];
     if (!new_ && !last3) flags.push("No check-in in 3 days");
     if (s && !s.planned.has(c.id)) flags.push("No upcoming workouts assigned");
+    const asks = (s?.replies ?? []).filter((x) => x.client_id === c.id).length;
+    if (asks) flags.push(`${asks} check-in${asks > 1 ? "s" : ""} to reply to`);
     const msgs = (s?.unread ?? []).filter((m) => m.client_id === c.id).length;
     if (msgs) flags.push(`${msgs} unread message${msgs > 1 ? "s" : ""}`);
     return { c, days: days.size, flags };
@@ -125,7 +129,7 @@ export function Overview({ nav, invite, name }: { nav: Nav; invite: () => void; 
 
         <div className="space-y-6">
           <section className={card} aria-label="Today">
-            <H right={<button onClick={() => nav({ view: "schedule" })} className={linkBtn}>Schedule</button>}>Today</H>
+            <H right={<button onClick={() => nav({ view: "schedule" })} className={linkBtn}>Calendar</button>}>Today</H>
             {stats.loading ? <Loading /> : (s?.today ?? []).length === 0 ? (
               <p className="text-[15px] text-[#6B665C]">Nothing in the diary today.</p>
             ) : (

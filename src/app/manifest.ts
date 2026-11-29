@@ -23,7 +23,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Daily check-in", short_name: "Check-in", url: "/dashboard?checkin=1&source=shortcut", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Daily check-in", short_name: "Check-in", url: "/dashboard?tab=checkin&source=shortcut", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Message Paul", short_name: "Messages", url: "/dashboard?tab=messages&source=shortcut", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Today's training", short_name: "Training", url: "/dashboard?tab=training&source=shortcut", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
       { name: "Book a session", short_name: "Book", url: "/dashboard?tab=schedule&source=shortcut", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },

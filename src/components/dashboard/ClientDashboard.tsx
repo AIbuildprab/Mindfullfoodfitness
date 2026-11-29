@@ -7,18 +7,18 @@ import { clientNav, clientTabIds } from "@/lib/dashboard-nav";
 import { ClientShell } from "./ClientShell";
 import { Home } from "./client/Home";
 import { Messages, Nutrition, Progress, Schedule, Training } from "./client/Pages";
-import { CheckInSheet } from "./client/Sheets";
+import { CheckIn } from "./client/CheckIn";
 
 type Route = { tab: string; view: string };
 
 function Inner({ userId, name }: { userId: string; name: string }) {
   const params = useSearchParams();
-  const initialTab = params.get("tab") ?? "home";
+  // `?checkin=1` is the PWA shortcut and older links.
+  const initialTab = params.get("checkin") === "1" ? "checkin" : (params.get("tab") ?? "home");
   const [route, setRoute] = useState<Route>({
     tab: clientTabIds.includes(initialTab) ? initialTab : "home",
     view: params.get("view") ?? "",
   });
-  const [checkIn, setCheckIn] = useState(params.get("checkin") === "1");
   const [version, setVersion] = useState(0);
   const unread = useUnread(userId, false);
 
@@ -39,21 +39,21 @@ function Inner({ userId, name }: { userId: string; name: string }) {
     <>
       <ClientShell
         items={clientNav}
-        active={tab}
+        active={tab === "schedule" || tab === "checkin" ? "home" : tab}
         onSelect={(t) => go(t)}
         name={name}
         badges={{ messages: unread }}
-        action={{ label: "Check-in", onClick: () => setCheckIn(true) }}
+        action={{ label: "Check-in", onClick: () => go("checkin") }}
         chat={tab === "messages"}
       >
-        {tab === "home" ? <Home meId={userId} name={name} go={go} version={version} onCheckIn={() => setCheckIn(true)} /> : null}
-        {tab === "schedule" ? <Schedule meId={userId} /> : null}
+        {tab === "home" ? <Home meId={userId} name={name} go={go} version={version} onCheckIn={() => go("checkin")} /> : null}
+        {tab === "checkin" ? <CheckIn meId={userId} version={version} onBack={() => go("home")} onSaved={() => setVersion((v) => v + 1)} /> : null}
+        {tab === "schedule" ? <Schedule meId={userId} onBack={() => go("home")} /> : null}
         {tab === "messages" ? <Messages meId={userId} onBack={() => go("home")} /> : null}
         {tab === "training" ? <Training meId={userId} view={view} go={go} /> : null}
         {tab === "nutrition" ? <Nutrition meId={userId} view={view} go={go} /> : null}
         {tab === "progress" ? <Progress meId={userId} version={version} /> : null}
       </ClientShell>
-      {checkIn ? <CheckInSheet meId={userId} onClose={() => setCheckIn(false)} onSaved={() => setVersion((v) => v + 1)} /> : null}
     </>
   );
 }

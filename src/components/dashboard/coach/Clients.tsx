@@ -2,12 +2,14 @@
 
 import { useRef, useState } from "react";
 import { addDays, ago, dayLong, today, weeksSince } from "@/lib/data/dates";
+import { estimateMinutes } from "@/lib/data/exercises";
 import { db, must, useQuery } from "@/lib/data/hooks";
 import {
   fullName,
   type Checkin,
   type ClientRow,
   type Details,
+  type Exercise,
   type Food,
   type Meal,
   type Measurement,
@@ -34,8 +36,10 @@ import {
   Select,
   WeightLine,
 } from "../light";
+import { CheckinsPanel } from "./CheckinsPanel";
 import type { Nav } from "./Overview";
-import { exercisesToText, parseExercises, useClients } from "./shared";
+import { exerciseLine, normalizeExercises, useClients } from "./shared";
+import { WorkoutBuilder } from "./WorkoutBuilder";
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -355,14 +359,17 @@ function NutritionSection({ c, reloadClients }: { c: ClientRow; reloadClients: (
   );
 }
 
-export function AssignWorkoutSheet({ clientId, template, onClose, onSaved }: { clientId: string; template?: WorkoutTemplate; onClose: () => void; onSaved: () => void }) {
+export function AssignWorkoutSheet({ clientId, template, workout, duplicate, onClose, onSaved }: { clientId: string; template?: WorkoutTemplate; workout?: Workout; duplicate?: boolean; onClose: () => void; onSaved: () => void }) {
+  const editing = !!workout && !duplicate;
+  const seed = workout ?? template;
   const tpls = useQuery(async () => must(await db().from("workout_templates").select("*").order("name")) as WorkoutTemplate[], []);
   const [tid, setTid] = useState(template?.id ?? "");
-  const [name, setName] = useState(template?.name ?? "");
-  const [date, setDate] = useState(today());
-  const [dur, setDur] = useState(template?.duration_min ? String(template.duration_min) : "");
-  const [notes, setNotes] = useState("");
-  const [ex, setEx] = useState(template ? exercisesToText(template.exercises) : "");
+  const [name, setName] = useState(seed?.name ?? "");
+  const [date, setDate] = useState(editing && workout ? workout.scheduled_on : today());
+  const [dur, setDur] = useState(seed?.duration_min ? String(seed.duration_min) : "");
+  const [notes, setNotes] = useState(workout?.notes ?? template?.description ?? "");
+  const [ex, setEx] = useState<Exercise[]>(seed?.exercises ?? []);
+  const [saveTpl, setSaveTpl] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -372,17 +379,26 @@ export function AssignWorkoutSheet({ clientId, template, onClose, onSaved }: { c
     if (t) {
       setName(t.name);
       setDur(t.duration_min ? String(t.duration_min) : "");
-      setEx(exercisesToText(t.exercises));
+      setEx(t.exercises);
+      setNotes(t.description ?? "");
     }
   }
 
   return (
-    <Sheet title="Assign workout" onClose={onClose}>
+    <Sheet title={editing ? "Edit workout" : duplicate ? "Duplicate workout" : "Assign workout"} onClose={onClose} wide>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
-          const r = await db().from("workouts").insert({ client_id: clientId, scheduled_on: date, name: name.trim(), notes: notes.trim() || null, duration_min: num(dur), exercises: parseExercises(ex) });
+          setErr(null);
+          const exercises = normalizeExercises(ex);
+          const row = { scheduled_on: date, name: name.trim(), notes: notes.trim() || null, duration_min: num(dur) ?? (exercises.length ? estimateMinutes(exercises) : null), exercises };
+          const r = editing && workout
+            ? await db().from("workouts").update(row).eq("id", workout.id)
+            : await db().from("workouts").insert({ client_id: clientId, ...row });
+          if (!r.error && saveTpl && !editing) {
+            await db().from("workout_templates").insert({ name: row.name, description: null, duration_min: row.duration_min, exercises });
+          }
           setBusy(false);
           if (r.error) return setErr("Workout did not save.");
           onSaved();
@@ -390,7 +406,7 @@ export function AssignWorkoutSheet({ clientId, template, onClose, onSaved }: { c
         }}
         className="space-y-4"
       >
-        {!template && (tpls.data ?? []).length ? (
+        {!seed && (tpls.data ?? []).length ? (
           <Select label="Start from a template" value={tid} onChange={(e) => pick(e.target.value)}>
             <option value="">Blank workout</option>
             {tpls.data!.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
@@ -399,24 +415,34 @@ export function AssignWorkoutSheet({ clientId, template, onClose, onSaved }: { c
         <Field label="Name" required value={name} onChange={(e) => setName(e.target.value)} />
         <div className="grid grid-cols-2 gap-3">
           <Field label="Date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
-          <Field label="Minutes" inputMode="numeric" value={dur} onChange={(e) => setDur(e.target.value)} />
+          <Field label="Minutes" inputMode="numeric" placeholder={ex.length ? `About ${estimateMinutes(ex)}` : undefined} value={dur} onChange={(e) => setDur(e.target.value)} />
         </div>
-        <label className="block text-sm font-bold text-[#4A463E]">Exercises, one per line
-          <textarea value={ex} onChange={(e) => setEx(e.target.value)} rows={5} placeholder={"Back squat 4x6\nRomanian deadlift 3x8"} className="mt-1.5 w-full rounded-xl border border-[#D9D3C3] bg-[#FBFAF6] px-4 py-3 text-base font-normal outline-none placeholder:text-[#8A8577] focus:border-[#86712F]" />
+        <div>
+          <p className="mb-2 text-sm font-bold text-[#4A463E]">Exercises</p>
+          <WorkoutBuilder value={ex} onChange={setEx} />
+        </div>
+        <label className="block text-sm font-bold text-[#4A463E]">Note for the client (optional)
+          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="mt-1.5 w-full rounded-xl border border-[#D9D3C3] bg-[#FBFAF6] px-4 py-3 text-base font-normal outline-none focus:border-[#86712F]" />
         </label>
-        <Field label="Note for the client (optional)" value={notes} onChange={(e) => setNotes(e.target.value)} />
+        {!editing ? (
+          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold text-[#4A463E]">
+            <input type="checkbox" checked={saveTpl} onChange={(e) => setSaveTpl(e.target.checked)} className="h-5 w-5 accent-[#0B0B0C]" />
+            Also save to my workout library
+          </label>
+        ) : null}
         {err ? <ErrorNote message={err} /> : null}
-        <button className={`${primaryBtn} w-full`} disabled={busy || !name.trim()}>{busy ? "Saving" : "Assign workout"}</button>
+        <button className={`${primaryBtn} w-full`} disabled={busy || !name.trim()}>{busy ? "Saving" : editing ? "Save changes" : "Assign workout"}</button>
       </form>
     </Sheet>
   );
 }
 
 function WorkoutsSection({ c }: { c: ClientRow }) {
-  const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState<{ workout?: Workout; duplicate?: boolean } | null>(null);
   const plan = useQuery(async () => must(await db().from("workouts").select("*").eq("client_id", c.id).order("scheduled_on", { ascending: false }).limit(30)) as Workout[], [c.id]);
   const logs = useQuery(async () => must(await db().from("workout_logs").select("*").eq("client_id", c.id).order("logged_on", { ascending: false }).limit(20)) as WorkoutLog[], [c.id]);
   const names = new Map((plan.data ?? []).map((w) => [w.id, w.name]));
+  const [openId, setOpenId] = useState<string | null>(null);
 
   async function remove(id: string) {
     await db().from("workouts").delete().eq("id", id);
@@ -426,13 +452,29 @@ function WorkoutsSection({ c }: { c: ClientRow }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <section className={card}>
-        <H right={<button onClick={() => setOpen(true)} className={linkBtn}>Assign</button>}>Assigned workouts</H>
+        <H right={<button onClick={() => setSheet({})} className={linkBtn}>Assign</button>}>Assigned workouts</H>
         {plan.loading ? <Loading /> : (plan.data ?? []).length === 0 ? <p className="text-[15px] text-[#6B665C]">No workouts assigned yet.</p> : (
           <ul className="divide-y divide-[#EFEBDF]">
             {plan.data!.map((w) => (
-              <li key={w.id} className="flex items-center justify-between gap-3 py-3">
-                <div><p className="text-[15px] font-bold">{w.name}</p><p className="text-sm text-[#6B665C]">{dayLong(w.scheduled_on)}{w.completed_at ? " · Done" : ""}</p></div>
-                {!w.completed_at ? <button onClick={() => remove(w.id)} className={linkBtn}>Remove</button> : null}
+              <li key={w.id} className="py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <button onClick={() => setOpenId(openId === w.id ? null : w.id)} aria-expanded={openId === w.id} className="min-w-0 text-left">
+                    <p className="text-[15px] font-bold">{w.name}</p>
+                    <p className="text-sm text-[#6B665C]">{dayLong(w.scheduled_on)} · {w.exercises.length} exercises{w.completed_at ? " · Done" : ""}</p>
+                  </button>
+                  <span className="flex shrink-0 gap-3">
+                    <button onClick={() => setSheet({ workout: w })} className={linkBtn}>Edit</button>
+                    <button onClick={() => setSheet({ workout: w, duplicate: true })} className={linkBtn}>Copy</button>
+                    {!w.completed_at ? <button onClick={() => remove(w.id)} className={linkBtn}>Remove</button> : null}
+                  </span>
+                </div>
+                {openId === w.id ? (
+                  <ul className="mt-2 space-y-1.5 rounded-2xl bg-[#F6F4EF] p-3 text-sm">
+                    {w.exercises.length === 0 ? <li className="text-[#6B665C]">No exercises.</li> : w.exercises.map((e, i) => (
+                      <li key={i} className="flex justify-between gap-3"><span className="font-semibold">{e.link ? "↳ " : ""}{e.name}</span><span className="tabular-nums text-[#6B665C]">{exerciseLine(e)}</span></li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -456,28 +498,8 @@ function WorkoutsSection({ c }: { c: ClientRow }) {
           </ul>
         )}
       </section>
-      {open ? <AssignWorkoutSheet clientId={c.id} onClose={() => setOpen(false)} onSaved={plan.reload} /> : null}
+      {sheet ? <AssignWorkoutSheet clientId={c.id} workout={sheet.workout} duplicate={sheet.duplicate} onClose={() => setSheet(null)} onSaved={plan.reload} /> : null}
     </div>
-  );
-}
-
-function CheckinsSection({ c }: { c: ClientRow }) {
-  const q = useQuery(async () => must(await db().from("checkins").select("*").eq("client_id", c.id).order("day", { ascending: false }).limit(30)) as Checkin[], [c.id]);
-  if (q.loading) return <div className={card}><Loading rows={4} /></div>;
-  if (q.error) return <ErrorNote message={q.error} onRetry={q.reload} />;
-  if (!q.data?.length) return <EmptyCard title="No check-ins yet" text={`${c.first_name ?? "They"} has not logged a check-in.`} />;
-  return (
-    <section className={card}>
-      <ul className="divide-y divide-[#EFEBDF]">
-        {q.data.map((x) => (
-          <li key={x.id} className="py-3">
-            <p className="text-[15px] font-bold">{dayLong(x.day)}</p>
-            <p className="text-sm tabular-nums text-[#6B665C]">{[x.weight_kg !== null && `${x.weight_kg} kg`, x.steps !== null && `${x.steps.toLocaleString("en-GB")} steps`, x.sleep_hours !== null && `${x.sleep_hours} h sleep`].filter(Boolean).join(" · ") || "No numbers"}</p>
-            {x.notes ? <p className="mt-1 text-[15px]">{x.notes}</p> : null}
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
 
@@ -542,7 +564,7 @@ function Workspace({ c, section, nav, reload }: { c: ClientRow; section: string;
       {section === "progress" ? <ProgressSection c={c} /> : null}
       {section === "nutrition" ? <NutritionSection c={c} reloadClients={reload} /> : null}
       {section === "workouts" ? <WorkoutsSection c={c} /> : null}
-      {section === "check-ins" ? <CheckinsSection c={c} /> : null}
+      {section === "check-ins" ? <CheckinsPanel c={c} /> : null}
       {section === "account" ? <AccountSection c={c} reload={reload} /> : null}
     </div>
   );

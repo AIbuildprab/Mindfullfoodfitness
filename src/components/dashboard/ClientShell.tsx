@@ -79,7 +79,7 @@ export function ClientShell({ items, active, onSelect, name, badges, action, hom
         <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center gap-3 px-4 sm:px-6 lg:gap-6">
           <Link href={homeHref} aria-label="Home" className="flex h-10 shrink-0 items-center">
             <Image
-              src="/brand/Logo_Outlined.png"
+              src="/brand/Logo_Dashboard_v3.png"
               alt="Mindfull Food Fitness"
               width={160}
               height={41}
@@ -142,11 +142,11 @@ export function ClientShell({ items, active, onSelect, name, badges, action, hom
   );
 }
 
-export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Sheet({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-[#0B0B0C]/50 p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={title}>
       <button className="absolute inset-0 cursor-default" aria-label="Close" onClick={onClose} />
-      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-6 text-[#0B0B0C] sm:rounded-3xl">
+      <div className={`relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-6 text-[#0B0B0C] sm:rounded-3xl ${wide ? "max-w-2xl" : "max-w-md"}`}>
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-xl font-extrabold">{title}</h2>
           <button onClick={onClose} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F6F4EF] text-[#4A463E] hover:bg-[#ECE7DA]">

@@ -5,7 +5,7 @@
 // - Page navigations: network first, branded offline page if the network is down.
 //   HTML is NEVER cached, so signed-in pages (dashboard, coach, account) are never stored.
 // - Everything else (API routes, auth, Supabase, anything cross-origin): untouched, straight to network.
-const VERSION = "mff-v2";
+const VERSION = "mff-v5";
 const STATIC = `${VERSION}-static`;
 const IMAGES = `${VERSION}-images`;
 const OFFLINE_URL = "/offline.html";
@@ -15,7 +15,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(STATIC)
-      .then((c) => c.addAll([OFFLINE_URL, "/icons/icon-192.png", "/brand/Logo_Outlined.png"])),
+      .then((c) => c.addAll([OFFLINE_URL, "/icons/icon-192.png", "/brand/Logo_Dashboard_v3.png"])),
   );
   // A new worker waits until the page asks it to take over (see ServiceWorker.tsx),
   // so an update never swaps assets under someone mid-workout.
