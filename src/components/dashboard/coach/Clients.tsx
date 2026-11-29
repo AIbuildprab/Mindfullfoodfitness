@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { addDays, ago, dayLong, today, weeksSince } from "@/lib/data/dates";
 import { db, must, useQuery } from "@/lib/data/hooks";
 import {
@@ -11,6 +11,7 @@ import {
   type Food,
   type Meal,
   type Measurement,
+  type NutritionPlan,
   type Photo,
   type Workout,
   type WorkoutLog,
@@ -197,6 +198,99 @@ function TargetsForm({ c, onSaved }: { c: ClientRow; onSaved: () => void }) {
   );
 }
 
+function PlanPdfCard({ c }: { c: ClientRow }) {
+  const file = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const plans = useQuery(async () => {
+    const s = db();
+    const rows = must(await s.from("nutrition_plans").select("*").eq("client_id", c.id).order("created_at", { ascending: false })) as NutritionPlan[];
+    if (!rows.length) return [] as (NutritionPlan & { url: string })[];
+    const signed = await s.storage.from("nutrition-plans").createSignedUrls(rows.map((p) => p.path), 3600);
+    return rows.map((p, i) => ({ ...p, url: signed.data?.[i]?.signedUrl ?? "" }));
+  }, [c.id]);
+
+  async function upload(f: File) {
+    setErr(null);
+    if (f.type !== "application/pdf" && !f.name.toLowerCase().endsWith(".pdf")) return setErr("Please choose a PDF file.");
+    if (f.size > 15 * 1024 * 1024) return setErr("That PDF is over 15 MB.");
+    setBusy(true);
+    const safe = f.name.replace(/[^a-zA-Z0-9._-]+/g, "-").slice(-80);
+    const path = `${c.id}/${Date.now()}-${safe}`;
+    const supabase = db();
+    const up = await supabase.storage.from("nutrition-plans").upload(path, f, { contentType: "application/pdf" });
+    if (up.error) {
+      setBusy(false);
+      return setErr("Upload failed. Try again.");
+    }
+    const title = f.name.replace(/\.pdf$/i, "") || "Nutrition plan";
+    const ins = await supabase.from("nutrition_plans").insert({ client_id: c.id, title, path, file_name: f.name });
+    if (ins.error) {
+      await supabase.storage.from("nutrition-plans").remove([path]);
+      setErr("Upload failed. Try again.");
+    } else plans.reload();
+    setBusy(false);
+  }
+
+  async function remove(p: NutritionPlan) {
+    if (!window.confirm(`Remove “${p.file_name}”? ${fullName(c)} will no longer see it.`)) return;
+    setErr(null);
+    const supabase = db();
+    const r = await supabase.from("nutrition_plans").delete().eq("id", p.id);
+    if (r.error) return setErr("Could not remove that plan.");
+    await supabase.storage.from("nutrition-plans").remove([p.path]);
+    plans.reload();
+  }
+
+  const list = plans.data ?? [];
+  const [current, ...previous] = list;
+  const when = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  return (
+    <section className={`${card} md:col-span-2`}>
+      <H right={
+        <>
+          <input ref={file} type="file" accept="application/pdf,.pdf" className="sr-only" aria-label="Choose nutrition plan PDF" onChange={(e) => { const f = e.target.files?.[0]; if (f) void upload(f); e.target.value = ""; }} />
+          <button onClick={() => file.current?.click()} disabled={busy} className={primaryBtn}>{busy ? "Uploading" : current ? "Upload new PDF" : "Upload PDF"}</button>
+        </>
+      }>Nutrition plan (PDF)</H>
+      {err ? <div className="mb-3"><ErrorNote message={err} /></div> : null}
+      {plans.loading ? <Loading rows={2} /> : !current ? (
+        <p className="text-[15px] text-[#6B665C]">No plan uploaded yet. Export the plan from Evolution Nutrition and upload the PDF here. {c.first_name ?? "The client"} will see it in their Nutrition tab straight away.</p>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#FBFAF6] px-4 py-3">
+            <div className="min-w-0">
+              <p className="truncate text-[15px] font-bold">{current.file_name}</p>
+              <p className="text-sm text-[#6B665C]">Current plan, uploaded {when(current.created_at)}</p>
+            </div>
+            <div className="flex items-center gap-4">
+              {current.url ? <a href={current.url} target="_blank" rel="noopener noreferrer" className={linkBtn}>View</a> : null}
+              <button onClick={() => remove(current)} className={linkBtn}>Remove</button>
+            </div>
+          </div>
+          {previous.length ? (
+            <div className="mt-4">
+              <p className="mb-1 text-xs font-bold uppercase tracking-wide text-[#6B665C]">Previous plans</p>
+              <ul className="divide-y divide-[#EFEBDF]">
+                {previous.map((p) => (
+                  <li key={p.id} className="flex items-center justify-between gap-3 py-2.5">
+                    <div className="min-w-0"><p className="truncate text-[15px] font-semibold">{p.file_name}</p><p className="text-sm text-[#6B665C]">{when(p.created_at)}</p></div>
+                    <div className="flex items-center gap-4">
+                      {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className={linkBtn}>View</a> : null}
+                      <button onClick={() => remove(p)} className={linkBtn}>Remove</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </>
+      )}
+    </section>
+  );
+}
+
 function NutritionSection({ c, reloadClients }: { c: ClientRow; reloadClients: () => void }) {
   const meals = useQuery(async () => must(await db().from("meals").select("*").eq("client_id", c.id).gte("day", addDays(today(), -2)).order("day", { ascending: false }).order("created_at")) as Meal[], [c.id]);
   const foods = useQuery(async () => must(await db().from("client_foods").select("*").eq("client_id", c.id).order("created_at")) as Food[], [c.id]);
@@ -222,6 +316,7 @@ function NutritionSection({ c, reloadClients }: { c: ClientRow; reloadClients: (
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
+      <PlanPdfCard c={c} />
       <TargetsForm c={c} onSaved={reloadClients} />
       <section className={card}>
         <H>Recent meals</H>

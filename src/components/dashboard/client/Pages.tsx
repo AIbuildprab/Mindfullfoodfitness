@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { addDays, dateOf, dayLong, iso, timeOf, today } from "@/lib/data/dates";
 import { db, must, useQuery } from "@/lib/data/hooks";
-import type { Checkin, Details, Food, Measurement, Meal, Photo, Session, Workout, WorkoutLog } from "@/lib/data/types";
+import type { Checkin, Details, Food, Measurement, Meal, NutritionPlan, Photo, Session, Workout, WorkoutLog } from "@/lib/data/types";
 import { Thread } from "../Thread";
 import { card, EmptyCard, ErrorNote, H, linkBtn, Loading, PageHead, primaryBtn, Select, softBtn, Tabs, WeightLine } from "../light";
 import { Macros, sumMeals, CalorieRing } from "./Home";
@@ -162,6 +162,31 @@ export function Training({ meId, view, go }: { meId: string; view: string; go: G
 }
 
 /* ------------------------------------------------------------ nutrition */
+function PlanPdf({ meId }: { meId: string }) {
+  const q = useQuery(async () => {
+    const s = db();
+    const row = must(await s.from("nutrition_plans").select("*").eq("client_id", meId).order("created_at", { ascending: false }).limit(1).maybeSingle()) as NutritionPlan | null;
+    if (!row) return null;
+    const signed = await s.storage.from("nutrition-plans").createSignedUrl(row.path, 3600);
+    return { ...row, url: signed.data?.signedUrl ?? "" };
+  }, [meId]);
+
+  if (q.loading) return <div className={card}><Loading rows={3} /></div>;
+  if (q.error) return <ErrorNote message="Could not load your plan." onRetry={q.reload} />;
+  const p = q.data;
+  if (!p || !p.url) return <EmptyCard title="No plan uploaded yet" text="Paul has not uploaded your plan yet. It will appear here as soon as he does." />;
+  const when = new Date(p.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+  return (
+    <section className={card}>
+      <H right={<a href={p.url} target="_blank" rel="noopener noreferrer" className={primaryBtn}>Open PDF</a>}>Your nutrition plan</H>
+      <p className="mb-4 text-sm text-[#6B665C]">{p.file_name} · Updated {when}</p>
+      <iframe src={p.url} title="Nutrition plan PDF" className="hidden h-[75vh] w-full rounded-2xl border border-[#EFEBDF] md:block" />
+      <p className="text-sm text-[#6B665C] md:hidden">Tap Open PDF to read your plan. You can zoom, and save it to your phone.</p>
+    </section>
+  );
+}
+
 export function Nutrition({ meId, view, go }: { meId: string; view: string; go: Go }) {
   const day = today();
   const [open, setOpen] = useState(false);
@@ -169,14 +194,16 @@ export function Nutrition({ meId, view, go }: { meId: string; view: string; go: 
   const meals = useQuery(async () => must(await db().from("meals").select("*").eq("client_id", meId).eq("day", day).order("created_at")) as Meal[], [meId]);
   const foods = useQuery(async () => must(await db().from("client_foods").select("*").eq("client_id", meId).order("created_at")) as Food[], [meId]);
   const isFoods = view === "food-list";
+  const isPdf = view === "plan-pdf";
+  const tab = isFoods ? "food-list" : isPdf ? "plan-pdf" : "plan";
   const d = details.data;
   const eaten = sumMeals(meals.data ?? []);
 
   return (
     <>
-      <PageHead title="Nutrition" sub="Your targets and food list." />
-      <Tabs items={[{ id: "plan", label: "My plan" }, { id: "food-list", label: "Food list" }]} value={isFoods ? "food-list" : "plan"} onChange={(v) => go("nutrition", v === "food-list" ? "food-list" : undefined)} />
-      {!isFoods ? (
+      <PageHead title="Nutrition" sub="Your targets, plan and food list." />
+      <Tabs items={[{ id: "plan", label: "My plan" }, { id: "plan-pdf", label: "Plan PDF" }, { id: "food-list", label: "Food list" }]} value={tab} onChange={(v) => go("nutrition", v === "plan" ? undefined : v)} />
+      {isPdf ? <PlanPdf meId={meId} /> : !isFoods ? (
         <div className="grid gap-6 md:grid-cols-2">
           <section className={card}>
             <H>Daily targets</H>

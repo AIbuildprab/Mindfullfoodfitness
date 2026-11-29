@@ -51,6 +51,8 @@ export type Invite = { id: string; email: string; first_name: string | null; sta
 export type WorkoutTemplate = { id: string; name: string; description: string | null; duration_min: number | null; exercises: Exercise[] };
 export type NutritionTemplate = { id: string; name: string; description: string | null; kcal: number | null; protein_g: number | null; carbs_g: number | null; fat_g: number | null };
 
+export type NutritionPlan = { id: string; client_id: string; title: string; path: string; file_name: string; created_at: string };
+
 export type ClientRow = {
   id: string;
   first_name: string | null;
