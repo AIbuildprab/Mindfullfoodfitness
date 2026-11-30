@@ -84,7 +84,7 @@ export function Overview({ nav, invite, name }: { nav: Nav; invite: () => void; 
         ))}
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="space-y-6">
           <section className={card} aria-label="Needs attention">
             <H>Needs attention</H>

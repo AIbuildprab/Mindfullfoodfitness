@@ -109,7 +109,7 @@ export function Schedule() {
   return (
     <>
       <PageHead title="Schedule" sub="Open slots, requests and booked sessions." />
-      <form onSubmit={addSlot} className={`${card} mb-6 grid gap-3 sm:grid-cols-[1fr_1fr_120px_auto] sm:items-end`}>
+      <form onSubmit={addSlot} className={`${card} mb-6 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_1fr_120px_auto] sm:items-end`}>
         <Field label="Date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
         <Field label="Start" type="time" required value={time} onChange={(e) => setTime(e.target.value)} />
         <Field label="Minutes" inputMode="numeric" value={mins} onChange={(e) => setMins(e.target.value)} />
@@ -358,7 +358,7 @@ function WorkoutMaster({ items, search, onSearch, onEdit, onCopy, onAssign, onDe
   const detail = picked ?? shown[0] ?? null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
       <section className={`${card} !p-3 lg:max-h-[calc(100dvh-14rem)] lg:overflow-y-auto ${picked ? "hidden lg:block" : ""}`} aria-label="Workouts">
         <input type="search" value={search} onChange={(e) => onSearch(e.target.value)} placeholder={`Search ${items.length} workouts`} aria-label="Search workouts" className="mb-2 h-11 w-full rounded-xl border border-[#D9D3C3] bg-[#FBFAF6] px-4 text-base outline-none placeholder:text-[#8A8577] focus:border-[#86712F]" />
         {shown.length === 0 ? <p className="px-2 py-6 text-center text-[15px] text-[#6B665C]">No workouts match that search.</p> : (

@@ -135,7 +135,7 @@ export function Home({ meId, name, go, version, onCheckIn }: { meId: string; nam
         ) : null}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <section className={card} aria-label="This week">
             <div className="grid grid-cols-7 gap-1.5 sm:gap-2.5">
@@ -198,7 +198,7 @@ export function Home({ meId, name, go, version, onCheckIn }: { meId: string; nam
             )}
           </section>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
             <section className={card} aria-label="Meals">
               <H right={<button onClick={() => setMealOpen(true)} className={linkBtn}>Log meal</button>}>Meals</H>
               {meals.loading ? <Loading rows={3} /> : meals.error ? <ErrorNote message={meals.error} onRetry={meals.reload} /> : (meals.data ?? []).length === 0 ? (

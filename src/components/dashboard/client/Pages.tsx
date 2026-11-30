@@ -205,7 +205,7 @@ export function Nutrition({ meId, view, go }: { meId: string; view: string; go: 
       <PageHead title="Nutrition" sub="Your targets, plan and food list." />
       <Tabs items={[{ id: "plan", label: "My plan" }, { id: "plan-pdf", label: "Plan PDF" }, { id: "food-list", label: "Food list" }]} value={tab} onChange={(v) => go("nutrition", v === "plan" ? undefined : v)} />
       {isPdf ? <PlanPdf meId={meId} /> : !isFoods ? (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
           <section className={card}>
             <H>Daily targets</H>
             {details.loading ? <Loading /> : !d?.kcal_target ? (
@@ -237,7 +237,7 @@ export function Nutrition({ meId, view, go }: { meId: string; view: string; go: 
       ) : foods.loading ? <div className={card}><Loading rows={4} /></div> : (foods.data ?? []).length === 0 ? (
         <EmptyCard title="No food list yet" text="Paul will add foods to eat more of and foods to limit." />
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
           {(["recommended", "limit"] as const).map((k) => (
             <section key={k} className={card}>
               <H>{k === "recommended" ? "Eat more of" : "Limit"}</H>
@@ -299,7 +299,7 @@ export function Progress({ meId, version }: { meId: string; version: number }) {
     <>
       <PageHead title="Progress" sub="Your weight, measurements and photos." />
       {err ? <div className="mb-4"><ErrorNote message={err} /></div> : null}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
         <section className={`${card} md:col-span-2`}>
           <H right={weights.length ? <span className="text-sm font-semibold tabular-nums text-[#6B665C]">{Number(weights[weights.length - 1].weight_kg).toFixed(1)} kg now</span> : null}>Weight</H>
           {checkins.loading ? <Loading rows={2} /> : <WeightLine points={weights.map((c) => Number(c.weight_kg))} label={`Weight across ${weights.length} check-ins`} />}

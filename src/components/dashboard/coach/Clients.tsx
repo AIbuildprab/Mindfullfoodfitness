@@ -140,7 +140,7 @@ function ProgressSection({ c }: { c: ClientRow }) {
   const w = (ci.data ?? []).filter((x) => x.weight_kg !== null);
   const m = ms.data?.[0];
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
       <section className={`${card} md:col-span-2`}>
         <H right={w.length ? <span className="text-sm font-semibold tabular-nums text-[#6B665C]">{Number(w[w.length - 1].weight_kg).toFixed(1)} kg now</span> : null}>Weight</H>
         {ci.loading ? <Loading rows={2} /> : <WeightLine points={w.map((x) => Number(x.weight_kg))} label="Weight trend" />}
@@ -319,7 +319,7 @@ function NutritionSection({ c, reloadClients }: { c: ClientRow; reloadClients: (
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
       <PlanPdfCard c={c} />
       <TargetsForm c={c} onSaved={reloadClients} />
       <section className={card}>
@@ -337,7 +337,7 @@ function NutritionSection({ c, reloadClients }: { c: ClientRow; reloadClients: (
       </section>
       <section className={`${card} md:col-span-2`}>
         <H>Food list</H>
-        <form onSubmit={add} className="mb-4 grid gap-3 sm:grid-cols-[1fr_1fr_160px_auto] sm:items-end">
+        <form onSubmit={add} className="mb-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-[1fr_1fr_160px_auto] sm:items-end">
           <Field label="Food" value={name} onChange={(e) => setName(e.target.value)} />
           <Field label="Note" value={note} onChange={(e) => setNote(e.target.value)} />
           <Select label="Type" value={kind} onChange={(e) => setKind(e.target.value as Food["kind"])}><option value="recommended">Eat more</option><option value="limit">Limit</option></Select>
@@ -450,7 +450,7 @@ function WorkoutsSection({ c }: { c: ClientRow }) {
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
       <section className={card}>
         <H right={<button onClick={() => setSheet({})} className={linkBtn}>Assign</button>}>Assigned workouts</H>
         {plan.loading ? <Loading /> : (plan.data ?? []).length === 0 ? <p className="text-[15px] text-[#6B665C]">No workouts assigned yet.</p> : (
@@ -578,7 +578,7 @@ export function Clients({ clientId, section, nav }: { clientId: string; section:
     <>
       <PageHead title="Clients" sub={q.loading ? "Loading" : `${clients.length} ${clients.length === 1 ? "client" : "clients"}`} />
       {q.error ? <ErrorNote message={q.error} onRetry={q.reload} /> : null}
-      <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
         <div className={client ? "hidden lg:block" : ""}><ClientList clients={clients} selected={clientId} nav={nav} /></div>
         <div className={client ? "" : "hidden lg:block"}>
           {client ? <Workspace c={client} section={section} nav={nav} reload={q.reload} /> : <EmptyCard title="Select a client" text="Pick someone from the list to see their plan and progress." />}

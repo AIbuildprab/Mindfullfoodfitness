@@ -318,7 +318,7 @@ export function CheckInForm({
       ) : null}
 
       <Section title="Numbers" hint="Skip anything you do not have.">
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-3">
           <NumberInput label="Weight" unit="kg" mode="decimal" value={f.weight} onChange={(v) => set("weight", v)} error={errors.weight} hint={lastWeight ? `Last: ${lastWeight.kg} kg, ${dateOf(`${lastWeight.day}T12:00:00`)}` : undefined} />
           <NumberInput label="Steps" mode="numeric" value={f.steps} onChange={(v) => set("steps", v)} error={errors.steps} />
           <NumberInput label="Sleep" unit="hours" mode="decimal" value={f.sleep} onChange={(v) => set("sleep", v)} error={errors.sleep} />
