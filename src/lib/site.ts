@@ -26,7 +26,7 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/#about", id: "about", label: "About" },
+  { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
   { href: "/#programme", id: "programme", label: "The Programme" },
   { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
   { href: "/#whats-included", id: "whats-included", label: "What’s Included" },
@@ -34,6 +34,7 @@ export const nav = [
   { href: "/#gallery", id: "gallery", label: "Gallery" },
   { href: "/#promise", id: "promise", label: "Promise" },
   { href: "/#reviews", id: "reviews", label: "Reviews" },
+  { href: "/#about", id: "about", label: "About" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ] as const;
 
@@ -43,7 +44,6 @@ export type NavGroup =
   | { label: string; id: string; items: readonly { href: string; id: string; label: string }[] };
 
 export const navGroups: readonly NavGroup[] = [
-  { label: "About", href: "/#about", id: "about" },
   {
     label: "Programme",
     id: "programme-group",
@@ -58,10 +58,12 @@ export const navGroups: readonly NavGroup[] = [
     label: "Results",
     id: "results-group",
     items: [
+      { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
       { href: "/#gallery", id: "gallery", label: "Gallery" },
       { href: "/#reviews", id: "reviews", label: "Reviews" },
       { href: "/#promise", id: "promise", label: "Our Promise" },
     ],
   },
+  { label: "About", href: "/#about", id: "about" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ];

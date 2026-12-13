@@ -2,7 +2,6 @@ import Image from "next/image";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { btnGold, Kicker } from "@/components/Brand";
 import { ContactForm } from "@/components/ContactForm";
-import { GalleryVideos } from "@/components/GalleryVideos";
 import { GuideForm } from "@/components/GuideForm";
 import { HeroMotion } from "@/components/HeroMotion";
 import { PhaseTabs } from "@/components/PhaseTabs";
@@ -10,9 +9,9 @@ import { PromiseCard } from "@/components/PromiseCard";
 import { PlanDetails } from "@/components/PlanDetails";
 import { Reveal } from "@/components/Reveal";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { TestimonialVideos } from "@/components/TestimonialVideos";
 import {
   gallery,
-  galleryVideos,
   included,
   inPersonIncludes,
   nutritionPoints,
@@ -20,6 +19,7 @@ import {
   promisePoints,
   roadmap,
   spotlightQuotes,
+  testimonialVideos,
 } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -28,82 +28,24 @@ export default function HomePage() {
     <>
       <HeroMotion />
 
-      <section id="about" className="bg-white py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
-          <Reveal from="left" className="relative mx-auto w-full max-w-md">
-            <div className="relative mx-auto h-[440px] w-[210px] sm:h-[520px] sm:w-[248px]">
-              <div
-                aria-hidden
-                className="absolute z-0 rounded-[1.6rem] bg-black sm:rounded-[1.85rem]"
-                style={{ left: "4.5%", right: "4.5%", top: "1.4%", bottom: "1.4%" }}
-              />
-              <div
-                className="absolute z-20 overflow-hidden rounded-b-[1.35rem] bg-black sm:rounded-b-[1.6rem]"
-                style={{ left: "6%", right: "6%", top: "5%", bottom: "2.5%" }}
-              >
-                <video
-                  className="absolute inset-x-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 bg-black object-cover"
-                  src="/mff/Hero.mp4"
-                  poster="/mff/fallback.webp"
-                  aria-label="Paul McGann introducing Mindfull Food Fitness"
-                  controls
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                />
-              </div>
-              <img
-                src="/mff/iphone-13-e1742838277438.png"
-                alt=""
-                width={332}
-                height={675}
-                className="pointer-events-none absolute inset-0 z-30 h-full w-full"
-              />
-            </div>
-            <div className="rise-ltr absolute top-8 left-0 z-30 flex items-center gap-3 rounded-2xl bg-gold-deep px-4 py-3 text-white shadow-lg sm:top-12">
-              <Image src="/mff/muscle.png" alt="" width={40} height={40} className="h-10 w-10" />
-              <p>
-                <span className="block text-2xl font-black leading-none">17+</span>
-                <span className="text-[10px] font-semibold tracking-wide uppercase">Years’ experience</span>
-              </p>
-            </div>
-          </Reveal>
-          <Reveal from="right" className="text-center lg:text-left">
+      <section id="testimonials" className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
             <Kicker
-              className="rise-ttb justify-center lg:justify-start"
+              className="justify-center"
               iconClassName="h-8 w-8"
               style={{ fontSize: "1.5rem", lineHeight: "2rem", gap: "0.75rem" }}
             >
-              About Paul
+              Client Stories
             </Kicker>
-            <h2 className="rise-rtl mt-3 text-4xl font-black sm:text-5xl">
-              The Story <span className="text-gold">Behind MFF</span>
+            <h2 className="mt-3 text-center text-4xl font-black sm:text-5xl">
+              Hear It From <span className="text-gold">My Clients</span>
             </h2>
-            <div className="rise-bottom mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
-              <p>
-                For 17 years I worked in Michelin-star kitchens. Food, discipline and performance under pressure —
-                every day.
-              </p>
-              <p>
-                Then personal loss, and watching my own family struggle with their health, changed how I saw all of
-                it. There had to be a better way. That’s what took me from the kitchen to coaching. Since 2018 I’ve
-                helped clients rebuild their nutrition, energy and body through strategies that fit real life — not a
-                diet you abandon in week six. I work in a set order: mindset first, then nutrition, then training. Get
-                the first two right and the training finally sticks.
-              </p>
-              <p>
-                <strong>My mission is simple:</strong> results that last, without extreme diets or routines you can’t
-                keep.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#pricing" className={btnGold}>
-                See Pricing
-              </a>
-            </div>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-neutral-700">
+              Real clients, in their own words, on what changed once they stopped chasing quick fixes.
+            </p>
           </Reveal>
+          <TestimonialVideos items={testimonialVideos} />
         </div>
       </section>
 
@@ -269,7 +211,6 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <GalleryVideos sources={galleryVideos} />
         </div>
       </section>
 
@@ -588,6 +529,85 @@ export default function HomePage() {
             </p>
           </div>
         </PromiseCard>
+      </section>
+
+      <section id="about" className="bg-[#fafafa] py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
+          <Reveal from="left" className="relative mx-auto w-full max-w-md">
+            <div className="relative mx-auto h-[440px] w-[210px] sm:h-[520px] sm:w-[248px]">
+              <div
+                aria-hidden
+                className="absolute z-0 rounded-[1.6rem] bg-black sm:rounded-[1.85rem]"
+                style={{ left: "4.5%", right: "4.5%", top: "1.4%", bottom: "1.4%" }}
+              />
+              <div
+                className="absolute z-20 overflow-hidden rounded-b-[1.35rem] bg-black sm:rounded-b-[1.6rem]"
+                style={{ left: "6%", right: "6%", top: "5%", bottom: "2.5%" }}
+              >
+                <video
+                  className="absolute inset-x-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 bg-black object-cover"
+                  src="/mff/Hero.mp4"
+                  poster="/mff/fallback.webp"
+                  aria-label="Paul McGann introducing Mindfull Food Fitness"
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                />
+              </div>
+              <img
+                src="/mff/iphone-13-e1742838277438.png"
+                alt=""
+                width={332}
+                height={675}
+                className="pointer-events-none absolute inset-0 z-30 h-full w-full"
+              />
+            </div>
+            <div className="rise-ltr absolute top-8 left-0 z-30 flex items-center gap-3 rounded-2xl bg-gold-deep px-4 py-3 text-white shadow-lg sm:top-12">
+              <Image src="/mff/muscle.png" alt="" width={40} height={40} className="h-10 w-10" />
+              <p>
+                <span className="block text-2xl font-black leading-none">17+</span>
+                <span className="text-[10px] font-semibold tracking-wide uppercase">Years’ experience</span>
+              </p>
+            </div>
+          </Reveal>
+          <Reveal from="right" className="text-center lg:text-left">
+            <Kicker
+              className="rise-ttb justify-center lg:justify-start"
+              iconClassName="h-8 w-8"
+              style={{ fontSize: "1.5rem", lineHeight: "2rem", gap: "0.75rem" }}
+            >
+              About Paul
+            </Kicker>
+            <h2 className="rise-rtl mt-3 text-4xl font-black sm:text-5xl">
+              The Story <span className="text-gold">Behind MFF</span>
+            </h2>
+            <div className="rise-bottom mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
+              <p>
+                For 17 years I worked in Michelin-star kitchens. Food, discipline and performance under pressure —
+                every day.
+              </p>
+              <p>
+                Then personal loss, and watching my own family struggle with their health, changed how I saw all of
+                it. There had to be a better way. That’s what took me from the kitchen to coaching. Since 2018 I’ve
+                helped clients rebuild their nutrition, energy and body through strategies that fit real life — not a
+                diet you abandon in week six. I work in a set order: mindset first, then nutrition, then training. Get
+                the first two right and the training finally sticks.
+              </p>
+              <p>
+                <strong>My mission is simple:</strong> results that last, without extreme diets or routines you can’t
+                keep.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <a href="#pricing" className={btnGold}>
+                See Pricing
+              </a>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <section

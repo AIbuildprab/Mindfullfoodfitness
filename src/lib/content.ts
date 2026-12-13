@@ -116,7 +116,12 @@ export const gallery = [
   { before: "/mff/13889-1.webp", after: "/mff/13889-2.webp", banner: "/mff/13889.webp" },
 ] as const;
 
-export const galleryVideos = ["/mff/17024.mp4", "/mff/17025.mp4", "/mff/17027.mp4"] as const;
+/** Client testimonial clips. Swap "Client N" for real names (and an optional `result` line) when ready. */
+export const testimonialVideos = [
+  { src: "/mff/17024.mp4", name: "Client 1" },
+  { src: "/mff/17025.mp4", name: "Client 2" },
+  { src: "/mff/17027.mp4", name: "Client 3" },
+] as const;
 
 export const reviews = [
   {
