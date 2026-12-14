@@ -277,10 +277,11 @@ export const inPersonIncludes = [
   "Real-time form correction & technique guidance",
   "Motivation and accountability",
   "Training tailored to your individual goals",
+  "Single sessions or 10-session blocks",
 ] as const;
 
-/** One-off in-person session price. */
-export const inPersonPricing = { perSession: 40 } as const;
+/** Per-session price; a 10-session block is 20% off (as on the original site). */
+export const inPersonPricing = { perSession: 40, blockSessions: 10, blockDiscount: 0.2 } as const;
 
 export const gymMembership = {
   name: "Fitness Factory",
