@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AskAboutPlan } from "@/components/AskAboutPlan";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { btnGold, SectionHeading } from "@/components/Brand";
 import { ContactForm } from "@/components/ContactForm";
@@ -37,7 +38,7 @@ export default function HomePage() {
     <>
       <HeroMotion />
 
-      <section id="testimonials" className="bg-white py-16 sm:py-20">
+      <section id="testimonials" className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <SectionHeading
@@ -52,7 +53,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="programme" className="bg-black py-14 text-white sm:py-20">
+      <section id="programme" className="bg-forge py-14 text-white sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <SectionHeading
@@ -70,7 +71,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="mff-nutrition" className="bg-[#fafafa] py-16 sm:py-20">
+      <section id="mff-nutrition" className="bg-cream py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal from="left">
             <Image
@@ -106,7 +107,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="whats-included" className="bg-black py-12 text-white sm:py-14">
+      <section id="whats-included" className="bg-forge-alt py-12 text-white sm:py-14">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal from="left" className="text-center lg:text-left">
             <SectionHeading kicker="Included" align="split" tone="dark">
@@ -145,7 +146,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="gallery" className="bg-white py-16 sm:py-20">
+      <section id="gallery" className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading kicker="Gallery">
             Transformations <span className="text-gold">Gallery</span>
@@ -162,7 +163,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="reviews" className="relative overflow-hidden bg-[#202020] py-16 text-white sm:py-[70px]">
+      <section id="reviews" className="relative overflow-hidden bg-[#202020] py-10 text-white sm:py-[70px]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-80"
@@ -181,7 +182,7 @@ export default function HomePage() {
             href={site.googleReviews}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 flex min-h-11 items-center justify-center text-center text-sm text-white/80 hover:text-white"
+            className="mt-1 hidden min-h-11 items-center justify-center text-center text-sm text-white/80 hover:text-white sm:flex"
           >
             {site.reviewsCount} five-star reviews on Google
           </a>
@@ -189,7 +190,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="pricing" className="bg-[#fafafa] py-12 sm:py-14">
+      <section id="pricing" className="bg-cream py-12 sm:py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading
             kicker="Pricing"
@@ -290,14 +291,12 @@ export default function HomePage() {
                     )}
                   </ul>
                   <div className="mt-auto pt-6">
-                    <a
-                      href={site.bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <AskAboutPlan
+                      plan={"terms" in item ? "coaching" : "12-months"}
                       className={`${btnGold} w-full ${featured ? "sheen" : ""}`}
                     >
                       {item.cta}
-                    </a>
+                    </AskAboutPlan>
                   </div>
                 </article>
               );
@@ -328,9 +327,17 @@ export default function HomePage() {
           <Reveal className="mt-10 rounded-3xl bg-white p-6 text-center shadow-sm sm:p-10">
             <h3 className="text-xl font-black tracking-wide uppercase">Not sure which option is right for you?</h3>
             <p className="mx-auto mt-4 max-w-2xl">You don’t have to figure it out alone.</p>
-            <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} sheen mt-5`}>
-              Book a Free Strategy Call
-            </a>
+            <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} sheen`}>
+                Book a Free Strategy Call
+              </a>
+              <AskAboutPlan
+                plan="not-sure"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-gold-deep px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-gold-deep transition hover:bg-gold-deep hover:text-white"
+              >
+                Or Send Paul a Message
+              </AskAboutPlan>
+            </div>
             <p className="mx-auto mt-5 max-w-md">
               We’ll look at where you are now, where you want to go and whether MFF is the right fit for you.
             </p>
@@ -339,9 +346,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="promise" className="bg-white px-4 py-16 sm:px-8 sm:py-[70px]">
+      <section id="promise" className="bg-ivory px-4 py-16 sm:px-8 sm:py-[70px]">
         <PromiseCard>
-          <div className="relative z-10 bg-black px-5 pt-6 pb-10 text-white sm:px-[60px] sm:py-[70px]">
+          <div className="bg-forge relative z-10 px-5 pt-6 pb-10 text-white sm:px-[60px] sm:py-[70px]">
             <h2 className="text-3xl leading-tight font-bold sm:text-4xl sm:leading-[50px]">
               The MFF <span className="text-gold">Promise</span>
             </h2>
@@ -368,7 +375,7 @@ export default function HomePage() {
         </PromiseCard>
       </section>
 
-      <section id="about" className="bg-[#fafafa] py-16 sm:py-20">
+      <section id="about" className="bg-cream py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal from="left" className="relative mx-auto w-full max-w-md">
             <div className="relative mx-auto h-[440px] w-[210px] sm:h-[520px] sm:w-[248px]">
@@ -434,9 +441,13 @@ export default function HomePage() {
               </p>
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} w-full sm:w-auto`}>
-                Book a Free Strategy Call
-              </a>
+              <AskAboutPlan
+                plan="not-sure"
+                message="Hi Paul, I read your story and I'd like to talk about working together. A bit about my goals: "
+                className={`${btnGold} w-full sm:w-auto`}
+              >
+                Get in Touch
+              </AskAboutPlan>
               <a
                 href="#pricing"
                 className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-gold-deep px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-gold-deep transition hover:bg-gold-deep hover:text-white sm:w-auto"
@@ -470,59 +481,99 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="contact" className="bg-white px-4 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[20px] bg-gold-deep text-white shadow-[0_0_40px_rgba(0,0,0,0.06)] lg:grid-cols-[minmax(280px,38%)_1fr]">
-          <div className="relative h-full min-h-[260px] sm:min-h-[420px] lg:min-h-0">
+      <section id="contact" className="bg-ivory px-4 py-16 sm:px-8 sm:py-20">
+        <div
+          id="contact-card"
+          className="mx-auto grid max-w-[1480px] overflow-hidden rounded-3xl bg-white shadow-[0_24px_70px_rgba(0,0,0,0.14)] ring-1 ring-black/5 lg:grid-cols-[minmax(300px,0.8fr)_1.2fr] xl:grid-cols-[minmax(380px,0.7fr)_1.3fr]"
+        >
+          <div className="relative isolate flex min-h-[360px] flex-col justify-end overflow-hidden bg-black p-7 text-white sm:p-9 lg:min-h-0">
             <Image
               src="/mff/download-3.webp"
               alt="Paul McGann"
               fill
-              sizes="(min-width: 1024px) 400px, 100vw"
-              className="object-cover object-top"
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="-z-10 object-cover object-top"
             />
-            <div className="absolute inset-0 bg-black/35 lg:bg-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-7 text-center sm:p-8 lg:text-left">
-              <h2 className="text-[26px] leading-[1.35] font-semibold">
-                Ready To Rebuild Your
-                <br />
-                Body & Life?
-              </h2>
-              <div className="my-4 h-px w-full bg-white/30" />
-              <a href={`mailto:${site.email}`} className="flex items-center justify-center gap-3 text-left lg:justify-start">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center text-gold">
-                  <svg viewBox="0 0 24 24" className="h-9 w-9" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.4">
-                    <path strokeLinejoin="round" d="M3.5 7.5h17v11h-17z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 8 12 13.5 20.5 8" />
-                  </svg>
-                </span>
-                <span>
-                  <span className="block text-lg leading-none font-bold">Email Us</span>
-                  <span className="mt-1 block text-sm">{site.email}</span>
-                </span>
-              </a>
-              <p className="mt-2 flex flex-wrap items-center justify-center gap-x-5 text-sm lg:justify-start">
-                <a href={site.phoneHref} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-                  {site.phoneDisplay}
-                </a>
-                <a
-                  href={site.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-                >
-                  WhatsApp
-                </a>
-              </p>
-            </div>
-          </div>
-          <div className="px-5 py-8 text-center sm:px-10 sm:py-12 lg:px-12 lg:text-left">
-            <h2 className="text-4xl leading-tight font-bold">
-              Get in <span className="text-black">Touch</span>
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 to-black/10" />
+            <h2 className="text-3xl leading-tight font-black text-balance sm:text-4xl">
+              Ready To Rebuild Your <span className="text-gold-2">Body &amp; Life?</span>
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/95 sm:text-base lg:mx-0">
-              Only a few spaces open each quarter, so every client gets my full attention. Apply below — or book a free
-              call if you’d rather talk first.
+            <ul className="mt-6 space-y-2.5">
+              {[
+                {
+                  label: "Email",
+                  value: site.email,
+                  href: `mailto:${site.email}`,
+                  icon: (
+                    <>
+                      <path strokeLinejoin="round" d="M3.5 6.5h17v11h-17z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="m4 7.5 8 6 8-6" />
+                    </>
+                  ),
+                },
+                {
+                  label: "Call",
+                  value: site.phoneDisplay,
+                  href: site.phoneHref,
+                  icon: (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"
+                    />
+                  ),
+                },
+                {
+                  label: "WhatsApp",
+                  value: "Message Paul",
+                  href: site.whatsapp,
+                  icon: (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19L4 20Zm5-11c.3 2.6 2.4 4.7 5 5l1.2-1.2-1.6-.9-.8.6a4 4 0 0 1-1.6-1.6l.6-.8-.9-1.6L9 9Z"
+                    />
+                  ),
+                },
+              ].map((row) => (
+                <li key={row.label}>
+                  <a
+                    href={row.href}
+                    target={row.label === "WhatsApp" ? "_blank" : undefined}
+                    rel={row.label === "WhatsApp" ? "noopener noreferrer" : undefined}
+                    className="group flex min-h-14 items-center gap-4 rounded-2xl border border-white/15 bg-black/45 px-4 py-2.5 backdrop-blur-sm transition duration-300 hover:border-gold-2 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-2"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-2/70 text-gold-2 transition duration-300 group-hover:bg-gold-2 group-hover:text-black">
+                      <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                        {row.icon}
+                      </svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-xs font-bold tracking-[0.16em] text-gold-2 uppercase">{row.label}</span>
+                      <span className="block text-[15px] font-semibold break-words">{row.value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-white/80">{site.responseTime}</p>
+          </div>
+
+          <div className="order-first p-5 sm:p-10 lg:order-none lg:p-12 xl:px-16 xl:py-14">
+            <h3 className="text-3xl font-black text-black sm:text-4xl xl:text-5xl">
+              Get in <span className="text-gold-deep">Touch</span>
+            </h3>
+            <p className="mt-3 max-w-xl text-neutral-700">
+              Tell me which package you’re looking at and I’ll come back to you. Prefer to talk first?{" "}
+              <a
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-gold-deep underline decoration-gold/50 underline-offset-4 hover:decoration-gold-deep"
+              >
+                Book a free strategy call
+              </a>
+              .
             </p>
             <ContactForm />
           </div>

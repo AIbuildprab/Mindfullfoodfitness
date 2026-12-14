@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { setCoachingTerm } from "@/lib/plan-store";
 
 type Term = { months: number; label: string; price: string; priceLabel: string };
 
@@ -9,6 +10,10 @@ export function TermPicker({ terms }: { terms: readonly Term[] }) {
   const [active, setActive] = useState(0);
   const name = useId();
   const term = terms[active];
+
+  useEffect(() => {
+    setCoachingTerm(term.months === 6 ? "6-months" : "3-months");
+  }, [term.months]);
 
   return (
     <div className="mt-4 text-center">

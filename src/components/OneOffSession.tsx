@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { AskAboutPlan } from "@/components/AskAboutPlan";
 import { btnGold } from "@/components/Brand";
 import {
   gymLocation,
@@ -16,15 +17,85 @@ import {
 export function OneOffSession() {
   const ref = useRef<HTMLDialogElement>(null);
   const [opened, setOpened] = useState(false);
-  const [count, setCount] = useState(1);
+  // `pos` is the thumb's position as a float so it can glide; everything the visitor reads uses the nearest whole session.
+  const [pos, setPos] = useState(1);
+  const count = Math.round(pos);
+  const posRef = useRef(1);
+  const glideFrame = useRef(0);
   const rangeId = useId();
+  const barRef = useRef<HTMLDivElement>(null);
+  const stopped = useRef(false);
+  const [shownPrice, setShownPrice] = useState(40);
+  const priceRef = useRef(40);
   const { perSession, blockSessions, blockDiscount } = inPersonPricing;
   const pct = Math.round(blockDiscount * 100);
   const blockFull = blockSessions * perSession;
   const blockPrice = blockFull * (1 - blockDiscount);
   const plain = count * perSession;
-  // Never charge more for fewer sessions: from 8 upwards the 10-session block is the price.
-  const total = Math.min(plain, blockPrice);
+  // £40 per session all the way up; only the full 10-session block is discounted.
+  const total = count === blockSessions ? blockPrice : plain;
+
+  /** Glide the thumb to `target` with an ease-in-out curve (cancels any glide already running). */
+  const glideTo = (target: number, duration: number) => {
+    cancelAnimationFrame(glideFrame.current);
+    const from = posRef.current;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      posRef.current = from + (target - from) * eased;
+      setPos(posRef.current);
+      if (t < 1) glideFrame.current = requestAnimationFrame(step);
+    };
+    glideFrame.current = requestAnimationFrame(step);
+  };
+
+  // Demo the slider: glide 1 to 10 while it is on screen, then stop for good once the visitor touches it.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bar = barRef.current;
+    if (!bar) return;
+    let visible = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    }, { threshold: 0.5 });
+    observer.observe(bar);
+    const timer = window.setInterval(() => {
+      if (!visible || stopped.current) return;
+      const next = Math.round(posRef.current) >= blockSessions ? 1 : Math.round(posRef.current) + 1;
+      glideTo(next, next === 1 ? 1800 : 1000);
+    }, 1700);
+    return () => {
+      window.clearInterval(timer);
+      cancelAnimationFrame(glideFrame.current);
+      observer.disconnect();
+    };
+  }, [blockSessions]);
+
+  // The price counts up or down to the new total instead of swapping.
+  useEffect(() => {
+    const from = priceRef.current;
+    if (from === total) return;
+    const start = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / 650);
+      const eased = 1 - Math.pow(1 - t, 3);
+      priceRef.current = from + (total - from) * eased;
+      setShownPrice(priceRef.current);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [total]);
+
+  const takeOver = () => {
+    stopped.current = true;
+    cancelAnimationFrame(glideFrame.current);
+  };
+  /** After a drag, settle the thumb on the nearest whole session. */
+  const settle = () => glideTo(Math.round(posRef.current), 220);
+
   const show = (section?: "gym") => {
     setOpened(true);
     const dialog = ref.current;
@@ -40,7 +111,7 @@ export function OneOffSession() {
   };
 
   return (
-    <div className="mx-auto mt-6 max-w-5xl rounded-3xl bg-black text-white ring-1 ring-gold/45">
+    <div ref={barRef} className="bg-forge mx-auto mt-6 max-w-5xl overflow-hidden rounded-3xl text-white ring-1 ring-gold/45">
       <div className="flex flex-col items-center gap-5 p-6 text-center sm:p-7 lg:flex-row lg:justify-between lg:gap-8 lg:text-left">
         <div className="lg:max-w-sm">
           <p className="text-xs font-bold tracking-[0.16em] text-gold-2 uppercase">
@@ -65,11 +136,8 @@ export function OneOffSession() {
               </span>
             </label>
             <p aria-live="polite" className="text-right">
-              <span
-                key={total}
-                className="price-swap block text-5xl leading-none font-black"
-              >
-                £{total}
+              <span className="block text-5xl leading-none font-black tabular-nums">
+                £{Math.round(shownPrice)}
               </span>
             </p>
           </div>
@@ -78,12 +146,21 @@ export function OneOffSession() {
             type="range"
             min={1}
             max={blockSessions}
-            step={1}
-            value={count}
-            onChange={(event) => setCount(Number(event.target.value))}
+            step="any"
+            value={pos}
+            onChange={(event) => {
+              takeOver();
+              posRef.current = Number(event.target.value);
+              setPos(posRef.current);
+            }}
+            onPointerDown={takeOver}
+            onPointerUp={settle}
+            onKeyDown={takeOver}
+            onKeyUp={settle}
+            onFocus={takeOver}
             aria-valuetext={`${count} ${count === 1 ? "session" : "sessions"}, £${total}`}
             className="session-range mt-4"
-            style={{ "--value": count } as React.CSSProperties}
+            style={{ "--value": pos } as React.CSSProperties}
           />
           <div
             aria-hidden
@@ -129,9 +206,9 @@ export function OneOffSession() {
         </div>
 
         <div className="flex w-full flex-col items-center gap-1 sm:w-auto lg:items-end">
-          <a href="#contact" className={`${btnGold} sheen w-full sm:w-auto`}>
+          <AskAboutPlan plan="one-off" className={`${btnGold} sheen w-full sm:w-auto`}>
             Enquire About a Session
-          </a>
+          </AskAboutPlan>
           <button
             type="button"
             onClick={() => show()}

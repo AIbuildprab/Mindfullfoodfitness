@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { askAbout } from "@/lib/plan-store";
 import { nav, navGroups, site } from "@/lib/site";
 
 function LockIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -112,6 +113,14 @@ export function Header() {
     setMGroup(null);
   };
 
+  /** "Enquire" in the menu: on the home page open the form directly, elsewhere follow the link. */
+  const enquire = (event: MouseEvent<HTMLAnchorElement>) => {
+    close();
+    if (pathname !== "/") return;
+    event.preventDefault();
+    window.setTimeout(() => askAbout("not-sure"), 60);
+  };
+
   return (
     <>
       <div data-site-chrome className="hidden border-b border-gold/30 bg-[#0b0b0c] text-white lg:block">
@@ -155,7 +164,7 @@ export function Header() {
       <header
         data-site-chrome
         className={`sticky top-0 z-50 border-b border-white/5 text-white transition-colors duration-300 ${
-          solid ? "bg-black" : "bg-black/[0.07]"
+          solid ? "bg-black" : "bg-black lg:bg-black/[0.07]"
         }`}
       >
         <div
@@ -269,15 +278,13 @@ export function Header() {
           </button>
 
           <div className="ml-auto flex items-center gap-2 lg:hidden">
-          <button
-            type="button"
-            disabled
-            title={lockedNote}
-            aria-label={`Sign in (${lockedNote.toLowerCase()})`}
-            className="inline-flex h-11 w-11 shrink-0 cursor-not-allowed items-center justify-center rounded-full border border-white/10 text-white/45"
+          <Link
+            href="/#contact"
+            onClick={(event) => enquire(event)}
+            className="inline-flex h-11 shrink-0 items-center rounded-full border border-white/40 px-5 font-[family-name:var(--font-open-sans)] text-sm font-semibold text-white transition active:bg-white/10"
           >
-            <LockIcon className="h-5 w-5" />
-          </button>
+            Enquire
+          </Link>
           <button
             type="button"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20"
@@ -298,82 +305,131 @@ export function Header() {
         </div>
 
         {open ? (
-          <>
-            <button
-              type="button"
-              aria-label="Close menu"
-              tabIndex={-1}
-              onClick={close}
-              className="menu-fade fixed inset-0 -z-10 cursor-default bg-black/60 lg:hidden"
-            />
-            <div
-              id="mobile-menu"
-              className="menu-in safe-bottom max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-black px-5 pt-1 lg:hidden"
-            >
-              <nav className="flex flex-col font-[family-name:var(--font-open-sans)]" aria-label="Menu">
-                {navGroups.map((entry, idx) => {
-                  if ("items" in entry) {
-                    const expanded = mGroup === entry.id;
-                    return (
-                      <div key={entry.id} className="menu-item border-b border-white/10" style={{ "--i": idx } as CSSProperties}>
-                        <button
-                          type="button"
-                          aria-expanded={expanded}
-                          onClick={() => setMGroup(expanded ? null : entry.id)}
-                          className="flex min-h-12 w-full items-center justify-between text-[15px] text-white"
+          <div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="menu-in fixed inset-0 -z-10 flex flex-col overflow-y-auto bg-black px-6 pt-[4.75rem] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:hidden"
+          >
+            <nav className="font-[family-name:var(--font-open-sans)]" aria-label="Menu">
+              {navGroups.map((entry, idx) => {
+                if ("items" in entry) {
+                  const expanded = mGroup === entry.id;
+                  const current = entry.items.some((item) => item.id === active);
+                  return (
+                    <div key={entry.id} className="menu-item border-b border-white/10" style={{ "--i": idx } as CSSProperties}>
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        onClick={() => setMGroup(expanded ? null : entry.id)}
+                        className={`flex min-h-16 w-full items-center justify-between text-left text-[26px] leading-none font-bold tracking-tight transition-colors ${
+                          expanded || current ? "text-gold-2" : "text-white"
+                        }`}
+                      >
+                        {entry.label}
+                        <svg
+                          viewBox="0 0 12 12"
+                          className={`size-4 text-gold-2 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+                          fill="none"
+                          aria-hidden
                         >
-                          {entry.label}
-                          <svg
-                            viewBox="0 0 12 12"
-                            className={`h-3 w-3 text-gold transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
-                            fill="none"
-                            aria-hidden
-                          >
-                            <path d="m2 4 4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </button>
-                        {expanded ? (
-                          <div className="pb-2 pl-3">
+                          <path d="m2 4 4 4 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+                      <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                        <div className="overflow-hidden">
+                          <div className="mb-4 ml-1 border-l border-gold/50 pl-4">
                             {entry.items.map((item) => (
                               <Link
                                 key={item.id}
                                 href={item.href}
                                 onClick={close}
-                                className="flex min-h-11 items-center text-[14px] text-white/75 hover:text-gold"
+                                tabIndex={expanded ? undefined : -1}
+                                className={`flex min-h-12 items-center text-[17px] transition-colors hover:text-gold-2 ${
+                                  active === item.id ? "font-semibold text-gold-2" : "text-white/80"
+                                }`}
                               >
                                 {item.label}
                               </Link>
                             ))}
                           </div>
-                        ) : null}
+                        </div>
                       </div>
-                    );
-                  }
-                  return (
-                    <Link
-                      key={entry.id}
-                      href={entry.href}
-                      onClick={close}
-                      className="menu-item flex min-h-12 items-center border-b border-white/10 text-[15px] text-white"
-                      style={{ "--i": idx } as CSSProperties}
-                    >
-                      {entry.label}
-                    </Link>
+                    </div>
                   );
-                })}
-                <div className="menu-item py-3" style={{ "--i": 5 } as CSSProperties}>
-                  <button
-                    type="button"
-                    disabled
-                    className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-white/15 px-5 text-sm font-medium text-white/45"
+                }
+                return (
+                  <Link
+                    key={entry.id}
+                    href={entry.href}
+                    onClick={close}
+                    className={`menu-item flex min-h-16 items-center border-b border-white/10 text-[26px] leading-none font-bold tracking-tight transition-colors ${
+                      active === entry.id ? "text-gold-2" : "text-white"
+                    }`}
+                    style={{ "--i": idx } as CSSProperties}
                   >
-                    <LockIcon />
-                    Sign in (locked for now)
-                  </button>
+                    {entry.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="menu-item mt-auto space-y-3 pt-8" style={{ "--i": 6 } as CSSProperties}>
+              <Link
+                href="/#contact"
+                onClick={(event) => enquire(event)}
+                className="flex min-h-14 w-full items-center justify-center rounded-full bg-gold-deep px-6 font-[family-name:var(--font-open-sans)] text-base font-semibold text-white transition active:scale-[0.98]"
+              >
+                Enquire Now
+              </Link>
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={site.phoneHref}
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition active:bg-white/10"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4 text-gold-2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+                  </svg>
+                  Call
+                </a>
+                <a
+                  href={site.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition active:bg-white/10"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4 text-gold-2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19L4 20Z" />
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+              <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center gap-1">
+                  <Social href={site.facebook} label="Facebook">
+                    <svg viewBox="0 0 512 512" className="size-4" fill="currentColor" aria-hidden>
+                      <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z" />
+                    </svg>
+                  </Social>
+                  <Social href={site.instagram} label="Instagram">
+                    <svg viewBox="0 0 448 512" className="size-4" fill="currentColor" aria-hidden>
+                      <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8z" />
+                    </svg>
+                  </Social>
+                  <Social href={site.youtube} label="YouTube">
+                    <svg viewBox="0 0 576 512" className="size-4" fill="currentColor" aria-hidden>
+                      <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" />
+                    </svg>
+                  </Social>
                 </div>
-              </nav>
+                <span className="inline-flex items-center gap-1.5 font-[family-name:var(--font-open-sans)] text-[13px] text-white/45">
+                  <LockIcon className="size-3.5" />
+                  Sign in locked
+                </span>
+              </div>
             </div>
-          </>
+          </div>
         ) : null}
       </header>
     </>

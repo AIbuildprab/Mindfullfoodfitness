@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** `name` and `result` are optional: with neither, the phone stands on its own with no caption. */
+/** `name` and `result` are optional: with neither, the video stands on its own with no caption. */
 export type TestimonialVideo = { src: string; name?: string; result?: string };
 
 export function TestimonialVideos({ items }: { items: readonly TestimonialVideo[] }) {
@@ -39,36 +39,19 @@ export function TestimonialVideos({ items }: { items: readonly TestimonialVideo[
       className="scroll-row -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-6 sm:scroll-px-8 md:scroll-px-0 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-3 md:justify-items-center md:gap-6 md:overflow-visible md:px-0 md:pb-0"
     >
       {items.map((item, index) => (
-        <figure key={item.src} className="shrink-0 snap-start text-center">
-          <div className="relative mx-auto h-[440px] w-[210px] sm:h-[520px] sm:w-[248px]">
-            <div
-              aria-hidden
-              className="absolute z-0 rounded-[1.6rem] bg-black sm:rounded-[1.85rem]"
-              style={{ left: "4.5%", right: "4.5%", top: "1.4%", bottom: "1.4%" }}
+        <figure key={item.src} className="shrink-0 snap-start text-center md:w-full">
+          <div className="group relative mx-auto aspect-[9/16] w-[68vw] max-w-[270px] overflow-hidden rounded-[28px] bg-black shadow-[0_18px_50px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_60px_rgba(0,0,0,0.3)] md:w-full md:max-w-[340px]">
+            <video
+              className="absolute inset-0 h-full w-full bg-black object-cover"
+              src={item.src}
+              aria-label={item.name ? `${item.name} testimonial video` : `Client testimonial video ${index + 1}`}
+              controls
+              muted
+              loop
+              playsInline
+              preload="metadata"
             />
-            <div
-              className="absolute z-20 overflow-hidden rounded-b-[1.35rem] bg-black sm:rounded-b-[1.6rem]"
-              style={{ left: "6%", right: "6%", top: "5%", bottom: "2.5%" }}
-            >
-              <video
-                className="absolute inset-x-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 bg-black object-cover"
-                src={item.src}
-                aria-label={item.name ? `${item.name} testimonial video` : `Client testimonial video ${index + 1}`}
-                controls
-                muted
-                loop
-                playsInline
-                preload="metadata"
-              />
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/mff/iphone-13-e1742838277438.png"
-              alt=""
-              width={332}
-              height={675}
-              className="pointer-events-none absolute inset-0 z-30 h-full w-full"
-            />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gold-2" />
           </div>
           {item.name || item.result ? (
             <figcaption className="mt-4">

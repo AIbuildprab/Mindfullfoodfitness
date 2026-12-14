@@ -152,7 +152,7 @@ export function ReviewCarousel() {
 
   return (
     <div
-      className="mt-10 flex w-full flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:gap-6"
+      className="mt-4 flex w-full flex-col items-stretch gap-4 sm:mt-10 sm:gap-8 lg:flex-row lg:items-center lg:gap-6"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -164,16 +164,17 @@ export function ReviewCarousel() {
         href={site.googleReviews}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-40 shrink-0 self-center text-center text-white"
+        className="flex shrink-0 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 self-center text-center text-white lg:block lg:w-40"
       >
-        <p className="text-lg font-extrabold tracking-wide">EXCELLENT</p>
-        <span className="mt-2 inline-flex justify-center">
+        <p className="text-sm font-extrabold tracking-wide sm:text-lg">EXCELLENT</p>
+        <span className="inline-flex justify-center sm:mt-2">
           <Stars />
         </span>
-        <p className="mt-2 text-xs text-white/80">
-          Based on <strong className="text-white">{site.reviewsCount} reviews</strong>
+        <p className="text-xs text-white/80 sm:mt-2">
+          <span className="hidden lg:inline">Based on </span>
+          <strong className="text-white">{site.reviewsCount} reviews</strong>
         </p>
-        <p className="mt-2 text-2xl font-medium tracking-tight">
+        <p className="text-base font-medium tracking-tight sm:mt-2 sm:text-2xl">
           <span className="text-[#4285F4]">G</span>
           <span className="text-[#EA4335]">o</span>
           <span className="text-[#FBBC05]">o</span>
@@ -214,7 +215,7 @@ export function ReviewCarousel() {
             return (
               <article
                 key={`${review.name}-${position}`}
-                className="rounded-xl bg-[#1a1a1a] p-4 text-left text-white shadow-sm"
+                className="rounded-xl bg-[#1a1a1a] p-3.5 text-left text-white shadow-sm sm:p-4"
                 style={{ flex: `0 0 calc((100cqw - ${(visibleCount - 1) * 16}px) / ${visibleCount})` }}
               >
                 <div className="flex items-start gap-3">
@@ -234,15 +235,15 @@ export function ReviewCarousel() {
                     </span>
                   </span>
                 </div>
-                <div className="mt-2">
+                <div className="mt-1.5 sm:mt-2">
                   <Stars verified />
                 </div>
-                <p className={`mt-2 text-sm leading-relaxed text-white/90 ${expanded ? "" : "line-clamp-4"}`}>
+                <p className={`mt-1.5 text-[13px] leading-relaxed text-white/90 sm:mt-2 sm:text-sm ${expanded ? "" : "line-clamp-3 sm:line-clamp-4"}`}>
                   {review.quote}
                 </p>
                 <button
                   type="button"
-                  className="mt-1 inline-flex min-h-11 items-center pr-3 text-sm text-white/70 hover:text-white"
+                  className="-mb-1.5 inline-flex min-h-11 items-center pr-3 text-[13px] text-white/70 hover:text-white sm:mb-0 sm:mt-1 sm:text-sm"
                   onClick={() => setOpen(expanded ? null : review.name)}
                 >
                   {expanded ? "Hide" : "Read more"}
@@ -262,7 +263,7 @@ export function ReviewCarousel() {
             ›
           </button>
         ) : null}
-        <div className="mt-4 flex justify-center gap-3 md:hidden">
+        <div className="mt-1 flex justify-center gap-3 sm:mt-4 md:hidden">
           <button
             type="button"
             aria-label="Previous review"

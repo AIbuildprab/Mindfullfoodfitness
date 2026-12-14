@@ -10,6 +10,9 @@
   /* Fill colour for white text: 4.7:1 on white where --gold is only 3.2:1. */
   --gold-deep: #86712f;
   --line: rgba(166, 141, 65, 0.35);
+  /* Warm light-section tones. */
+  --cream: #f4efe4;
+  --ivory: #fbf8f1;
 }
 
 @theme inline {
@@ -23,6 +26,8 @@
   --color-bronze: var(--gold);
   --color-bronze-2: var(--gold-2);
   --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-ivory: var(--ivory);
   --font-sans: var(--font-manrope);
   --font-display: var(--font-manrope);
 }
@@ -60,7 +65,7 @@ body {
 }
 
 .pb-cta {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @media (min-width: 1024px) {
@@ -782,4 +787,97 @@ html:has(dialog.info-dialog[open]) {
 }
 .session-range:active::-webkit-slider-thumb {
   transform: scale(1.15);
+}
+
+.check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: check-draw 0.5s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Dark section backdrops: warm gold light from one corner, concentric "weight plate" rings and a fine texture
+   that fade out before they reach the text. Two variants so neighbouring sections don't look the same. */
+.bg-forge,
+.bg-forge-alt {
+  position: relative;
+  isolation: isolate;
+  background-color: #0b0b0c;
+}
+
+.bg-forge {
+  background-image:
+    radial-gradient(ellipse 60% 70% at 100% 0%, rgba(196, 173, 98, 0.2), transparent 68%),
+    radial-gradient(ellipse 50% 55% at 0% 100%, rgba(134, 113, 47, 0.22), transparent 72%);
+}
+
+.bg-forge::before,
+.bg-forge-alt::before,
+.bg-forge::after,
+.bg-forge-alt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-forge::before {
+  background: repeating-radial-gradient(circle at 100% 0%, rgba(196, 173, 98, 0.2) 0 1px, transparent 1px 46px);
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 62%);
+}
+
+.bg-forge::after {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 14px);
+  -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 58%);
+  mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 58%);
+}
+
+.bg-forge-alt {
+  background-image:
+    radial-gradient(ellipse 60% 70% at 0% 0%, rgba(196, 173, 98, 0.18), transparent 68%),
+    radial-gradient(ellipse 50% 55% at 100% 100%, rgba(134, 113, 47, 0.22), transparent 72%);
+}
+
+.bg-forge-alt::before {
+  background: repeating-radial-gradient(circle at 0% 100%, rgba(196, 173, 98, 0.2) 0 1px, transparent 1px 46px);
+  -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 62%);
+}
+
+.bg-forge-alt::after {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 55%);
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 55%);
+}
+
+/* WhatsApp button: a soft ring that pulses outward now and then. */
+.whatsapp-ping {
+  opacity: 0;
+  animation: whatsapp-ping 3.2s cubic-bezier(0, 0, 0.2, 1) 2s infinite;
+}
+
+@keyframes whatsapp-ping {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-ping {
+    animation: none;
+  }
 }

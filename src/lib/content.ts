@@ -97,7 +97,7 @@ export const gallery = [
   { before: "/mff/7b-1.webp", after: "/mff/7a-1.webp", banner: "/mff/1000065801-1.webp" },
   { before: "/mff/8aa.webp", after: "/mff/8aaa.webp", banner: "/mff/8b.webp" },
   { before: "/mff/9b.webp", after: "/mff/9a.webp", banner: "/mff/8b.webp" },
-  { before: "/mff/1000065810-2.webp", after: "/mff/1000065810-3.webp", banner: "/mff/1000065810-1.webp" },
+  { before: "/mff/1000065810-2.webp", after: "/mff/1000065810-3-centred.webp", banner: "/mff/1000065810-1.webp" },
   { before: "/mff/9401-2.webp", after: "/mff/9401-1.webp", banner: "/mff/9401.webp" },
   { before: "/mff/9403.webp", after: "/mff/9403-1.webp", banner: "/mff/9403-2.webp" },
   { before: "/mff/13889-1.webp", after: "/mff/13889-2.webp", banner: "/mff/13889.webp" },
@@ -218,7 +218,7 @@ export const packages = [
       { months: 3, label: "3 months", price: "£750", priceLabel: "£750 Paid in Full" },
       { months: 6, label: "6 months", price: "£1,500", priceLabel: "£1,500 Paid in Full" },
     ],
-    cta: "Book a Free Strategy Call",
+    cta: "Enquire About This Package",
     icon: "/mff/calendar.png",
   },
   {
@@ -232,7 +232,7 @@ export const packages = [
     save: "Save £250 vs two 6-month terms",
     price: "£2,750",
     priceLabel: "£2,750 Paid in Full",
-    cta: "Book a Free Strategy Call",
+    cta: "Enquire About This Package",
     icon: "/mff/crown-1.png",
     highlighted: true,
   },
@@ -305,7 +305,28 @@ export const promisePoints = [
   "Build a sustainable lifestyle that lasts forever",
 ] as const;
 
-export const planOptions = ["3 Months", "6 Months", "12 Months", "One-off session", "Not sure yet"] as const;
+/** What an enquiry can be about. Prices are read from the packages, so the form can never disagree with Pricing. */
+export const planChoices = [
+  { id: "3-months", value: "3 Months", price: packages[0].terms[0].price },
+  { id: "6-months", value: "6 Months", price: packages[0].terms[1].price },
+  { id: "12-months", value: "12 Months", price: packages[1].price },
+  { id: "one-off", value: "One-off session", price: `£${inPersonPricing.perSession}` },
+  { id: "not-sure", value: "Not sure yet", price: "" },
+] as const;
+
+export type PlanId = (typeof planChoices)[number]["id"];
+
+/** Opening line dropped into the message box when a plan is chosen, so the visitor only has to finish the sentence. */
+export const planMessages: Record<PlanId, string> = {
+  "3-months": `Hi Paul, I'm interested in the 3-month MFF Coaching package (${packages[0].terms[0].price}). My question: `,
+  "6-months": `Hi Paul, I'm interested in the 6-month MFF Coaching package (${packages[0].terms[1].price}). My question: `,
+  "12-months": `Hi Paul, I'm interested in the 12-Month Transformation (${packages[1].price}). My question: `,
+  "one-off": `Hi Paul, I'd like to book a one-off 1:1 session (£${inPersonPricing.perSession} each). I'm thinking of ___ session(s) and my goal is: `,
+  "not-sure": "Hi Paul, I'm not sure which option is right for me yet. A bit about my goals: ",
+};
+
+/** Values the contact API accepts for `plan`. */
+export const planOptions: readonly string[] = planChoices.map((choice) => choice.value);
 
 export const appFeatures = [
   "Training, nutrition and mindset tracking in the MFF app",

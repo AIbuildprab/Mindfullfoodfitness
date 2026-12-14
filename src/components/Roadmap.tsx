@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AskAboutPlan } from "@/components/AskAboutPlan";
 import { btnGold } from "@/components/Brand";
 import { packages, phases, roadmap } from "@/lib/content";
-import { site } from "@/lib/site";
 
 const transformation = packages.find((item) => item.id === "12-month");
 const ONLY_SUFFIX = " (12-month only)";
@@ -128,9 +128,13 @@ export function Roadmap() {
 
       <div className="mt-12 flex flex-col items-center gap-3 text-center">
         <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} sheen`}>
-            Book a Free Strategy Call
-          </a>
+          <AskAboutPlan
+            plan="12-months"
+            message="Hi Paul, I've looked at the 12-month roadmap and I'd like to know more about the 12-Month Transformation. My question: "
+            className={`${btnGold} sheen`}
+          >
+            Enquire About the 12-Month Package
+          </AskAboutPlan>
           <a
             href="#pricing"
             onClick={flashPackage}
