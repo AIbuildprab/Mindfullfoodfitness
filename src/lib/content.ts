@@ -277,11 +277,10 @@ export const inPersonIncludes = [
   "Real-time form correction & technique guidance",
   "Motivation and accountability",
   "Training tailored to your individual goals",
-  "Single sessions or 10-session blocks",
 ] as const;
 
-/** Per-session price; a 10-session block is 20% off. */
-export const inPersonPricing = { perSession: 40, blockSessions: 10, blockDiscount: 0.2 } as const;
+/** One-off in-person session price. */
+export const inPersonPricing = { perSession: 40 } as const;
 
 export const gymMembership = {
   name: "Fitness Factory",
@@ -305,7 +304,7 @@ export const promisePoints = [
   "Build a sustainable lifestyle that lasts forever",
 ] as const;
 
-export const planOptions = ["3 Months", "6 Months", "12 Months", "Not sure yet"] as const;
+export const planOptions = ["3 Months", "6 Months", "12 Months", "One-off session", "Not sure yet"] as const;
 
 export const appFeatures = [
   "Training, nutrition and mindset tracking in the MFF app",

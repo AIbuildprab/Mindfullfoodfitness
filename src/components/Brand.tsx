@@ -54,7 +54,7 @@ export function SectionHeading({
   return (
     <div className={`${position} ${className}`}>
       {kicker ? (
-        <Kicker className={justify} iconClassName="h-6 w-6" style={{ fontSize: "1.3125rem", lineHeight: "1.875rem", gap: "0.75rem" }}>
+        <Kicker className={`${justify} ${tone === "dark" ? "!text-gold-2" : ""}`} iconClassName="h-6 w-6" style={{ fontSize: "1.3125rem", lineHeight: "1.875rem", gap: "0.75rem" }}>
           {kicker}
         </Kicker>
       ) : null}
@@ -62,7 +62,7 @@ export function SectionHeading({
       {lede ? (
         <p
           className={`mt-4 max-w-2xl text-pretty ${align === "center" ? "mx-auto" : "mx-auto lg:mx-0"} ${
-            tone === "dark" ? "text-white/75" : "text-neutral-700"
+            tone === "dark" ? "text-white/85" : "text-neutral-700"
           }`}
         >
           {lede}

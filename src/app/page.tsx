@@ -4,7 +4,7 @@ import { btnGold, SectionHeading } from "@/components/Brand";
 import { ContactForm } from "@/components/ContactForm";
 import { GuideForm } from "@/components/GuideForm";
 import { HeroMotion } from "@/components/HeroMotion";
-import { InPersonTraining } from "@/components/InPersonTraining";
+import { OneOffSession } from "@/components/OneOffSession";
 import { PromiseCard } from "@/components/PromiseCard";
 import { PlanDetails } from "@/components/PlanDetails";
 import { Reveal } from "@/components/Reveal";
@@ -52,71 +52,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="programme" className="bg-black py-16 text-white sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
-          <Reveal from="left" className="text-center lg:text-left">
+      <section id="programme" className="bg-black py-14 text-white sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
             <SectionHeading
               kicker="The Programme"
-              align="split"
               tone="dark"
-              lede="This isn’t a programme. It’s a rebuild — the knowledge, structure and mindset to stay in control of your body for life."
+              lede="This isn’t a programme. It’s a rebuild: mindset first, then nutrition, then training."
+              className="mx-auto max-w-3xl"
             >
-              MFF 12-Month Body <span className="text-gold">&amp; Lifestyle Transformation</span>
+              MFF 12-Month Body <span className="text-gold-2">&amp; Lifestyle Transformation</span>
             </SectionHeading>
-            <dl className="mt-8 grid gap-6 text-left sm:grid-cols-3">
-              {[
-                { title: "Mindset first", text: "The habits and accountability that make the rest stick." },
-                { title: "Then nutrition", text: "Food you enjoy, built around your life." },
-                { title: "Then training", text: "Progressive plans, at the gym or at home." },
-              ].map((step) => (
-                <div key={step.title} className="border-t border-gold/50 pt-4">
-                  <dt className="font-bold text-gold">{step.title}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-white/75">{step.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
-              <a href="#roadmap" className={`${btnGold} w-full sm:w-auto`}>
-                See Your 12-Month Roadmap
-              </a>
-              <a
-                href="#pricing"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-white/70 px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition hover:border-white hover:bg-white hover:text-black sm:w-auto"
-              >
-                See the Packages
-              </a>
-            </div>
           </Reveal>
-          <Reveal from="right" className="order-first lg:order-none">
-            <div className="rise-rtl relative pr-3.5 pb-3.5 sm:pr-4 sm:pb-4">
-              <div
-                aria-hidden
-                className="absolute top-3.5 right-0 bottom-0 left-3.5 rounded-2xl bg-gold sm:top-4 sm:left-4"
-              />
-              <Image
-                src="/mff/img.webp"
-                alt="Mindfull Food Fitness coaching"
-                width={919}
-                height={1024}
-                className="relative z-10 w-full rounded-2xl object-cover"
-              />
-            </div>
-          </Reveal>
+          <div className="mt-12 sm:mt-14">
+            <Roadmap />
+          </div>
         </div>
-      </section>
-
-      <section id="roadmap" className="relative overflow-hidden bg-white py-16 sm:py-20">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: "url(/mff/roadmap-bg.webp)",
-            backgroundRepeat: "repeat",
-            backgroundPosition: "center left",
-            backgroundSize: "contain",
-          }}
-        />
-        <Roadmap />
       </section>
 
       <section id="mff-nutrition" className="bg-[#fafafa] py-16 sm:py-20">
@@ -242,7 +193,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading
             kicker="Pricing"
-            lede="Two ways in. Every phase is included in both; only the length of time together differs."
+            lede="Two ways in, both 1:1 online coaching with Paul. Every phase is included in both; only the length of time together differs."
             className="mx-auto max-w-3xl"
           >
             Invest In The Result. <span className="text-gold">Not Another Quick Fix</span>
@@ -353,6 +304,8 @@ export default function HomePage() {
             })}
           </div>
 
+          <OneOffSession />
+
           <div className="mx-auto mt-6 max-w-5xl rounded-3xl bg-white px-6 py-3 shadow-sm ring-1 ring-black/5 sm:px-8">
             <PlanDetails label="Everything included in both packages">
               <ul className="grid gap-x-8 gap-y-3 pb-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -384,12 +337,6 @@ export default function HomePage() {
             <p className="mx-auto mt-4 max-w-2xl">No pressure. No hard sell. Just a straight conversation.</p>
           </Reveal>
         </div>
-      </section>
-
-      <section id="in-person" className="relative isolate overflow-hidden py-16 text-white sm:py-20">
-        <Image src="/mff/gym.webp" alt="" fill className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-black/[0.82]" />
-        <InPersonTraining />
       </section>
 
       <section id="promise" className="bg-white px-4 py-16 sm:px-8 sm:py-[70px]">

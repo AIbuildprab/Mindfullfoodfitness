@@ -1,4 +1,4 @@
-import { packages } from "@/lib/content";
+import { inPersonPricing, packages } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export function JsonLd() {
@@ -18,7 +18,7 @@ export function JsonLd() {
           addressLocality: "Leicester",
           addressCountry: "GB",
         },
-        priceRange: "£750–£2750",
+        priceRange: "£40–£2750",
         makesOffer: packages.flatMap((item) =>
           "terms" in item
             ? item.terms.map((term) => ({
@@ -35,7 +35,14 @@ export function JsonLd() {
                   priceCurrency: "GBP",
                 },
               ],
-        ),
+        ).concat([
+          {
+            "@type": "Offer",
+            name: "One-off in-person session, Leicester",
+            price: String(inPersonPricing.perSession),
+            priceCurrency: "GBP",
+          },
+        ]),
         sameAs: [site.instagram, site.facebook, site.youtube],
       },
       {

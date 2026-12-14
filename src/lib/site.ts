@@ -33,7 +33,6 @@ export const nav = [
   { href: "/#gallery", id: "gallery", label: "Gallery" },
   { href: "/#reviews", id: "reviews", label: "Reviews" },
   { href: "/#pricing", id: "pricing", label: "Pricing" },
-  { href: "/#in-person", id: "in-person", label: "In-Person Training" },
   { href: "/#promise", id: "promise", label: "Promise" },
   { href: "/#about", id: "about", label: "About" },
   { href: "/#contact", id: "contact", label: "Contact" },
@@ -63,14 +62,7 @@ export const navGroups: readonly NavGroup[] = [
       { href: "/#reviews", id: "reviews", label: "Reviews" },
     ],
   },
-  {
-    label: "Pricing",
-    id: "pricing-group",
-    items: [
-      { href: "/#pricing", id: "pricing", label: "Packages" },
-      { href: "/#in-person", id: "in-person", label: "In-Person Training" },
-    ],
-  },
+  { label: "Pricing", href: "/#pricing", id: "pricing" },
   {
     label: "About",
     id: "about-group",
