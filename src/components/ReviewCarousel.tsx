@@ -221,7 +221,7 @@ export function ReviewCarousel() {
                   <ReviewAvatar src={review.avatar} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{review.name}</p>
-                    <p className="text-xs text-white/55">{review.when}</p>
+                    <p className="text-xs text-white/55">Google review</p>
                   </div>
                   <span tabIndex={0} className="group/google relative rounded-sm outline-none">
                     <GoogleMark />

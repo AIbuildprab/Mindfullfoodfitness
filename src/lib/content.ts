@@ -58,19 +58,6 @@ export const phases = [
   },
 ] as const;
 
-export const spotlightQuotes = [
-  {
-    name: "Nathan Cox",
-    quote:
-      "I have been with Paul for the last 6 months and I cannot thank him anymore, he has completely transformed my life I am healthier and fitter than ever. Lets keep this journey going coach. Thanks for everything 🙌💯💪",
-  },
-  {
-    name: "swati mistry",
-    quote:
-      "Paul is a great coach. Even as a fussy vegetarian, he’s managed to create a great menu that supports my goals. His tips make nutrition easy to understand, and his training sessions are fun and engaging. I highly recommend him!",
-  },
-] as const;
-
 export const nutritionPoints = [
   {
     title: "Combine flavour with function",
@@ -116,17 +103,16 @@ export const gallery = [
   { before: "/mff/13889-1.webp", after: "/mff/13889-2.webp", banner: "/mff/13889.webp" },
 ] as const;
 
-/** Client testimonial clips. Swap "Client N" for real names (and an optional `result` line) when ready. */
+/** Client testimonial clips, shown in this order. Add a `name` (and optional `result` line) to a clip to show a caption under it. */
 export const testimonialVideos = [
-  { src: "/mff/17024.mp4", name: "Client 1" },
-  { src: "/mff/17025.mp4", name: "Client 2" },
-  { src: "/mff/17027.mp4", name: "Client 3" },
+  { src: "/mff/17025.mp4" },
+  { src: "/mff/17024.mp4" },
+  { src: "/mff/17027.mp4" },
 ] as const;
 
 export const reviews = [
   {
     name: "Mariusz Dabrowski",
-    when: "6 months ago",
     avatar:
       "https://lh3.googleusercontent.com/a-/ALV-UjXo6_zyl1V7g3oF_wAiuCVY9ccqNFBxwDgrJSOE5O_LA6S-muT3=w80-h80-c-rp-mo-br100",
     quote:
@@ -134,21 +120,18 @@ export const reviews = [
   },
   {
     name: "Adam Bhaiyat",
-    when: "6 months ago",
     avatar: "",
     quote:
       "Not only has paul help me achieve my goals in the gym he has also helped with my meniscus injury. This has saved me from any injections or a key hole surgery. Paul is an absolutely amazing Personal Trainer who is positive and really supportive. He is always ready to answer questions you have. His training programme and diet plan has made an absolute difference to my body and my mindset. I highly recommend Paul. He is not your average PT. If you want to see real change make that move and contact Paul.",
   },
   {
     name: "Martin Willerton",
-    when: "12 months ago",
     avatar: "",
     quote:
       "Paul and I have been working together for the last 4 months. After a consultation Paul developed a personalised plan for me that helped me loose 28lb in the first 13 weeks. All this was done online. I trusted Paul and followed his nutrition and training plan to the dot. He has helped and supported every step of the way providing information on what we’re doing, why we’re doing it and what the changes in my body mean with regards to digestion, energy levels etc. I would 100% recommend Paul to anyone looking for a personal trainer.",
   },
   {
     name: "swati mistry",
-    when: "13 months ago",
     avatar:
       "https://lh3.googleusercontent.com/a/ACg8ocInfX7Edv1uEPEWsuR-YCfZuI40XFi02hQ9-nS8ct1TjzXWEQ=w80-h80-c-rp-mo-br100",
     quote:
@@ -156,7 +139,6 @@ export const reviews = [
   },
   {
     name: "chris larkin",
-    when: "13 months ago",
     avatar:
       "https://lh3.googleusercontent.com/a-/ALV-UjUdaQQc0GU8GNEVRGvWhgVk3MbmQcDqMICOFdy8IWjhlLvapd4j=w80-h80-c-rp-mo-ba12-br100",
     quote:
@@ -164,7 +146,6 @@ export const reviews = [
   },
   {
     name: "Chad Dewar",
-    when: "1 year ago",
     avatar:
       "https://lh3.googleusercontent.com/a-/ALV-UjUVKqFdAMWGRVi_4nTBwZ8X-JjNPWw55kXqZWwbGKNHYRwxkGFP=w80-h80-c-rp-mo-br100",
     quote:
@@ -172,28 +153,24 @@ export const reviews = [
   },
   {
     name: "Nathan Cox",
-    when: "1 year ago",
     avatar: "",
     quote:
       "I have been with Paul for the last 6 months and I cannot thank him anymore, he has completely transformed my life I am healthier and fitter than ever. Lets keep this journey going coach. Thanks for everything.",
   },
   {
     name: "James Atkinson",
-    when: "1 year ago",
     avatar: "",
     quote:
       "After being overweight and unfit for a number of years I knew I had to sort myself out before it was too late. I had never stepped into a gym in my life. Paul created a bespoke meal and workout plan that fitted my busy schedule and pescatarian diet. So far I have lost over 2 stone, but more importantly I feel fitter and healthier.",
   },
   {
     name: "Hinal Karia",
-    when: "1 year ago",
     avatar: "",
     quote:
       "Paul is a brilliant fitness coach, he understood my challenges as a vegetarian, my lifestyle and he is currently working with me to help me achieve my goals. He has given me truly life changing nutritional advice. I have made some big lifestyle changes, learned a lot about nutrition and lost a lot of weight too.",
   },
   {
     name: "Rahim Adat",
-    when: "1 year ago",
     avatar:
       "https://lh3.googleusercontent.com/a-/ALV-UjU1egH2QY9ObPcR_Z38I8ASlErjVftO3efUbTN5-uY9SK4dHO6cpg=w80-h80-c-rp-mo-ba12-br100",
     quote:
@@ -211,7 +188,7 @@ export const includedInBoth = [
   { title: "Personalised, progressive training plan", text: "gym or home, increasing as you do" },
   { title: "The MFF Habit System", text: "sleep, hydration, movement, mindfulness" },
   { title: "Weekly 1:1 video check-in with Paul", text: "" },
-  { title: "Private 1:1 WhatsApp support", text: "" },
+  { title: "Private 1:1 WhatsApp support", text: "replies within 24 hours, Mon–Sat" },
   { title: "Unlimited plan updates", text: "as your body changes" },
   { title: "Access to the MFF App", text: "training, nutrition and mindset tracking" },
   { title: "Custom nutrition updates", text: "as you move from fat loss into building" },
@@ -220,6 +197,8 @@ export const includedInBoth = [
   { title: "Metabolism & nutrition education", text: "fat-loss to muscle-building progression" },
   { title: "Reverse-diet or maintenance strategy", text: "so the results stay" },
   { title: "MFF Welcome Pack & Recipe Book", text: "" },
+  { title: "Monthly MFF Challenges", text: "steps, mindfulness, sleep, consistency" },
+  { title: "MFF Private Community", text: "lifetime access comes with the 12-month package" },
 ] as const;
 
 /** The two extras that only the 12-month package includes. */
@@ -239,7 +218,7 @@ export const packages = [
       { months: 3, label: "3 months", price: "£750", priceLabel: "£750 Paid in Full" },
       { months: 6, label: "6 months", price: "£1,500", priceLabel: "£1,500 Paid in Full" },
     ],
-    cta: "Book a Strategy Call",
+    cta: "Book a Free Strategy Call",
     icon: "/mff/calendar.png",
   },
   {
@@ -253,7 +232,7 @@ export const packages = [
     save: "Save £250 vs two 6-month terms",
     price: "£2,750",
     priceLabel: "£2,750 Paid in Full",
-    cta: "Book a Strategy Call",
+    cta: "Book a Free Strategy Call",
     icon: "/mff/crown-1.png",
     highlighted: true,
   },
@@ -268,23 +247,27 @@ export const offers = packages.map((item) => ({
 export const roadmap = [
   {
     n: "01",
+    months: "Months 1–3",
     title: "Foundation & Fat Loss",
-    body: "The audit, the blueprint, the habits. Fat loss starts here, on a base that holds.",
+    body: "The audit, the blueprint, the habits. Fat loss starts on a base that holds.",
   },
   {
     n: "02",
+    months: "Months 4–6",
     title: "Build",
-    body: "Progressive training, nutrition that adapts, and the education to understand why it works.",
+    body: "Progressive training and nutrition that adapts as you do.",
   },
   {
     n: "03",
+    months: "Months 7–9",
     title: "Mastery",
-    body: "Metabolism, hormones, biofeedback. Learn to read your body and adjust without me.",
+    body: "Metabolism, hormones, biofeedback. Learn to read your body.",
   },
   {
     n: "04",
+    months: "Months 10–12",
     title: "Sustain",
-    body: "Reverse diet or maintenance, peak week, photoshoot, graduation. Results you keep.",
+    body: "Maintenance, peak week, photoshoot, graduation. Results you keep.",
   },
 ] as const;
 

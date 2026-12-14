@@ -5,7 +5,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { nav, navGroups, site } from "@/lib/site";
-import { UserIcon } from "./UserIcon";
+
+function LockIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+    </svg>
+  );
+}
+
+const lockedNote = "Sign in is locked for now";
 
 function Social({ href, label, children }: { href: string; label: string; children: ReactNode }) {
   return (
@@ -247,24 +257,27 @@ export function Header() {
             })}
           </nav>
 
-          <Link
-            href="/login"
-            aria-label="Sign in"
-            className="hidden shrink-0 items-center gap-2 rounded-full border border-white/30 px-3.5 py-2.5 font-[family-name:var(--font-open-sans)] text-[14px] font-medium text-white transition hover:border-gold hover:text-gold lg:inline-flex"
+          <button
+            type="button"
+            disabled
+            title={lockedNote}
+            aria-label={`Sign in (${lockedNote.toLowerCase()})`}
+            className="hidden shrink-0 cursor-not-allowed items-center gap-2 rounded-full border border-white/15 px-3.5 py-2.5 font-[family-name:var(--font-open-sans)] text-[14px] font-medium text-white/45 lg:inline-flex"
           >
-            <UserIcon />
+            <LockIcon />
             <span className="hidden xl:inline">Sign in</span>
-          </Link>
+          </button>
 
           <div className="ml-auto flex items-center gap-2 lg:hidden">
-          <Link
-            href="/login"
-            onClick={close}
-            aria-label="Sign in"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20"
+          <button
+            type="button"
+            disabled
+            title={lockedNote}
+            aria-label={`Sign in (${lockedNote.toLowerCase()})`}
+            className="inline-flex h-11 w-11 shrink-0 cursor-not-allowed items-center justify-center rounded-full border border-white/10 text-white/45"
           >
-            <UserIcon className="h-5 w-5" />
-          </Link>
+            <LockIcon className="h-5 w-5" />
+          </button>
           <button
             type="button"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20"
@@ -349,14 +362,14 @@ export function Header() {
                   );
                 })}
                 <div className="menu-item py-3" style={{ "--i": 5 } as CSSProperties}>
-                  <Link
-                    href="/login"
-                    onClick={close}
-                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-sm font-medium text-white"
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-white/15 px-5 text-sm font-medium text-white/45"
                   >
-                    <UserIcon className="h-4 w-4" />
-                    Sign in
-                  </Link>
+                    <LockIcon />
+                    Sign in (locked for now)
+                  </button>
                 </div>
               </nav>
             </div>

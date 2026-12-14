@@ -1,15 +1,15 @@
 import Image from "next/image";
 import { BeforeAfter } from "@/components/BeforeAfter";
-import { btnGold, Kicker } from "@/components/Brand";
+import { btnGold, SectionHeading } from "@/components/Brand";
 import { ContactForm } from "@/components/ContactForm";
 import { GuideForm } from "@/components/GuideForm";
 import { HeroMotion } from "@/components/HeroMotion";
 import { InPersonTraining } from "@/components/InPersonTraining";
-import { PhaseTabs } from "@/components/PhaseTabs";
 import { PromiseCard } from "@/components/PromiseCard";
 import { PlanDetails } from "@/components/PlanDetails";
 import { Reveal } from "@/components/Reveal";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { Roadmap } from "@/components/Roadmap";
 import { TermPicker } from "@/components/TermPicker";
 import { TestimonialVideos } from "@/components/TestimonialVideos";
 import {
@@ -20,8 +20,6 @@ import {
   nutritionPoints,
   packages,
   promisePoints,
-  roadmap,
-  spotlightQuotes,
   testimonialVideos,
 } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -42,19 +40,13 @@ export default function HomePage() {
       <section id="testimonials" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <Kicker
-              className="justify-center"
-              iconClassName="h-8 w-8"
-              style={{ fontSize: "1.5rem", lineHeight: "2rem", gap: "0.75rem" }}
+            <SectionHeading
+              kicker="Client Stories"
+              lede="Real clients, in their own words, on what changed once they stopped chasing quick fixes."
+              className="mx-auto max-w-3xl"
             >
-              Client Stories
-            </Kicker>
-            <h2 className="mt-3 text-center text-4xl font-black sm:text-5xl">
               Hear It From <span className="text-gold">My Clients</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-center text-neutral-700">
-              Real clients, in their own words, on what changed once they stopped chasing quick fixes.
-            </p>
+            </SectionHeading>
           </Reveal>
           <TestimonialVideos items={testimonialVideos} />
         </div>
@@ -63,22 +55,36 @@ export default function HomePage() {
       <section id="programme" className="bg-black py-16 text-white sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal from="left" className="text-center lg:text-left">
-            <Kicker
-              className="!text-white justify-center lg:justify-start"
-              iconClassName="h-8 w-8"
-              style={{ fontSize: "1.5rem", lineHeight: "2rem", gap: "0.75rem" }}
+            <SectionHeading
+              kicker="The Programme"
+              align="split"
+              tone="dark"
+              lede="This isn’t a programme. It’s a rebuild — the knowledge, structure and mindset to stay in control of your body for life."
             >
-              The Programme
-            </Kicker>
-            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
-              MFF 12-Month Body <span className="rise-ltr inline-block text-gold">& Lifestyle Transformation</span>
-            </h2>
-            <p className="rise-bottom mt-4 max-w-2xl text-white/75">
-              This isn’t a programme. It’s a rebuild — the knowledge, structure and mindset to stay in control of your
-              body for life.
-            </p>
-            <div className="mt-8">
-              <PhaseTabs />
+              MFF 12-Month Body <span className="text-gold">&amp; Lifestyle Transformation</span>
+            </SectionHeading>
+            <dl className="mt-8 grid gap-6 text-left sm:grid-cols-3">
+              {[
+                { title: "Mindset first", text: "The habits and accountability that make the rest stick." },
+                { title: "Then nutrition", text: "Food you enjoy, built around your life." },
+                { title: "Then training", text: "Progressive plans, at the gym or at home." },
+              ].map((step) => (
+                <div key={step.title} className="border-t border-gold/50 pt-4">
+                  <dt className="font-bold text-gold">{step.title}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-white/75">{step.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
+              <a href="#roadmap" className={`${btnGold} w-full sm:w-auto`}>
+                See Your 12-Month Roadmap
+              </a>
+              <a
+                href="#pricing"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-white/70 px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition hover:border-white hover:bg-white hover:text-black sm:w-auto"
+              >
+                See the Packages
+              </a>
             </div>
           </Reveal>
           <Reveal from="right" className="order-first lg:order-none">
@@ -99,30 +105,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white pt-16 pb-6 sm:pt-20 sm:pb-8">
-        <Reveal className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Kicker
-            className="justify-center"
-            iconClassName="h-8 w-8"
-            style={{ fontSize: "1.5rem", lineHeight: "2rem", gap: "0.75rem" }}
-          >
-            Real Results
-          </Kicker>
-          <h2 className="mt-3 text-center text-4xl font-black">
-            The Results <span className="text-gold">Behind MFF</span>
-          </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {spotlightQuotes.map((quote) => (
-              <blockquote key={quote.name} className="rounded-2xl border border-black/10 bg-[#fafafa] p-6">
-                <p className="text-sm leading-relaxed text-neutral-700">{quote.quote}</p>
-                <footer className="mt-4 text-sm font-semibold">{quote.name}</footer>
-              </blockquote>
-            ))}
-          </div>
-        </Reveal>
+      <section id="roadmap" className="relative overflow-hidden bg-white py-16 sm:py-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: "url(/mff/roadmap-bg.webp)",
+            backgroundRepeat: "repeat",
+            backgroundPosition: "center left",
+            backgroundSize: "contain",
+          }}
+        />
+        <Roadmap />
       </section>
 
-      <section id="mff-nutrition" className="bg-[#fafafa] pt-6 pb-16 sm:pt-8 sm:pb-20">
+      <section id="mff-nutrition" className="bg-[#fafafa] py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal from="left">
             <Image
@@ -134,12 +131,9 @@ export default function HomePage() {
             />
           </Reveal>
           <Reveal from="up" delay={80} className="text-center lg:text-left">
-            <Kicker className="justify-center lg:justify-start" iconClassName="h-6 w-6" style={{ fontSize: "1.3125rem", lineHeight: "1.875rem", gap: "0.75rem" }}>
-              MFF Nutrition
-            </Kicker>
-            <h2 className="mt-3 text-4xl font-black">
+            <SectionHeading kicker="MFF Nutrition" align="split">
               The MFF <span className="text-gold">Nutrition System</span>
-            </h2>
+            </SectionHeading>
             <p className="mt-4 leading-relaxed text-neutral-700">
               Most coaches hand you a meal plan. I teach you how to build meals that fit your life and your goals —
               because I’ve lived both sides: the chef and the coach.
@@ -161,14 +155,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="whats-included" className="bg-black py-8 text-white sm:py-10">
+      <section id="whats-included" className="bg-black py-12 text-white sm:py-14">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal from="left" className="text-center lg:text-left">
-            <Kicker className="justify-center lg:justify-start">Included</Kicker>
-            <h2 className="mt-3 text-4xl font-black">
+            <SectionHeading kicker="Included" align="split" tone="dark">
               What&apos;s <span className="text-gold">Included</span>
-            </h2>
-            <p className="mt-3 text-white/70">Included in every package:</p>
+            </SectionHeading>
+            <p className="mt-4 text-white/70">Included in every package:</p>
             <div className="mt-4 grid gap-x-8 gap-y-3 text-left sm:grid-cols-2">
               {[included.slice(0, 4), included.slice(4)].map((column) => (
                 <ul key={column[0]} className="space-y-3">
@@ -203,16 +196,9 @@ export default function HomePage() {
 
       <section id="gallery" className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Kicker
-            className="justify-center !text-lg sm:!text-[1.875rem] sm:!leading-9"
-            iconClassName="h-8 w-8 sm:h-12 sm:w-12"
-            style={{ gap: "0.75rem" }}
-          >
-            Gallery
-          </Kicker>
-          <h2 className="mt-3 text-center text-4xl font-black">
+          <SectionHeading kicker="Gallery">
             Transformations <span className="text-gold">Gallery</span>
-          </h2>
+          </SectionHeading>
           <div className="scroll-row -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
             {gallery.map((item) => (
               <article key={item.before} className="w-[84%] shrink-0 snap-center overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm sm:w-auto">
@@ -237,9 +223,9 @@ export default function HomePage() {
           }}
         />
         <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="text-center text-3xl leading-tight font-bold sm:text-[40px] sm:leading-[50px]">
+          <SectionHeading tone="dark">
             What <span className="text-gold">Clients Say</span>
-          </h2>
+          </SectionHeading>
           <a
             href={site.googleReviews}
             target="_blank"
@@ -252,27 +238,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="pricing" className="bg-[#fafafa] py-10 sm:py-10">
+      <section id="pricing" className="bg-[#fafafa] py-12 sm:py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Kicker
-            className="justify-center"
-            iconClassName="h-6 w-6"
-            style={{ fontSize: "1.3125rem", lineHeight: "1.875rem", gap: "0.75rem" }}
+          <SectionHeading
+            kicker="Pricing"
+            lede="Two ways in. Every phase is included in both; only the length of time together differs."
+            className="mx-auto max-w-3xl"
           >
-            Pricing
-          </Kicker>
-          <h2 className="mx-auto mt-3 max-w-3xl text-center text-4xl font-black">
             Invest In The Result. <span className="text-gold">Not Another Quick Fix</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-neutral-700">
-            Two ways in. Every phase is included in both; only the length of time together differs.
-          </p>
+          </SectionHeading>
           <div className="mx-auto mt-8 grid max-w-5xl items-stretch gap-8 lg:grid-cols-2 lg:gap-6">
             {packages.map((item) => {
               const featured = "highlighted" in item && item.highlighted;
               return (
                 <article
                   key={item.id}
+                  id={`package-${item.id}`}
                   className={`lift relative flex h-full flex-col rounded-3xl p-6 shadow-sm sm:p-7 ${
                     featured
                       ? "bg-gradient-to-b from-gold/[0.12] via-white to-white ring-2 ring-gold"
@@ -306,6 +287,17 @@ export default function HomePage() {
                     <p className="text-sm font-semibold">{item.lead}</p>
                     {"note" in item && item.note ? (
                       <p className="mt-1 text-sm text-neutral-700">{item.note}</p>
+                    ) : null}
+                    {featured ? (
+                      <a
+                        href="#roadmap"
+                        className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-gold-deep underline decoration-gold/50 underline-offset-4 transition hover:decoration-gold-deep"
+                      >
+                        See your 12-month roadmap
+                        <svg viewBox="0 0 12 12" className="size-3" fill="none" aria-hidden>
+                          <path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </a>
                     ) : null}
                   </div>
                   <ul className="mt-5 space-y-2.5 border-t border-black/10 pt-5">
@@ -384,7 +376,7 @@ export default function HomePage() {
             <h3 className="text-xl font-black tracking-wide uppercase">Not sure which option is right for you?</h3>
             <p className="mx-auto mt-4 max-w-2xl">You don’t have to figure it out alone.</p>
             <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} sheen mt-5`}>
-              Book a FREE Strategy Call
+              Book a Free Strategy Call
             </a>
             <p className="mx-auto mt-5 max-w-md">
               We’ll look at where you are now, where you want to go and whether MFF is the right fit for you.
@@ -394,50 +386,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-white py-16 sm:py-[70px]">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: "url(/mff/roadmap-bg.webp)",
-            backgroundRepeat: "repeat",
-            backgroundPosition: "center left",
-            backgroundSize: "contain",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-5 text-center sm:px-8">
-          <div className="flex justify-center">
-            <Kicker
-              iconClassName="h-6 w-6"
-              style={{ fontSize: "1.3125rem", lineHeight: "1.875rem", gap: "0.75rem" }}
-            >
-              The Complete Transformation
-            </Kicker>
-          </div>
-          <h2 className="mt-3 text-4xl font-black sm:text-[40px] sm:leading-[50px]">
-            Your 12-Month <span className="text-gold">Roadmap</span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-[33.6rem] text-[#303030]">
-            A structured journey with clear phases, designed to help you build habits, make progress and achieve lasting
-            results.
-          </p>
-          <div className="relative mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="absolute top-7 right-[12.5%] left-[12.5%] hidden h-px bg-gold lg:block" />
-            {roadmap.map((step) => (
-              <article key={step.n} className="relative">
-                <p className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold-deep text-[22px] font-semibold text-white">
-                  {step.n}
-                </p>
-                <h3 className="mt-4 text-sm font-semibold tracking-wide uppercase">{step.title}</h3>
-                <div className="mx-auto mt-3 h-px w-10 bg-gold" />
-                <p className="mt-3 text-sm leading-relaxed text-neutral-600">{step.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="in-person" className="relative isolate overflow-hidden py-16 text-white sm:py-[90px]">
+      <section id="in-person" className="relative isolate overflow-hidden py-16 text-white sm:py-20">
         <Image src="/mff/gym.webp" alt="" fill className="object-cover" sizes="100vw" />
         <div className="absolute inset-0 bg-black/[0.82]" />
         <InPersonTraining />
@@ -508,24 +457,19 @@ export default function HomePage() {
             </div>
             <div className="rise-ltr absolute top-8 left-0 z-30 flex items-center gap-3 rounded-2xl bg-gold-deep px-4 py-3 text-white shadow-lg sm:top-12">
               <Image src="/mff/muscle.png" alt="" width={40} height={40} className="h-10 w-10" />
-              <p>
-                <span className="block text-2xl font-black leading-none">17+</span>
-                <span className="text-[10px] font-semibold tracking-wide uppercase">Years’ experience</span>
+              <p className="leading-tight">
+                <span className="block text-sm font-black">17 yrs in Michelin kitchens</span>
+                <span className="mt-1 block text-[11px] font-semibold tracking-wide uppercase">
+                  Coaching since {site.established}
+                </span>
               </p>
             </div>
           </Reveal>
           <Reveal from="right" className="text-center lg:text-left">
-            <Kicker
-              className="rise-ttb justify-center lg:justify-start"
-              iconClassName="h-8 w-8"
-              style={{ fontSize: "1.5rem", lineHeight: "2rem", gap: "0.75rem" }}
-            >
-              About Paul
-            </Kicker>
-            <h2 className="rise-rtl mt-3 text-4xl font-black sm:text-5xl">
+            <SectionHeading kicker="About Paul" align="split">
               The Story <span className="text-gold">Behind MFF</span>
-            </h2>
-            <div className="rise-bottom mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
+            </SectionHeading>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
               <p>
                 For 17 years I worked in Michelin-star kitchens. Food, discipline and performance under pressure —
                 every day.
@@ -542,9 +486,15 @@ export default function HomePage() {
                 keep.
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#pricing" className={btnGold}>
-                See Pricing
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} w-full sm:w-auto`}>
+                Book a Free Strategy Call
+              </a>
+              <a
+                href="#pricing"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-gold-deep px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-gold-deep transition hover:bg-gold-deep hover:text-white sm:w-auto"
+              >
+                See the Packages
               </a>
             </div>
           </Reveal>
@@ -562,17 +512,10 @@ export default function HomePage() {
       >
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#FAFAFA]/65" />
         <div className="relative mx-auto w-full max-w-3xl px-5 text-center sm:px-8">
-          <Reveal>
-            <div className="flex justify-center">
-              <Kicker className="!text-lg" iconClassName="h-6 w-6">
-                Start with the free guide
-              </Kicker>
-            </div>
-          </Reveal>
-          <Reveal from="pop" delay={90}>
-            <h2 className="mt-3 text-4xl font-black">
+          <Reveal from="pop">
+            <SectionHeading kicker="Start with the free guide">
               High protein <span className="text-gold">Indian vegan</span> recipe book
-            </h2>
+            </SectionHeading>
           </Reveal>
           <Reveal delay={160}>
             <GuideForm />
@@ -611,6 +554,19 @@ export default function HomePage() {
                   <span className="mt-1 block text-sm">{site.email}</span>
                 </span>
               </a>
+              <p className="mt-2 flex flex-wrap items-center justify-center gap-x-5 text-sm lg:justify-start">
+                <a href={site.phoneHref} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                  {site.phoneDisplay}
+                </a>
+                <a
+                  href={site.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                >
+                  WhatsApp
+                </a>
+              </p>
             </div>
           </div>
           <div className="px-5 py-8 text-center sm:px-10 sm:py-12 lg:px-12 lg:text-left">

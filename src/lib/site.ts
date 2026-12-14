@@ -30,15 +30,16 @@ export const nav = [
   { href: "/#programme", id: "programme", label: "The Programme" },
   { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
   { href: "/#whats-included", id: "whats-included", label: "What’s Included" },
-  { href: "/#pricing", id: "pricing", label: "Pricing" },
   { href: "/#gallery", id: "gallery", label: "Gallery" },
-  { href: "/#promise", id: "promise", label: "Promise" },
   { href: "/#reviews", id: "reviews", label: "Reviews" },
+  { href: "/#pricing", id: "pricing", label: "Pricing" },
+  { href: "/#in-person", id: "in-person", label: "In-Person Training" },
+  { href: "/#promise", id: "promise", label: "Promise" },
   { href: "/#about", id: "about", label: "About" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ] as const;
 
-/** Compact header navigation: groups fold the nine page sections into five choices. */
+/** Compact header navigation: groups fold the page sections into five choices. */
 export type NavGroup =
   | { label: string; href: string; id: string }
   | { label: string; id: string; items: readonly { href: string; id: string; label: string }[] };
@@ -53,7 +54,6 @@ export const navGroups: readonly NavGroup[] = [
       { href: "/#whats-included", id: "whats-included", label: "What’s Included" },
     ],
   },
-  { label: "Pricing", href: "/#pricing", id: "pricing" },
   {
     label: "Results",
     id: "results-group",
@@ -61,9 +61,23 @@ export const navGroups: readonly NavGroup[] = [
       { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
       { href: "/#gallery", id: "gallery", label: "Gallery" },
       { href: "/#reviews", id: "reviews", label: "Reviews" },
+    ],
+  },
+  {
+    label: "Pricing",
+    id: "pricing-group",
+    items: [
+      { href: "/#pricing", id: "pricing", label: "Packages" },
+      { href: "/#in-person", id: "in-person", label: "In-Person Training" },
+    ],
+  },
+  {
+    label: "About",
+    id: "about-group",
+    items: [
+      { href: "/#about", id: "about", label: "About Paul" },
       { href: "/#promise", id: "promise", label: "Our Promise" },
     ],
   },
-  { label: "About", href: "/#about", id: "about" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ];

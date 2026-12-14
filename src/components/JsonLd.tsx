@@ -1,3 +1,4 @@
+import { packages } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export function JsonLd() {
@@ -18,6 +19,23 @@ export function JsonLd() {
           addressCountry: "GB",
         },
         priceRange: "£750–£2750",
+        makesOffer: packages.flatMap((item) =>
+          "terms" in item
+            ? item.terms.map((term) => ({
+                "@type": "Offer",
+                name: `${item.name}, ${term.label}`,
+                price: term.price.replace(/[^\d.]/g, ""),
+                priceCurrency: "GBP",
+              }))
+            : [
+                {
+                  "@type": "Offer",
+                  name: item.name,
+                  price: item.price.replace(/[^\d.]/g, ""),
+                  priceCurrency: "GBP",
+                },
+              ],
+        ),
         sameAs: [site.instagram, site.facebook, site.youtube],
       },
       {

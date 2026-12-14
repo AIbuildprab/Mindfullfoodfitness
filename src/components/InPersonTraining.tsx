@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { btnGold } from "@/components/Brand";
+import { btnGold, SectionHeading } from "@/components/Brand";
 import { InfoDialog } from "@/components/InfoDialog";
 import { Reveal } from "@/components/Reveal";
 import { gymLocation, gymMembership, inPersonIncludes, inPersonPricing } from "@/lib/content";
@@ -24,13 +24,15 @@ export function InPersonTraining() {
 
   return (
     <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-      <Reveal className="mx-auto max-w-2xl text-center">
-        <h2 className="text-4xl font-black text-balance sm:text-5xl">
+      <Reveal>
+        <SectionHeading
+          kicker="1:1 In Person"
+          tone="dark"
+          lede="One-to-one sessions in Leicester. Real-time coaching, limited spaces."
+          className="mx-auto max-w-2xl"
+        >
           Train With Me <span className="text-gold">In Person</span>
-        </h2>
-        <p className="mt-4 text-lg text-white/85 text-pretty">
-          One-to-one sessions in Leicester. Real-time coaching, limited spaces.
-        </p>
+        </SectionHeading>
       </Reveal>
 
       <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-8">

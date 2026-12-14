@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Kicker } from "@/components/Brand";
+import { btnGold, Kicker } from "@/components/Brand";
+import { site } from "@/lib/site";
 
 export function HeroMotion() {
   return (
@@ -83,11 +84,14 @@ export function HeroMotion() {
               <p>I’ll help you transform your body — then teach you how to keep it.</p>
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} w-full sm:w-auto`}>
+                Book a Free Strategy Call
+              </a>
               <a
-                href="#whats-included"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-full border-2 border-white/70 bg-transparent px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition hover:border-white hover:bg-white hover:text-black sm:w-auto"
+                href="#pricing"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-white/70 bg-transparent px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition hover:border-white hover:bg-white hover:text-black sm:w-auto"
               >
-                See What’s Included
+                See the Packages
               </a>
             </div>
           </div>

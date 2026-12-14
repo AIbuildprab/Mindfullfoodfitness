@@ -78,7 +78,24 @@ export function Footer() {
                 />
                 <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.6" />
               </svg>
-              <span>Online coaching — UK & Worldwide</span>
+              <span>
+                Online coaching — UK &amp; Worldwide
+                <br />
+                1:1 training — Leicester
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+              </svg>
+              <span className="flex flex-wrap items-center gap-x-4">
+                <a href={site.phoneHref} className="inline-flex min-h-11 items-center hover:text-gold">
+                  {site.phoneDisplay}
+                </a>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-gold">
+                  WhatsApp
+                </a>
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0" fill="none" aria-hidden>
