@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: { formats: ["image/avif", "image/webp"] },
+  // The recipe book PDF is read from disk by the contact route, so make sure it ships with that function.
+  outputFileTracingIncludes: { "/api/contact": ["./private-assets/**/*"] },
   async headers() {
     return [
       {

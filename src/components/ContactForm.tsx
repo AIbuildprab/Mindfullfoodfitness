@@ -25,12 +25,11 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, kind: "apply" }),
       });
-      const json = (await res.json()) as { ok?: boolean; whatsapp?: string };
+      const json = (await res.json()) as { ok?: boolean };
       if (!res.ok || !json.ok) throw new Error("failed");
       setStatus("ok");
-      setMessage("Application sent. Paul will come back to you within 24 hours.");
+      setMessage("Application sent. Check your inbox for a confirmation. Paul will come back to you within 24 hours.");
       form.reset();
-      if (json.whatsapp) window.open(json.whatsapp, "_blank", "noopener,noreferrer");
     } catch {
       setStatus("error");
       setMessage(`Something went wrong. Email ${site.email} instead.`);
@@ -39,6 +38,13 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="mt-6 grid gap-3 sm:grid-cols-2">
+      <input
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
       <label>
         <span className="sr-only">Name</span>
         <input name="name" required autoComplete="name" placeholder="Your Name" className={field} />

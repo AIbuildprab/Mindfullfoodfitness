@@ -12,28 +12,36 @@ export function GuideForm() {
     setStatus("sending");
     setMessage("");
     const form = event.currentTarget;
-    const email = String(new FormData(form).get("email") ?? "");
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "");
+    const website = String(data.get("website") ?? "");
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "guide", email }),
+        body: JSON.stringify({ kind: "guide", email, website }),
       });
-      const json = (await res.json()) as { ok?: boolean; whatsapp?: string };
+      const json = (await res.json()) as { ok?: boolean };
       if (!res.ok || !json.ok) throw new Error("failed");
       setStatus("ok");
-      setMessage("Request received. Paul will send the guide, and you’ll also get his emails. Unsubscribe any time.");
+      setMessage("Done. Your recipe book is on its way to your inbox. Check spam or promotions if it doesn’t show up.");
       form.reset();
-      if (json.whatsapp) window.open(json.whatsapp, "_blank", "noopener,noreferrer");
     } catch {
       setStatus("error");
-      setMessage(`Something went wrong. Email ${site.email} and Paul will send the guide.`);
+      setMessage(`Something went wrong. Email ${site.email} and Paul will send you the recipe book.`);
     }
   }
 
   return (
     <form onSubmit={onSubmit} className="mx-auto mt-8 flex max-w-xl flex-col flex-wrap gap-3 sm:flex-row">
+      <input
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
       <label className="min-w-0 flex-1">
         <span className="sr-only">Email</span>
         <input
@@ -57,7 +65,7 @@ export function GuideForm() {
           {message}
         </p>
       ) : (
-        <p className="basis-full text-sm text-neutral-500">You’ll also get my emails. Unsubscribe any time.</p>
+        <p className="basis-full text-sm text-neutral-500">You’ll get the PDF by email, plus the odd recipe and training tip from me. Unsubscribe any time.</p>
       )}
     </form>
   );
