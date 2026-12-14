@@ -51,9 +51,9 @@ export const phases = [
       [
         "Reverse Dieting or Maintenance Strategy",
         "Lifestyle Freedom Coaching",
-        "Final Peak Week Plan + Professional Photoshoot",
+        "Final Peak Week Plan + Professional Photoshoot (12-month only)",
       ],
-      ["Mindfull Living Graduation Session", "Lifetime Access to the MFF Community + App"],
+      ["Mindfull Living Graduation Session", "Lifetime Access to the MFF Community + App (12-month only)"],
     ],
   },
 ] as const;
@@ -201,49 +201,36 @@ export const reviews = [
   },
 ] as const;
 
+const coreFeatures = [
+  "All four MFF phases: Foundation & Fat Loss, Build, Mastery, Sustain",
+  "Complete lifestyle audit and goal-setting call: mindset, nutrition and training",
+  "Personalised nutrition blueprint, built around food you actually like, with training-day and rest-day versions",
+  "Personalised, progressive training plan: gym or home",
+  "The MFF Habit System: sleep, hydration, movement, mindfulness",
+  "Weekly 1:1 video check-in with Paul",
+  "Private 1:1 WhatsApp support",
+  "Unlimited plan updates as your body changes",
+  "Access to the MFF App: training, nutrition and mindset tracking",
+  "Metabolism, hormone and fuel-source education",
+  "Mindset challenges and accountability tasks",
+  "Reverse-diet or maintenance strategy",
+  "MFF Welcome Pack and MFF Recipe Book",
+] as const;
+
 export const packages = [
   {
-    id: "3-month",
-    name: "3-Month Foundation",
-    kicker: "3-Month Foundation",
-    lead: "Prefer to start smaller?",
+    id: "coaching",
+    name: "MFF Coaching",
+    kicker: "MFF Coaching",
+    lead: "Every phase of the system, over the term that suits you.",
     summary:
-      "The Foundation block. For people who want to start properly: the audit, the plan, the habits — and 12 weeks of coaching to make them stick.",
-    features: [
-      "Complete lifestyle audit and goal-setting call — mindset, nutrition and training.",
-      "Personalised nutrition blueprint, built around food you actually like, with training-day and rest-day versions",
-      "Personalised training plan — gym or home",
-      "The MFF Habit System: sleep, hydration, movement, mindfulness",
-      "Weekly video check-in with Paul",
-      "Private 1:1 WhatsApp support",
-      "Unlimited plan updates as your body changes",
-      "Access to the MFF App — training, nutrition and mindset tracking",
-      "MFF Welcome Pack and MFF Recipe Book",
+      "The full MFF system on a shorter runway. Choose 3 or 6 months: you get all four phases either way, and the longer term gives each one more time to stick.",
+    terms: [
+      { months: 3, label: "3 months", price: "£750", priceLabel: "£750 Paid in Full" },
+      { months: 6, label: "6 months", price: "£1,500", priceLabel: "£1,500 Paid in Full" },
     ],
-    place: "Where it sits in the system: Phase 1 — Foundation & Fat Loss, first 12 weeks.",
-    price: "£750",
-    priceLabel: "£750 Paid in Full",
+    features: coreFeatures,
     icon: "/mff/calendar.png",
-  },
-  {
-    id: "6-month",
-    name: "6-Month Build",
-    kicker: "6-Month Build",
-    lead: "Build on those foundations with longer-term coaching, progressive training and nutrition adjustments.",
-    summary: "",
-    features: [
-      "Phase 1 — Foundation & Fat Loss — completed in full",
-      "Into Phase 2 — Build: a progressive training plan that increases as you do",
-      "Custom nutrition updates as you move from fat loss into building",
-      "Fuel Source Education — what to eat, when, and why it matters for your body",
-      "Mindset challenges and accountability tasks",
-      "Mid-point progress review and plan reset",
-    ],
-    place:
-      "Where it sits in the system: Phases 1–2 — Foundation & Fat Loss complete, then into Build.",
-    price: "£1,500",
-    priceLabel: "£1,500 Paid in Full",
-    icon: "/mff/signal-1.png",
   },
   {
     id: "12-month",
@@ -256,15 +243,7 @@ export const packages = [
     badge: "Best value",
     save: "Save £250 + Professional Photoshoot",
     features: [
-      "Personalised nutrition & training",
-      "Weekly 1:1 video check-ins with Paul",
-      "Private WhatsApp support",
-      "MFF coaching app",
-      "Unlimited plan adjustments",
-      "Mindset, nutrition & training coaching",
-      "Fat-loss → muscle-building progression",
-      "Metabolism & nutrition education",
-      "Maintenance / reverse-diet strategy",
+      ...coreFeatures,
       "Final transformation photoshoot",
       "Lifetime MFF community & app access",
     ],
@@ -279,7 +258,7 @@ export const packages = [
 export const offers = packages.map((item) => ({
   id: item.id,
   name: item.name,
-  fromPrice: item.price,
+  fromPrice: "terms" in item ? item.terms[0].price : item.price,
 }));
 
 export const roadmap = [

@@ -9,6 +9,7 @@ import { PromiseCard } from "@/components/PromiseCard";
 import { PlanDetails } from "@/components/PlanDetails";
 import { Reveal } from "@/components/Reveal";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { TermPicker } from "@/components/TermPicker";
 import { TestimonialVideos } from "@/components/TestimonialVideos";
 import {
   gallery,
@@ -254,10 +255,10 @@ export default function HomePage() {
             Invest In The Result. <span className="text-gold">Not Another Quick Fix</span>
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-neutral-700">
-            Three ways in. Same coaching, same standards — the difference is how far we take it. Every package is paid
-            in full up front.
+            Two ways in. Every phase of the MFF system is included in both — the difference is how long we work
+            together.
           </p>
-          <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-3 lg:gap-5">
+          <div className="mx-auto mt-12 grid max-w-4xl items-stretch gap-8 lg:grid-cols-2 lg:gap-6">
             {packages.map((item) => (
               <article
                 key={item.id}
@@ -278,9 +279,13 @@ export default function HomePage() {
                   <h3 className="mt-2 text-lg font-extrabold text-black">{item.kicker}</h3>
                   {"save" in item && item.save ? <p className="mt-1 text-sm font-semibold">{item.save}</p> : null}
                 </div>
-                <div className="mt-4 text-center">
-                  <p className="text-3xl font-black">{item.priceLabel}</p>
-                </div>
+                {"terms" in item ? (
+                  <TermPicker terms={item.terms} />
+                ) : (
+                  <div className="mt-4 text-center">
+                    <p className="text-3xl font-black">{item.priceLabel}</p>
+                  </div>
+                )}
                 <div className="mt-5">
                   {item.lead ? <p className="text-sm font-semibold">{item.lead}</p> : null}
                   {item.summary ? <p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.summary}</p> : null}
@@ -299,9 +304,6 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  {"place" in item && item.place ? (
-                    <p className="mt-4 text-sm font-medium text-neutral-800">{item.place}</p>
-                  ) : null}
                   {"closer" in item && item.closer ? (
                     <p className="mt-4 text-sm font-semibold">{item.closer}</p>
                   ) : null}
