@@ -24,8 +24,8 @@ export function Footer() {
   const right = quickLinks.slice(5);
 
   return (
-    <footer data-site-chrome className="pb-cta bg-black text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 text-center sm:px-8 lg:grid-cols-[minmax(0,1.5fr)_auto_minmax(0,1fr)] lg:text-left">
+    <footer data-site-chrome className="pb-cta bg-forge text-white">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 text-center sm:gap-10 sm:px-8 sm:py-12 lg:gap-14 lg:py-10 lg:grid-cols-[minmax(0,1.5fr)_auto_minmax(0,1fr)] lg:text-left">
         <div>
           <Link href="/#home" className="inline-flex min-h-11 items-center">
             <Image
@@ -44,19 +44,19 @@ export function Footer() {
           <h2 className="text-lg font-extrabold text-gold">Quick Links</h2>
           <div className="mx-auto mt-3 h-px w-10 bg-gold lg:mx-0" />
           <div className="mx-auto mt-4 grid w-max grid-cols-2 gap-x-10 text-left lg:mx-0">
-            <ul className="space-y-0.5 text-sm text-white/85">
+            <ul className="text-sm text-white/85 sm:space-y-0.5">
               {left.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-gold sm:min-h-0">
+                  <Link href={item.href} className="inline-flex min-h-10 items-center hover:text-gold sm:min-h-0">
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <ul className="space-y-0.5 text-sm text-white/85">
+            <ul className="text-sm text-white/85 sm:space-y-0.5">
               {right.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-gold sm:min-h-0">
+                  <Link href={item.href} className="inline-flex min-h-10 items-center hover:text-gold sm:min-h-0">
                     {item.label}
                   </Link>
                 </li>
@@ -68,9 +68,9 @@ export function Footer() {
         <div>
           <h2 className="text-lg font-extrabold text-gold">Contact Info</h2>
           <div className="mx-auto mt-3 h-px w-10 bg-gold lg:mx-0" />
-          <ul className="mx-auto mt-4 max-w-xs space-y-3 text-left text-sm text-white/85 lg:mx-0">
-            <li className="flex items-start gap-3">
-              <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0" fill="none" aria-hidden>
+          <ul className="mx-auto mt-4 max-w-xs space-y-1 text-center text-sm text-white/85 lg:mx-0 lg:text-left">
+            <li className="flex items-center justify-center gap-3 py-2 lg:justify-start">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" aria-hidden>
                 <path
                   d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"
                   stroke="currentColor"
@@ -78,10 +78,27 @@ export function Footer() {
                 />
                 <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.6" />
               </svg>
-              <span>Online coaching — UK & Worldwide</span>
+              <span>
+                Online coaching — UK &amp; Worldwide
+                <br />
+                1:1 training — Leicester
+              </span>
             </li>
-            <li className="flex items-start gap-3">
-              <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0" fill="none" aria-hidden>
+            <li className="flex items-center justify-center gap-3 lg:justify-start">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+              </svg>
+              <span className="flex flex-wrap items-center justify-center gap-x-5 lg:justify-start">
+                <a href={site.phoneHref} className="inline-flex min-h-11 items-center hover:text-gold">
+                  {site.phoneDisplay}
+                </a>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-gold">
+                  WhatsApp
+                </a>
+              </span>
+            </li>
+            <li className="flex items-center justify-center gap-3 lg:justify-start">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" aria-hidden>
                 <path d="M3 6.5h18v11H3v-11Z" stroke="currentColor" strokeWidth="1.6" />
                 <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.6" />
               </svg>
@@ -90,7 +107,7 @@ export function Footer() {
               </a>
             </li>
           </ul>
-          <div className="mt-5 flex justify-center gap-3 lg:justify-start">
+          <div className="mt-4 flex justify-center gap-3 lg:justify-start">
             <Social href={site.facebook} label="Facebook">
               <svg viewBox="0 0 512 512" className="h-4 w-4" fill="currentColor" aria-hidden>
                 <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z" />
@@ -110,14 +127,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="bg-ink-2">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-2 text-xs text-white/80 sm:flex-row sm:px-8">
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between px-5 py-1 text-xs text-white/80 sm:flex-row sm:gap-3 sm:px-8 sm:py-0">
           <p>© {new Date().getFullYear()} Mindfull Food Fitness</p>
-          <div className="flex gap-4">
-            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-gold">
+          <div className="flex gap-6 sm:gap-4">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-gold sm:min-h-12">
               Privacy
             </Link>
-            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-gold">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-gold sm:min-h-12">
               Terms
             </Link>
           </div>

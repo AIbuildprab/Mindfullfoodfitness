@@ -30,6 +30,48 @@ export function Kicker({
   );
 }
 
+/**
+ * One section heading for the whole page: dumbbell kicker, display title and optional lede.
+ * `align="split"` centres on phones and left-aligns from lg (for two-column sections).
+ */
+export function SectionHeading({
+  kicker,
+  children,
+  lede,
+  align = "center",
+  tone = "light",
+  className = "",
+}: {
+  kicker?: string;
+  children: ReactNode;
+  lede?: ReactNode;
+  align?: "center" | "split";
+  tone?: "light" | "dark";
+  className?: string;
+}) {
+  const position = align === "center" ? "text-center" : "text-center lg:text-left";
+  const justify = align === "center" ? "justify-center" : "justify-center lg:justify-start";
+  return (
+    <div className={`${position} ${className}`}>
+      {kicker ? (
+        <Kicker className={`${justify} ${tone === "dark" ? "!text-gold-2" : ""}`} iconClassName="h-6 w-6" style={{ fontSize: "1.3125rem", lineHeight: "1.875rem", gap: "0.75rem" }}>
+          {kicker}
+        </Kicker>
+      ) : null}
+      <h2 className={`${kicker ? "mt-3" : ""} text-4xl font-black text-balance sm:text-[2.75rem] sm:leading-[1.12]`}>{children}</h2>
+      {lede ? (
+        <p
+          className={`mt-4 max-w-2xl text-pretty ${align === "center" ? "mx-auto" : "mx-auto lg:mx-0"} ${
+            tone === "dark" ? "text-white/85" : "text-neutral-700"
+          }`}
+        >
+          {lede}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export const btnGold =
   "inline-flex min-h-12 items-center justify-center rounded-full border-2 border-gold-deep bg-gold-deep px-[30px] py-[15px] font-[family-name:var(--font-open-sans)] text-base font-medium text-white transition hover:bg-transparent hover:text-gold-deep";
 

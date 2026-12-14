@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Open_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { site } from "@/lib/site";
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     images: ["/mff/hero-bg.webp"],
   },
   applicationName: "Mindfull Food Fitness",
-  appleWebApp: { capable: true, title: "Mindfull", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Mindfull", statusBarStyle: "black" },
   other: { "mobile-web-app-capable": "yes" },
   formatDetection: { telephone: false },
   // Icons come from the app/ file conventions: favicon.ico, icon.png, apple-icon.png.
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

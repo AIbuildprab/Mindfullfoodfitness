@@ -10,6 +10,9 @@
   /* Fill colour for white text: 4.7:1 on white where --gold is only 3.2:1. */
   --gold-deep: #86712f;
   --line: rgba(166, 141, 65, 0.35);
+  /* Warm light-section tones. */
+  --cream: #f4efe4;
+  --ivory: #fbf8f1;
 }
 
 @theme inline {
@@ -23,6 +26,8 @@
   --color-bronze: var(--gold);
   --color-bronze-2: var(--gold-2);
   --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-ivory: var(--ivory);
   --font-sans: var(--font-manrope);
   --font-display: var(--font-manrope);
 }
@@ -60,7 +65,7 @@ body {
 }
 
 .pb-cta {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @media (min-width: 1024px) {
@@ -601,5 +606,278 @@ textarea {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Info popups (native <dialog>): fade and rise in, backdrop dims. */
+.info-dialog {
+  margin: auto;
+  width: min(92vw, 34rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+/* Wider, horizontal layout on desktop. */
+@media (min-width: 1024px) {
+  .info-dialog.info-dialog--wide {
+    width: min(92vw, 66rem);
+  }
+}
+
+.info-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .info-dialog[open] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+.info-dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  opacity: 0;
+  transition:
+    opacity 0.3s ease,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+
+.info-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .info-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+html:has(dialog.info-dialog[open]) {
+  overflow: hidden;
+}
+
+/* Price changes slide up into place. */
+.price-swap {
+  animation: price-swap 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes price-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* "Limited spaces" dot pings outward. */
+.live-dot {
+  animation: live-dot 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes live-dot {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Roadmap detail panel swaps in with a short rise. */
+.panel-in {
+  animation: panel-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* One gold pulse on the 12-month package when the roadmap button sends you there. */
+.pkg-flash {
+  animation: pkg-flash 1.6s ease-out 1;
+}
+
+@keyframes pkg-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgb(166 141 65 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 30px rgb(166 141 65 / 0);
+  }
+}
+
+/* Session-count slider (gold track, round thumb) */
+.session-range {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+  --fill: calc((var(--value, 1) - 1) / 9 * 100%);
+}
+.session-range:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+.session-range::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--gold-2) var(--fill), rgb(255 255 255 / 0.2) var(--fill));
+}
+.session-range::-moz-range-track {
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.2);
+}
+.session-range::-moz-range-progress {
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: var(--gold-2);
+}
+.session-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: -0.5rem;
+  border-radius: 9999px;
+  border: 3px solid #000;
+  background: var(--gold-2);
+  box-shadow: 0 0 0 2px var(--gold-2), 0 4px 10px rgb(0 0 0 / 0.5);
+  transition: transform 0.2s;
+}
+.session-range::-moz-range-thumb {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  border: 3px solid #000;
+  background: var(--gold-2);
+  box-shadow: 0 0 0 2px var(--gold-2), 0 4px 10px rgb(0 0 0 / 0.5);
+}
+.session-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: check-draw 0.5s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Dark section backdrops: warm gold light from one corner, concentric "weight plate" rings and a fine texture
+   that fade out before they reach the text. Two variants so neighbouring sections don't look the same. */
+.bg-forge,
+.bg-forge-alt {
+  position: relative;
+  isolation: isolate;
+  background-color: #0b0b0c;
+}
+
+.bg-forge {
+  background-image:
+    radial-gradient(ellipse 60% 70% at 100% 0%, rgba(196, 173, 98, 0.2), transparent 68%),
+    radial-gradient(ellipse 50% 55% at 0% 100%, rgba(134, 113, 47, 0.22), transparent 72%);
+}
+
+.bg-forge::before,
+.bg-forge-alt::before,
+.bg-forge::after,
+.bg-forge-alt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-forge::before {
+  background: repeating-radial-gradient(circle at 100% 0%, rgba(196, 173, 98, 0.2) 0 1px, transparent 1px 46px);
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 62%);
+}
+
+.bg-forge::after {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 14px);
+  -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 58%);
+  mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 58%);
+}
+
+.bg-forge-alt {
+  background-image:
+    radial-gradient(ellipse 60% 70% at 0% 0%, rgba(196, 173, 98, 0.18), transparent 68%),
+    radial-gradient(ellipse 50% 55% at 100% 100%, rgba(134, 113, 47, 0.22), transparent 72%);
+}
+
+.bg-forge-alt::before {
+  background: repeating-radial-gradient(circle at 0% 100%, rgba(196, 173, 98, 0.2) 0 1px, transparent 1px 46px);
+  -webkit-mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle at 0% 100%, #000 0%, transparent 62%);
+}
+
+.bg-forge-alt::after {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 55%);
+  mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 55%);
+}
+
+/* WhatsApp button: a soft ring that pulses outward now and then. */
+.whatsapp-ping {
+  opacity: 0;
+  animation: whatsapp-ping 3.2s cubic-bezier(0, 0, 0.2, 1) 2s infinite;
+}
+
+@keyframes whatsapp-ping {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-ping {
+    animation: none;
   }
 }
