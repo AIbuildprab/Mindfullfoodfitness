@@ -201,20 +201,31 @@ export const reviews = [
   },
 ] as const;
 
-const coreFeatures = [
-  "All four MFF phases: Foundation & Fat Loss, Build, Mastery, Sustain",
-  "Complete lifestyle audit and goal-setting call: mindset, nutrition and training",
-  "Personalised nutrition blueprint, built around food you actually like, with training-day and rest-day versions",
-  "Personalised, progressive training plan: gym or home",
-  "The MFF Habit System: sleep, hydration, movement, mindfulness",
-  "Weekly 1:1 video check-in with Paul",
-  "Private 1:1 WhatsApp support",
-  "Unlimited plan updates as your body changes",
-  "Access to the MFF App: training, nutrition and mindset tracking",
-  "Metabolism, hormone and fuel-source education",
-  "Mindset challenges and accountability tasks",
-  "Reverse-diet or maintenance strategy",
-  "MFF Welcome Pack and MFF Recipe Book",
+/** Shared by both packages: every phase of the system is included whichever term you pick. */
+export const includedInBoth = [
+  { title: "Complete lifestyle audit & goal-setting call", text: "mindset, nutrition and training" },
+  {
+    title: "Personalised nutrition blueprint",
+    text: "built around food you actually like, with training-day and rest-day versions",
+  },
+  { title: "Personalised, progressive training plan", text: "gym or home, increasing as you do" },
+  { title: "The MFF Habit System", text: "sleep, hydration, movement, mindfulness" },
+  { title: "Weekly 1:1 video check-in with Paul", text: "" },
+  { title: "Private 1:1 WhatsApp support", text: "" },
+  { title: "Unlimited plan updates", text: "as your body changes" },
+  { title: "Access to the MFF App", text: "training, nutrition and mindset tracking" },
+  { title: "Custom nutrition updates", text: "as you move from fat loss into building" },
+  { title: "Fuel Source Education", text: "what to eat, when, and why it matters for your body" },
+  { title: "Mindset challenges & accountability tasks", text: "" },
+  { title: "Metabolism & nutrition education", text: "fat-loss to muscle-building progression" },
+  { title: "Reverse-diet or maintenance strategy", text: "so the results stay" },
+  { title: "MFF Welcome Pack & Recipe Book", text: "" },
+] as const;
+
+/** The two extras that only the 12-month package includes. */
+export const exclusivePerks = [
+  { title: "Professional transformation photoshoot", text: "a final peak-week plan, then the shoot that captures it" },
+  { title: "Lifetime MFF community & app access", text: "yours for good after graduation" },
 ] as const;
 
 export const packages = [
@@ -222,34 +233,27 @@ export const packages = [
     id: "coaching",
     name: "MFF Coaching",
     kicker: "MFF Coaching",
-    lead: "Every phase of the system, over the term that suits you.",
-    summary:
-      "The full MFF system on a shorter runway. Choose 3 or 6 months: you get all four phases either way, and the longer term gives each one more time to stick.",
+    tag: "Focused start",
+    lead: "The full MFF system over the term that suits you.",
     terms: [
       { months: 3, label: "3 months", price: "£750", priceLabel: "£750 Paid in Full" },
       { months: 6, label: "6 months", price: "£1,500", priceLabel: "£1,500 Paid in Full" },
     ],
-    features: coreFeatures,
+    cta: "Book a Strategy Call",
     icon: "/mff/calendar.png",
   },
   {
     id: "12-month",
     name: "12-Month Transformation",
-    kicker: "12 Months — The Complete Transformation",
+    kicker: "12-Month Transformation",
+    tag: "The complete journey",
     lead: "One year. One complete system. One body you finally understand.",
-    summary:
-      "This is personalised coaching designed to take you from where you are now to a body, lifestyle and level of confidence you can actually maintain.",
-    note: "You can choose to pay in full or spread the investment into manageable monthly payments.",
+    note: "Pay in full or spread it into monthly payments.",
     badge: "Best value",
-    save: "Save £250 + Professional Photoshoot",
-    features: [
-      ...coreFeatures,
-      "Final transformation photoshoot",
-      "Lifetime MFF community & app access",
-    ],
-    closer: "You don't just get a plan. You learn how to run your own body.",
+    save: "Save £250 vs two 6-month terms",
     price: "£2,750",
     priceLabel: "£2,750 Paid in Full",
+    cta: "Book a Strategy Call",
     icon: "/mff/crown-1.png",
     highlighted: true,
   },
@@ -292,6 +296,25 @@ export const inPersonIncludes = [
   "Training tailored to your individual goals",
   "Single sessions or 10-session blocks",
 ] as const;
+
+/** Per-session price; a 10-session block is 20% off. */
+export const inPersonPricing = { perSession: 40, blockSessions: 10, blockDiscount: 0.2 } as const;
+
+export const gymMembership = {
+  name: "Fitness Factory",
+  walkIn: "£50",
+  cash: "£35",
+  card: "£40",
+  saving: "£15",
+} as const;
+
+export const gymLocation = {
+  name: "Fitness Factory Leicester",
+  lines: ["Tara House, Hilltop Rd", "Leicester, LE5 1TT"],
+  mapEmbed: "https://maps.google.com/maps?q=52.660714,-1.076883&z=16&hl=en&output=embed",
+  mapLink:
+    "https://www.google.com/maps?ll=52.660714,-1.076883&z=16&t=m&hl=en&gl=GB&mapclient=embed&cid=4673350107604756873",
+} as const;
 
 export const promisePoints = [
   "Eat with intention and control your energy",

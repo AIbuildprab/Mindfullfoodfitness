@@ -4,6 +4,7 @@ import { btnGold, Kicker } from "@/components/Brand";
 import { ContactForm } from "@/components/ContactForm";
 import { GuideForm } from "@/components/GuideForm";
 import { HeroMotion } from "@/components/HeroMotion";
+import { InPersonTraining } from "@/components/InPersonTraining";
 import { PhaseTabs } from "@/components/PhaseTabs";
 import { PromiseCard } from "@/components/PromiseCard";
 import { PlanDetails } from "@/components/PlanDetails";
@@ -12,9 +13,10 @@ import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { TermPicker } from "@/components/TermPicker";
 import { TestimonialVideos } from "@/components/TestimonialVideos";
 import {
+  exclusivePerks,
   gallery,
   included,
-  inPersonIncludes,
+  includedInBoth,
   nutritionPoints,
   packages,
   promisePoints,
@@ -23,6 +25,14 @@ import {
   testimonialVideos,
 } from "@/lib/content";
 import { site } from "@/lib/site";
+
+function StarIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
+      <path d="M12 2.6 14.7 8.8l6.7.6-5.1 4.4 1.6 6.5L12 17.8 6.1 20.3l1.6-6.5L2.6 9.4l6.7-.6L12 2.6Z" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -242,7 +252,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="pricing" className="bg-[#fafafa] py-16 sm:py-20">
+      <section id="pricing" className="bg-[#fafafa] py-10 sm:py-10">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Kicker
             className="justify-center"
@@ -255,61 +265,118 @@ export default function HomePage() {
             Invest In The Result. <span className="text-gold">Not Another Quick Fix</span>
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-center text-neutral-700">
-            Two ways in. Every phase of the MFF system is included in both — the difference is how long we work
-            together.
+            Two ways in. Every phase is included in both; only the length of time together differs.
           </p>
-          <div className="mx-auto mt-12 grid max-w-4xl items-stretch gap-8 lg:grid-cols-2 lg:gap-6">
-            {packages.map((item) => (
-              <article
-                key={item.id}
-                className={`lift relative flex h-full flex-col rounded-3xl bg-white p-6 shadow-sm ${
-                  "highlighted" in item && item.highlighted ? "ring-2 ring-gold" : "ring-1 ring-gold/55"
-                }`}
-              >
-                {"badge" in item && item.badge ? (
-                  <p className="absolute top-0 left-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-gold-deep px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-white uppercase">
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden fill="currentColor">
-                      <path d="M12 2.6 14.7 8.8l6.7.6-5.1 4.4 1.6 6.5L12 17.8 6.1 20.3l1.6-6.5L2.6 9.4l6.7-.6L12 2.6Z" />
-                    </svg>
-                    {item.badge}
-                  </p>
-                ) : null}
-                <div className="text-center">
-                  <Image src={item.icon} alt="" width={48} height={48} className="mx-auto h-12 w-12 brightness-0" />
-                  <h3 className="mt-2 text-lg font-extrabold text-black">{item.kicker}</h3>
-                  {"save" in item && item.save ? <p className="mt-1 text-sm font-semibold">{item.save}</p> : null}
-                </div>
-                {"terms" in item ? (
-                  <TermPicker terms={item.terms} />
-                ) : (
-                  <div className="mt-4 text-center">
-                    <p className="text-3xl font-black">{item.priceLabel}</p>
+          <div className="mx-auto mt-8 grid max-w-5xl items-stretch gap-8 lg:grid-cols-2 lg:gap-6">
+            {packages.map((item) => {
+              const featured = "highlighted" in item && item.highlighted;
+              return (
+                <article
+                  key={item.id}
+                  className={`lift relative flex h-full flex-col rounded-3xl p-6 shadow-sm sm:p-7 ${
+                    featured
+                      ? "bg-gradient-to-b from-gold/[0.12] via-white to-white ring-2 ring-gold"
+                      : "bg-white ring-1 ring-gold/55"
+                  }`}
+                >
+                  {"badge" in item && item.badge ? (
+                    <p className="absolute top-0 left-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-gold-deep px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-white uppercase">
+                      <StarIcon className="h-3.5 w-3.5" />
+                      {item.badge}
+                    </p>
+                  ) : null}
+                  <div className="text-center">
+                    <p className="text-xs font-bold tracking-[0.16em] text-gold-deep uppercase">{item.tag}</p>
+                    <h3 className="mt-2 flex items-center justify-center gap-2.5 text-xl font-extrabold text-black">
+                      <Image src={item.icon} alt="" width={48} height={48} className="h-8 w-8 brightness-0" />
+                      {item.kicker}
+                    </h3>
+                    {"save" in item && item.save ? (
+                      <p className="mt-1 text-sm font-semibold text-gold-deep">{item.save}</p>
+                    ) : null}
                   </div>
-                )}
-                <div className="mt-5">
-                  {item.lead ? <p className="text-sm font-semibold">{item.lead}</p> : null}
-                  {item.summary ? <p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.summary}</p> : null}
-                  {"note" in item && item.note ? (
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.note}</p>
-                  ) : null}
-                </div>
-                <PlanDetails label="What’s included">
-                  <ul className="space-y-1.5">
-                    {item.features.map((feature) => (
-                      <li key={feature} className="flex gap-2 text-sm leading-relaxed text-neutral-700">
-                        <span aria-hidden className="text-gold-deep">
-                          ✓
-                        </span>
-                        {feature}
-                      </li>
-                    ))}
+                  {"terms" in item ? (
+                    <TermPicker terms={item.terms} />
+                  ) : (
+                    <div className="mt-4 text-center">
+                      <p className="text-3xl font-black">{item.priceLabel}</p>
+                    </div>
+                  )}
+                  <div className="mt-4 text-center">
+                    <p className="text-sm font-semibold">{item.lead}</p>
+                    {"note" in item && item.note ? (
+                      <p className="mt-1 text-sm text-neutral-700">{item.note}</p>
+                    ) : null}
+                  </div>
+                  <ul className="mt-5 space-y-2.5 border-t border-black/10 pt-5">
+                    <li className="flex gap-3 text-sm font-semibold text-black">
+                      <span aria-hidden className="text-gold-deep">
+                        ✓
+                      </span>
+                      All four MFF phases, start to finish
+                    </li>
+                    <li className="flex gap-3 text-sm font-semibold text-black">
+                      <span aria-hidden className="text-gold-deep">
+                        ✓
+                      </span>
+                      Everything in the full list below
+                    </li>
+                    {exclusivePerks.map((perk) =>
+                      featured ? (
+                        <li
+                          key={perk.title}
+                          className="sheen relative flex items-start gap-3 rounded-2xl bg-gradient-to-r from-gold/25 via-gold/10 to-gold/25 px-4 py-3 ring-1 ring-gold/60"
+                        >
+                          <StarIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+                          <span>
+                            <strong className="block text-[15px] font-extrabold text-black">{perk.title}</strong>
+                            <span className="block text-[13px] leading-snug text-neutral-700">{perk.text}</span>
+                          </span>
+                        </li>
+                      ) : (
+                        <li key={perk.title} className="flex items-start gap-3 px-1 text-sm text-neutral-400">
+                          <span aria-hidden className="mt-0.5 w-4 shrink-0 text-center">
+                            —
+                          </span>
+                          <span>
+                            <span className="line-through decoration-neutral-300">{perk.title}</span>{" "}
+                            <span className="font-semibold text-gold-deep">12-month only</span>
+                          </span>
+                        </li>
+                      ),
+                    )}
                   </ul>
-                  {"closer" in item && item.closer ? (
-                    <p className="mt-4 text-sm font-semibold">{item.closer}</p>
-                  ) : null}
-                </PlanDetails>
-              </article>
-            ))}
+                  <div className="mt-auto pt-6">
+                    <a
+                      href={site.bookingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${btnGold} w-full ${featured ? "sheen" : ""}`}
+                    >
+                      {item.cta}
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mx-auto mt-6 max-w-5xl rounded-3xl bg-white px-6 py-3 shadow-sm ring-1 ring-black/5 sm:px-8">
+            <PlanDetails label="Everything included in both packages">
+              <ul className="grid gap-x-8 gap-y-3 pb-3 sm:grid-cols-2 lg:grid-cols-3">
+                {includedInBoth.map((point) => (
+                  <li key={point.title} className="flex gap-2.5 text-sm leading-snug text-neutral-700">
+                    <span aria-hidden className="text-gold-deep">
+                      ✓
+                    </span>
+                    <span>
+                      <strong className="font-bold text-black">{point.title}</strong>
+                      {point.text ? <span className="block text-[13px] text-neutral-600">{point.text}</span> : null}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </PlanDetails>
           </div>
 
           <span id="book" className="block scroll-mt-28" />
@@ -370,138 +437,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden py-16 text-white sm:py-[90px]">
+      <section id="in-person" className="relative isolate overflow-hidden py-16 text-white sm:py-[90px]">
         <Image src="/mff/gym.webp" alt="" fill className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-black/[0.88]" />
-        <div className="relative mx-auto grid max-w-6xl items-start gap-11 px-5 sm:px-8 lg:grid-cols-2">
-          <div className="text-center lg:text-left">
-            <h2 className="text-3xl font-bold">
-              1:1 In-Person <span className="text-gold">Personal Training</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-white lg:mx-0">
-              One-to-one personal training in Leicester, tailored to your goals with expert guidance, real-time form
-              correction and focused accountability.
-            </p>
-            <div
-              className="mx-auto mt-6 max-w-xl rounded-[15px] border border-white/55 px-4 py-4 text-left lg:mx-0"
-              style={{ backgroundColor: "#A68D412B" }}
-            >
-              <Kicker>Train With Purpose</Kicker>
-              <h3 className="mt-2 text-[25px] leading-[35px] font-bold">
-                Prefer training <span className="text-gold">face-to-face?</span>
-              </h3>
-              <p className="mt-1 font-[family-name:var(--font-open-sans)] text-base leading-relaxed text-white italic">
-                Limited 1:1 spaces in Leicester for people who want coaching in the room — with real-time form
-                correction, personalised training and expert guidance.
-              </p>
-            </div>
-          </div>
-          <div className="text-center lg:text-left">
-            <h3 className="text-2xl font-bold">In-person sessions include</h3>
-            <ul className="mt-4 space-y-2.5 text-left">
-              {inPersonIncludes.map((item) => (
-                <li key={item} className="flex items-center gap-3 text-sm text-white">
-                  <span aria-hidden className="h-3.5 w-3.5 shrink-0 rounded-full border border-white" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mx-auto mt-6 flex max-w-md items-end gap-3 text-lg font-bold lg:mx-0">
-              <span>Per Session</span>
-              <span aria-hidden className="mb-1.5 h-px flex-1 border-b border-dotted border-white/70" />
-              <span className="text-gold">£40</span>
-            </div>
-            <p className="mt-1 text-sm text-white">10-session block — 20% discount.</p>
-            <p className="mt-3 text-sm text-white/80 italic">Limited spaces available, subject to availability.</p>
-          </div>
-        </div>
-        <div className="relative mx-auto mt-16 grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-2">
-          <div className="text-center lg:text-left">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-gold text-gold lg:mx-0">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8">
-              <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
-              <path d="M2.5 10h19" />
-            </svg>
-          </div>
-          <p className="mt-4 text-sm font-semibold tracking-[0.16em] text-gold uppercase">Coaching client perk</p>
-          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Payment &amp; gym membership</h2>
-          <p className="mx-auto mt-3 max-w-xl text-white/85 lg:mx-0">
-            One-to-one package clients get a reduced gym rate at Fitness Factory, on the same floor you train on.
-          </p>
-          <div className="mt-6 rounded-2xl border border-gold/70 px-5 py-6 sm:px-7">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-deep px-3 py-1 text-xs font-bold tracking-[0.12em] text-white uppercase">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden fill="currentColor">
-                  <path d="M12 2.6 14.7 8.8l6.7.6-5.1 4.4 1.6 6.5L12 17.8 6.1 20.3l1.6-6.5L2.6 9.4l6.7-.6L12 2.6Z" />
-                </svg>
-                Package discount
-              </span>
-              <span className="inline-flex rounded-full border border-gold px-3 py-1 text-xs font-bold tracking-[0.12em] text-gold uppercase">
-                Save up to £15/mo
-              </span>
-            </div>
-            <h3 className="mt-5 text-2xl font-bold lg:text-left">Discounted gym membership</h3>
-            <p className="mt-1 text-white/75 lg:text-left">
-              Standard walk-in rate <span className="line-through">£50/month</span>
-            </p>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/20 px-4 py-6 text-center">
-                <p className="text-xs tracking-[0.16em] text-white/70 uppercase">Cash</p>
-                <p className="mt-2 text-4xl font-black">£35</p>
-                <p className="mt-1 text-sm text-white/70">per month</p>
-              </div>
-              <div className="rounded-xl border border-white/20 px-4 py-6 text-center">
-                <p className="text-xs tracking-[0.16em] text-white/70 uppercase">Card</p>
-                <p className="mt-2 text-4xl font-black">£40</p>
-                <p className="mt-1 text-sm text-white/70">per month</p>
-              </div>
-            </div>
-            <p className="mx-auto mt-5 max-w-md text-center text-sm text-white/75">
-              Membership is arranged directly with the gym. No long-term tie-in required.
-            </p>
-          </div>
-        </div>
-        <div className="text-center lg:text-left">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-gold text-gold lg:mx-0">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z" />
-              <circle cx="12" cy="10" r="2.2" />
-            </svg>
-          </div>
-          <p className="mt-4 text-sm font-semibold tracking-[0.16em] text-gold uppercase">Training location</p>
-          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Location</h2>
-          <h3 className="mt-4 text-xl font-bold">Fitness Factory Leicester</h3>
-          <p className="mt-2 leading-relaxed text-white/80">
-            Tara House, Hilltop Rd
-            <br />
-            Leicester, LE5 1TT
-          </p>
-          <div className="mt-5 overflow-hidden rounded-2xl border border-white/15 bg-black">
-            <iframe
-              title="Map of Fitness Factory Leicester"
-              src="https://maps.google.com/maps?q=52.660714,-1.076883&z=16&hl=en&output=embed"
-              className="h-56 w-full border-0"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-          <a
-            href="https://www.google.com/maps?ll=52.660714,-1.076883&z=16&t=m&hl=en&gl=GB&mapclient=embed&cid=4673350107604756873"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-gold px-5 py-3 text-sm font-bold tracking-[0.14em] text-gold uppercase transition hover:bg-gold-deep hover:text-white"
-          >
-            Open in Google Maps
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M14 5h5v5M19 5l-9 9" />
-              <path d="M17 13.5V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5.5" />
-            </svg>
-          </a>
-          <p className="mt-3 text-center text-sm text-white/70 lg:text-left">
-            Tap Directions in Google Maps and choose your starting point.
-          </p>
-        </div>
-        </div>
+        <div className="absolute inset-0 bg-black/[0.82]" />
+        <InPersonTraining />
       </section>
 
       <section id="promise" className="bg-white px-4 py-16 sm:px-8 sm:py-[70px]">
