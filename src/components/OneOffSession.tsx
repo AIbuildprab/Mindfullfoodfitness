@@ -111,32 +111,32 @@ export function OneOffSession() {
   };
 
   return (
-    <div ref={barRef} className="bg-forge mx-auto mt-6 max-w-5xl overflow-hidden rounded-3xl text-white ring-1 ring-gold/45">
-      <div className="flex flex-col items-center gap-5 p-6 text-center sm:p-7 lg:flex-row lg:justify-between lg:gap-8 lg:text-left">
-        <div className="lg:max-w-sm">
-          <p className="text-xs font-bold tracking-[0.16em] text-gold-2 uppercase">
-            Not ready for a package?
+    <div ref={barRef} className="mx-auto mt-8 max-w-6xl overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-gold/55">
+      <div className="grid items-center gap-6 p-6 text-center sm:p-7 lg:grid-cols-[1fr_1.15fr_auto] lg:gap-10 lg:text-left">
+        <div>
+          <p className="text-xs font-bold tracking-[0.16em] text-gold-deep uppercase">
+            Prefer to train in person?
           </p>
-          <h3 className="mt-1 text-xl font-extrabold">One-Off Session</h3>
-          <p className="mt-1 text-sm leading-relaxed text-white/80">
+          <h3 className="mt-2 text-xl font-extrabold text-black">One-Off Session</h3>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
             1:1 in person at {gymLocation.name.replace(" Leicester", "")},
             Leicester. Pay as you go, no commitment.
           </p>
         </div>
 
-        <div className="w-full lg:max-w-xs">
+        <div className="w-full">
           <div className="flex items-end justify-between gap-4 text-left">
             <label
               htmlFor={rangeId}
-              className="pb-1 text-sm font-semibold text-white/85"
+              className="pb-1 text-sm font-semibold text-neutral-700"
             >
               How many sessions?
-              <span className="mt-0.5 block text-2xl leading-none font-black text-gold-2">
+              <span className="mt-0.5 block text-2xl leading-none font-black text-gold-deep">
                 {count}
               </span>
             </label>
             <p aria-live="polite" className="text-right">
-              <span className="block text-5xl leading-none font-black tabular-nums">
+              <span className="block text-5xl leading-none font-black text-black tabular-nums">
                 £{Math.round(shownPrice)}
               </span>
             </p>
@@ -159,23 +159,23 @@ export function OneOffSession() {
             onKeyUp={settle}
             onFocus={takeOver}
             aria-valuetext={`${count} ${count === 1 ? "session" : "sessions"}, £${total}`}
-            className="session-range mt-4"
+            className="session-range session-range--light mt-4"
             style={{ "--value": pos } as React.CSSProperties}
           />
           <div
             aria-hidden
-            className="mt-1 flex justify-between px-[9px] text-xs font-semibold text-white/65"
+            className="mt-1 flex justify-between px-[9px] text-xs font-semibold text-neutral-500"
           >
             {Array.from({ length: blockSessions }, (_, i) => (
-              <span key={i} className={i + 1 === count ? "text-gold-2" : ""}>
+              <span key={i} className={i + 1 === count ? "text-gold-deep" : ""}>
                 {i + 1}
               </span>
             ))}
           </div>
-          <p className="mt-2 min-h-8 text-left text-xs leading-snug text-white/75">
+          <p className="mt-2 min-h-8 text-left text-xs leading-snug text-neutral-600">
             {count === blockSessions ? (
               <>
-                <strong className="font-bold text-gold-2">{pct}% off.</strong>{" "}
+                <strong className="font-bold text-gold-deep">{pct}% off.</strong>{" "}
                 <span className="line-through">£{blockFull}</span> for{" "}
                 {blockSessions} sessions, you save £{blockFull - blockPrice}.
               </>
@@ -183,7 +183,7 @@ export function OneOffSession() {
               <>
                 £{blockPrice} also covers the full {blockSessions}-session
                 block:{" "}
-                <strong className="font-bold text-gold-2">
+                <strong className="font-bold text-gold-deep">
                   {blockSessions - count} extra sessions
                 </strong>
                 , same price.
@@ -193,7 +193,7 @@ export function OneOffSession() {
                 {count} sessions would be{" "}
                 <span className="line-through">£{plain}</span>. The{" "}
                 {blockSessions}-session block is{" "}
-                <strong className="font-bold text-gold-2">£{blockPrice}</strong>
+                <strong className="font-bold text-gold-deep">£{blockPrice}</strong>
                 , so you pay less for more.
               </>
             ) : (
@@ -205,14 +205,14 @@ export function OneOffSession() {
           </p>
         </div>
 
-        <div className="flex w-full flex-col items-center gap-1 sm:w-auto lg:items-end">
-          <AskAboutPlan plan="one-off" className={`${btnGold} sheen w-full sm:w-auto`}>
+        <div className="flex w-full flex-col items-center gap-1 sm:w-auto lg:items-center">
+          <AskAboutPlan plan="one-off" className={`${btnGold} w-full sm:w-auto`}>
             Enquire About a Session
           </AskAboutPlan>
           <button
             type="button"
             onClick={() => show()}
-            className="inline-flex min-h-11 items-center px-2 text-sm font-bold text-gold-2 underline decoration-gold-2/40 underline-offset-4 transition hover:decoration-gold-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-2"
+            className="inline-flex min-h-11 items-center px-2 text-sm font-bold text-gold-deep underline decoration-gold/50 underline-offset-4 transition hover:decoration-gold-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep"
           >
             Session details
           </button>
@@ -222,9 +222,9 @@ export function OneOffSession() {
       <button
         type="button"
         onClick={() => show("gym")}
-        className="group flex w-full items-center gap-4 rounded-b-3xl border-t border-gold/30 bg-gold/10 px-6 py-3.5 text-left transition hover:bg-gold/20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold-2 sm:px-7"
+        className="group flex w-full items-center gap-4 rounded-b-3xl border-t border-black/10 bg-gold/[0.08] px-6 py-3.5 text-left transition hover:bg-gold/[0.16] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold-deep sm:px-7"
       >
-        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-2/70 text-gold-2">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-gold-deep/60 text-gold-deep">
           <svg
             viewBox="0 0 24 24"
             className="size-5"
@@ -238,18 +238,18 @@ export function OneOffSession() {
           </svg>
         </span>
         <span className="min-w-0 flex-1 text-sm leading-snug">
-          <strong className="block text-base font-bold text-white">
+          <strong className="block text-base font-bold text-black">
             Gym membership perk
           </strong>
-          <span className="text-white/80">
+          <span className="text-neutral-700">
             Coaching clients save up to{" "}
-            <strong className="text-gold-2">
+            <strong className="text-gold-deep">
               {gymMembership.saving}/month
             </strong>{" "}
             at {gymMembership.name}
           </span>
         </span>
-        <span className="hidden shrink-0 items-center gap-1.5 text-sm font-bold text-gold-2 sm:inline-flex">
+        <span className="hidden shrink-0 items-center gap-1.5 text-sm font-bold text-gold-deep sm:inline-flex">
           See rates
           <svg
             viewBox="0 0 12 12"

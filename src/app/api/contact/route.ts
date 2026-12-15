@@ -10,6 +10,7 @@ import {
   guideConfirmationEmail,
   type Ctx,
 } from "@/lib/email/templates";
+import { addToMailchimp } from "@/lib/mailchimp";
 import { site } from "@/lib/site";
 import { linkSecret, recordSignup, unsubscribeUrl } from "@/lib/subscribers";
 
@@ -111,6 +112,7 @@ export async function POST(request: Request) {
     // The PDF is ~10 MB once encoded, which can take a while to upload, so answer the visitor now and
     // finish the send in the background. Paul's note then says whether the book really went out.
     after(async () => {
+      await addToMailchimp(email); // no-op until Mailchimp is configured
       let delivered = true;
       try {
         await sendEmail(config, {

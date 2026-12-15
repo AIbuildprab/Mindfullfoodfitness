@@ -23,7 +23,7 @@ const application = {
   name: "Sam Taylor",
   email: "sam.taylor@example.com",
   phone: "07700 900123",
-  plan: "6 Months",
+  plan: "Ultimate Yearly",
   message: "I've tried every diet going and lost the same stone three times.\nI want to finally understand food and keep it off.",
 };
 

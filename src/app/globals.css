@@ -789,6 +789,30 @@ html:has(dialog.info-dialog[open]) {
   transform: scale(1.15);
 }
 
+/* Light-surface version of the session slider (used inside the white one-off card). */
+.session-range--light:focus-visible {
+  outline-color: var(--gold-deep);
+}
+.session-range--light::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--gold-deep) var(--fill), rgb(0 0 0 / 0.12) var(--fill));
+}
+.session-range--light::-moz-range-track {
+  background: rgb(0 0 0 / 0.12);
+}
+.session-range--light::-moz-range-progress {
+  background: var(--gold-deep);
+}
+.session-range--light::-webkit-slider-thumb {
+  border-color: #fff;
+  background: var(--gold-deep);
+  box-shadow: 0 0 0 2px var(--gold-deep), 0 3px 8px rgb(0 0 0 / 0.25);
+}
+.session-range--light::-moz-range-thumb {
+  border-color: #fff;
+  background: var(--gold-deep);
+  box-shadow: 0 0 0 2px var(--gold-deep), 0 3px 8px rgb(0 0 0 / 0.25);
+}
+
 .check-draw {
   stroke-dasharray: 24;
   stroke-dashoffset: 24;

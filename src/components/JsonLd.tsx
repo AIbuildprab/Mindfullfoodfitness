@@ -19,30 +19,21 @@ export function JsonLd() {
           addressCountry: "GB",
         },
         priceRange: "£40–£2750",
-        makesOffer: packages.flatMap((item) =>
-          "terms" in item
-            ? item.terms.map((term) => ({
-                "@type": "Offer",
-                name: `${item.name}, ${term.label}`,
-                price: term.price.replace(/[^\d.]/g, ""),
-                priceCurrency: "GBP",
-              }))
-            : [
-                {
-                  "@type": "Offer",
-                  name: item.name,
-                  price: item.price.replace(/[^\d.]/g, ""),
-                  priceCurrency: "GBP",
-                },
-              ],
-        ).concat([
-          {
+        makesOffer: packages
+          .map((item) => ({
             "@type": "Offer",
-            name: "One-off in-person session, Leicester",
-            price: String(inPersonPricing.perSession),
+            name: `${item.name} online coaching`,
+            price: item.price.replace(/[^\d.]/g, ""),
             priceCurrency: "GBP",
-          },
-        ]),
+          }))
+          .concat([
+            {
+              "@type": "Offer",
+              name: "One-off in-person session, Leicester",
+              price: String(inPersonPricing.perSession),
+              priceCurrency: "GBP",
+            },
+          ]),
         sameAs: [site.instagram, site.facebook, site.youtube],
       },
       {

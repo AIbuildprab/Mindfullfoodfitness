@@ -5,8 +5,8 @@ import { AskAboutPlan } from "@/components/AskAboutPlan";
 import { btnGold } from "@/components/Brand";
 import { packages, phases, roadmap } from "@/lib/content";
 
-const transformation = packages.find((item) => item.id === "12-month");
-const ONLY_SUFFIX = " (12-month only)";
+const yearly = packages.find((item) => item.id === "yearly");
+const ONLY_SUFFIX = " (Yearly only)";
 const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 function StarIcon({ className }: { className?: string }) {
@@ -17,9 +17,9 @@ function StarIcon({ className }: { className?: string }) {
   );
 }
 
-/** Make the 12-month card pulse once after the page scrolls to it. */
+/** Make the Yearly card pulse once after the page scrolls to it. */
 function flashPackage() {
-  const el = document.getElementById("package-12-month");
+  const el = document.getElementById("package-yearly");
   if (!el) return;
   window.setTimeout(() => {
     el.classList.remove("pkg-flash");
@@ -129,23 +129,24 @@ export function Roadmap() {
       <div className="mt-12 flex flex-col items-center gap-3 text-center">
         <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
           <AskAboutPlan
-            plan="12-months"
-            message="Hi Paul, I've looked at the 12-month roadmap and I'd like to know more about the 12-Month Transformation. My question: "
+            plan="yearly"
+            message="Hi Paul, I've looked at the 12-month roadmap and I'd like to know more about the Ultimate Yearly package. My question: "
             className={`${btnGold} sheen`}
           >
-            Enquire About the 12-Month Package
+            Enquire About Ultimate Yearly
           </AskAboutPlan>
           <a
             href="#pricing"
             onClick={flashPackage}
             className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-white/70 px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition hover:border-white hover:bg-white hover:text-black"
           >
-            See the 12-Month Package
+            See the Yearly Package
           </a>
         </div>
-        {transformation ? (
+        {yearly ? (
           <p className="text-sm text-white/75">
-            {transformation.price}, paid in full or monthly. 3 and 6-month terms follow the same four phases.
+            Ultimate is {packages[1].price} a month; the yearly package is {yearly.price} with a free month, hoodie and
+            photoshoot.
           </p>
         ) : null}
       </div>
@@ -192,7 +193,7 @@ export function Roadmap() {
                   <StarIcon className="mt-0.5 size-4 shrink-0 text-gold-2" />
                   <span>
                     <strong className="block text-[15px] font-extrabold text-white">{text}</strong>
-                    <span className="text-xs font-semibold tracking-[0.12em] text-gold-2 uppercase">12-month package</span>
+                    <span className="text-xs font-semibold tracking-[0.12em] text-gold-2 uppercase">Yearly package</span>
                   </span>
                 </li>
               ) : (
