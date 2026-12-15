@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { AskAboutPlan } from "@/components/AskAboutPlan";
 import { btnGold } from "@/components/Brand";
+import { gymLocation } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const proof = [
   { value: String(site.reviewsCount), label: "Five-star Google reviews" },
-  { value: "17 yrs", label: "As a professional chef" },
+  { value: "17+ yrs", label: "Professional chef, Michelin-star kitchens" },
   { value: String(site.established), label: "Coaching since" },
-  { value: "1:1", label: "Online and in Leicester" },
+  { value: "1:1", label: `Online, or in person at ${gymLocation.name}` },
 ] as const;
 
 export function HeroMotion() {
@@ -82,7 +83,10 @@ export function HeroMotion() {
 
         <dl className="hero-pop-up mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4 lg:mt-auto">
           {proof.map((item) => (
-            <div key={item.label} className="flex flex-col-reverse text-center lg:text-left">
+            <div
+              key={item.label}
+              className="flex flex-col-reverse justify-end text-center sm:border-l sm:border-gold-2/40 sm:pl-6 sm:first:border-l-0 sm:first:pl-0 lg:text-left"
+            >
               <dt className="mt-1.5 font-[family-name:var(--font-open-sans)] text-[12px] leading-4 font-medium tracking-[0.12em] text-white/75 uppercase">
                 {item.label}
               </dt>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BeforeAfter } from "@/components/BeforeAfter";
+import { site } from "@/lib/site";
 
 type Item = { before: string; after: string; banner: string };
 
@@ -12,6 +13,7 @@ const arrow =
 /**
  * Transformation gallery. On phones it is a swipe row with prev/next buttons and a "3 / 12" counter, so
  * the photos can be browsed without touching them; from `sm` up it is a plain grid and the controls hide.
+ * On phones a final "view more on Instagram" card closes the row.
  */
 export function GalleryCarousel({ items }: { items: readonly Item[] }) {
   const rowRef = useRef<HTMLDivElement>(null);
@@ -22,7 +24,7 @@ export function GalleryCarousel({ items }: { items: readonly Item[] }) {
     const first = row?.firstElementChild as HTMLElement | null;
     if (!row || !first) return;
     const step = first.offsetWidth + 16;
-    setCurrent(Math.max(0, Math.min(items.length - 1, Math.round(row.scrollLeft / step))));
+    setCurrent(Math.max(0, Math.min(items.length, Math.round(row.scrollLeft / step))));
   }, [items.length]);
 
   useEffect(() => {
@@ -56,6 +58,18 @@ export function GalleryCarousel({ items }: { items: readonly Item[] }) {
             <Image src={item.banner} alt="" width={1024} height={260} className="h-auto w-full" />
           </article>
         ))}
+        <aside className="flex w-[84%] shrink-0 snap-center flex-col items-center justify-center gap-4 rounded-2xl bg-forge p-6 text-center text-white ring-1 ring-gold/60 sm:hidden">
+          <p className="text-xs font-bold tracking-[0.16em] text-gold-2 uppercase">That’s a taste</p>
+          <p className="text-2xl leading-tight font-black text-balance">More transformations on Instagram</p>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold-deep px-5 text-sm font-bold text-white transition hover:bg-gold-2"
+          >
+            View more on Instagram
+          </a>
+        </aside>
       </div>
       <div className="mt-4 flex flex-col items-center gap-2 sm:hidden">
         <div className="flex items-center gap-5">
@@ -63,12 +77,12 @@ export function GalleryCarousel({ items }: { items: readonly Item[] }) {
             ‹
           </button>
           <p className="min-w-16 text-center text-sm font-bold text-neutral-700" aria-live="polite">
-            {current + 1} / {items.length}
+            {Math.min(current, items.length - 1) + 1} / {items.length}
           </p>
           <button
             type="button"
             aria-label="Next transformation"
-            disabled={current === items.length - 1}
+            disabled={current === items.length}
             onClick={() => go(1)}
             className={arrow}
           >

@@ -12,7 +12,7 @@ export const phases = [
       ],
       [
         "Access to the MFF App (training, nutrition & mindset tracking)",
-        "Weekly Video Check-ins with Paul",
+        "Weekly Check-ins with Paul (video feedback on Ultimate)",
         "MFF Welcome Pack",
       ],
     ],
@@ -187,34 +187,34 @@ export const reviews = [
 ] as const;
 
 /** One line in a package card. `text` is the quiet second line. */
-export type Feature = { title: string; text?: string };
+export type Feature = { title: string; text?: string; emoji?: string; icon?: "hoodie" };
 
 /** Everything Starter gets. Ultimate (and Yearly) start from this list, then add their own extras. */
 export const starterFeatures: readonly Feature[] = [
-  { title: "The MFF 4-phase system", text: "mindset, nutrition and training, in that order" },
-  { title: "Personalised nutrition and training plan", text: "built around food you actually like" },
-  { title: "WhatsApp check-ins, Monday to Friday" },
-  { title: "1 check-in per week, by voice note" },
+  { emoji: "🧠", title: "The full MFF 4-phase system", text: "mindset first, then nutrition, then training" },
+  { emoji: "🥗", title: "Personalised nutrition and training plan", text: "built around food you actually enjoy" },
+  { emoji: "💬", title: "WhatsApp access to Paul, Monday to Friday", text: "ask when you’re stuck" },
+  { emoji: "🎙️", title: "Weekly check-in by voice note", text: "talk Paul through your week" },
 ];
 
 /** What Ultimate adds on top of Starter. */
 export const ultimateExtras: readonly Feature[] = [
-  { title: "Weekly check-in with video feedback", text: "Paul reviews your week on video" },
-  { title: "Form-correction video feedback", text: "send your lifts, get coached on technique" },
-  { title: "24-hour access to the MFF App", text: "training, nutrition and mindset tracking" },
-  { title: "Private 1:1 WhatsApp support", text: "replies within 24 hours, Mon–Sat" },
-  { title: "Unlimited plan updates", text: "as your body changes" },
-  { title: "Recipe book, monthly challenges and private community" },
+  { emoji: "🎥", title: "Weekly check-in with video feedback", text: "Paul watches your week and replies on video" },
+  { emoji: "🏋️", title: "Form-correction video feedback", text: "send your lifts, get your technique coached" },
+  { emoji: "📱", title: "24-hour access to the MFF App", text: "training, nutrition and mindset tracking, any time" },
+  { emoji: "💬", title: "Private 1:1 WhatsApp support", text: "replies within 24 hours, Mon–Sat" },
+  { emoji: "🔄", title: "Unlimited plan updates", text: "your plan moves as your body does" },
+  { emoji: "🍽️", title: "Recipe book, monthly challenges and private community", text: "steps, sleep, mindfulness and consistency" },
 ];
 
 /** The extras that only come when you pay for the year up front. Shown in full on the Yearly card. */
 export const yearlyBonuses: readonly Feature[] = [
-  { title: "1 month free", text: "12 months of coaching for the price of 11" },
-  { title: "Free MFF hoodie", text: "yours the day you sign up" },
-  { title: "Free professional photoshoot", text: "a final peak-week plan, then the shoot that captures it" },
+  { emoji: "🎁", title: "Your 12th month free", text: "pay for 11 months, get coached for 12" },
+  { icon: "hoodie", title: "Free MFF hoodie", text: "wear the result, yours when you join" },
+  { emoji: "📸", title: "Free professional photoshoot", text: "a peak-week plan, then a shoot to capture your transformation" },
 ];
 
-/** Used for the "What's inside Ultimate" disclosure under the cards. */
+/** Everything Ultimate includes: the core system plus Ultimate's extras. Listed under the cards. */
 export const ultimateFullList: readonly Feature[] = [...starterFeatures.slice(0, 2), ...ultimateExtras];
 
 export const yearlyPricing = { was: "£3,000", price: "£2,750", save: "£250", percent: 8 } as const;
@@ -224,43 +224,45 @@ export const packages = [
     id: "starter",
     name: "Starter",
     tag: "A lighter way in",
-    lead: "Online coaching with Paul at a lower price. Less support, same system.",
+    lead: "The full MFF system with Paul, at a lower monthly price.",
     price: "£149",
     unit: "/ month",
-    cta: "Enquire About Starter",
+    cta: "Start With Starter",
     plan: "starter",
     icon: "/mff/calendar.png",
-    intro: "You get:",
+    intro: "What you get:",
     features: starterFeatures,
   },
   {
     id: "ultimate",
     name: "Ultimate",
     tag: "Full coaching",
-    lead: "Everything in Starter, plus video feedback and 24-hour app access.",
+    lead: "The complete coaching experience, with video feedback and 24-hour app access.",
     price: "£250",
     unit: "/ month",
-    cta: "Enquire About Ultimate",
+    cta: "Go Ultimate",
     plan: "ultimate",
     icon: "/mff/muscle.png",
-    intro: "Everything in Starter, plus:",
-    features: ultimateExtras.slice(0, 3),
+    intro: "What Ultimate adds:",
+    features: ultimateExtras,
+    alsoNote: "Everything in Starter is included",
   },
   {
     id: "yearly",
     name: "Ultimate Yearly",
     tag: "Pay yearly, save more",
-    lead: "Everything in Ultimate for the year, with the bonuses on top.",
+    lead: "The complete Ultimate year, with a free month, hoodie and photoshoot on top.",
     price: yearlyPricing.price,
     was: yearlyPricing.was,
     unit: "/ year",
     save: `Save ${yearlyPricing.save} (${yearlyPricing.percent}% off)`,
     badge: "Best value",
-    cta: "Get Yearly Now",
+    cta: `Get Yearly & Save ${yearlyPricing.save}`,
     plan: "yearly",
     icon: "/mff/crown-1.png",
-    intro: "Everything in Ultimate, plus:",
+    intro: "Yearly-only bonuses:",
     features: yearlyBonuses,
+    alsoNote: "Everything in Ultimate monthly is included",
     highlighted: true,
   },
 ] as const;

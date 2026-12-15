@@ -20,6 +20,7 @@ import {
   promisePoints,
   reviewHighlights,
   testimonialVideos,
+  ultimateExtras,
   ultimateFullList,
 } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -28,6 +29,28 @@ function StarIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden fill="currentColor">
       <path d="M12 2.6 14.7 8.8l6.7.6-5.1 4.4 1.6 6.5L12 17.8 6.1 20.3l1.6-6.5L2.6 9.4l6.7-.6L12 2.6Z" />
+    </svg>
+  );
+}
+
+/** There is no hoodie emoji, so this one is drawn to sit beside the others. */
+function HoodieIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M8.5 4.5 3.5 7 2 13.5l3 1 1-3V20h12v-8.5l1 3 3-1L20.5 7l-5-2.5" />
+      <path d="M8.5 4.5C9 2.2 15 2.2 15.5 4.5" />
+      <path d="M8.5 4.5c.4 3 6.6 3 7 0" />
+      <path d="M10.6 7.4v3M13.4 7.4v3" />
+      <path d="M8.5 15.5h7M8.5 15.5 8 19M15.5 15.5l.5 3.5" />
     </svg>
   );
 }
@@ -219,7 +242,7 @@ export default function HomePage() {
                 <article
                   key={item.id}
                   id={`package-${item.id}`}
-                  className={`lift relative flex h-full flex-col rounded-3xl p-6 shadow-sm sm:p-7 ${
+                  className={`lift relative flex h-full flex-col rounded-3xl p-6 shadow-sm sm:p-7 lg:px-6 lg:py-6 ${
                     featured
                       ? "order-first bg-gradient-to-b from-gold/[0.14] via-white to-white ring-2 ring-gold lg:order-none"
                       : "bg-white ring-1 ring-gold/55"
@@ -239,15 +262,17 @@ export default function HomePage() {
                     </h3>
                   </div>
                   <div className="mt-4 text-center">
-                    {"was" in item ? (
-                      <p className="text-lg font-semibold text-neutral-500">
-                        <span className="sr-only">Usual price </span>
-                        <s className="decoration-red-600/70 decoration-2">{item.was}</s>
-                      </p>
-                    ) : null}
-                    <p className="text-4xl font-black text-black">
-                      {item.price}
-                      <span className="ml-1 text-base font-semibold text-neutral-600">{item.unit}</span>
+                    <p className="flex flex-wrap items-baseline justify-center gap-x-2.5 text-4xl font-black text-black">
+                      {"was" in item ? (
+                        <span className="text-xl font-semibold text-neutral-500">
+                          <span className="sr-only">Usual price </span>
+                          <s className="decoration-red-600/70 decoration-2">{item.was}</s>
+                        </span>
+                      ) : null}
+                      <span>
+                        {item.price}
+                        <span className="ml-1 text-base font-semibold text-neutral-600">{item.unit}</span>
+                      </span>
                     </p>
                     {"save" in item && item.save ? (
                       <p className="mt-2 inline-flex rounded-full bg-gold-deep px-3.5 py-1 text-sm font-bold text-white">
@@ -267,15 +292,25 @@ export default function HomePage() {
                       </a>
                     ) : null}
                   </div>
-                  <ul className="mt-5 space-y-2.5 border-t border-black/10 pt-5">
+                  <ul className="mt-4 space-y-2.5 border-t border-black/10 pt-4">
                     <li className="text-xs font-bold tracking-[0.14em] text-neutral-600 uppercase">{item.intro}</li>
                     {item.features.map((feature) =>
                       featured ? (
                         <li
                           key={feature.title}
-                          className="sheen relative flex items-start gap-3 rounded-2xl bg-gradient-to-r from-gold/25 via-gold/10 to-gold/25 px-4 py-3 ring-1 ring-gold/60"
+                          className="sheen relative flex items-start gap-3 rounded-2xl bg-gradient-to-r from-gold/25 via-gold/10 to-gold/25 px-4 py-2.5 ring-1 ring-gold/60"
                         >
-                          <StarIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+                          {"icon" in feature && feature.icon === "hoodie" ? (
+                            <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center text-black">
+                              <HoodieIcon className="size-6" />
+                            </span>
+                          ) : "emoji" in feature && feature.emoji ? (
+                            <span aria-hidden className="w-6 shrink-0 text-center text-xl leading-6">
+                              {feature.emoji}
+                            </span>
+                          ) : (
+                            <StarIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+                          )}
                           <span>
                             <strong className="block text-[15px] font-extrabold text-black">{feature.title}</strong>
                             {"text" in feature && feature.text ? (
@@ -285,9 +320,15 @@ export default function HomePage() {
                         </li>
                       ) : (
                         <li key={feature.title} className="flex gap-3 text-sm font-semibold text-black">
-                          <span aria-hidden className="text-gold-deep">
-                            ✓
-                          </span>
+                          {"emoji" in feature && feature.emoji ? (
+                            <span aria-hidden className="w-5 shrink-0 text-center text-lg leading-5">
+                              {feature.emoji}
+                            </span>
+                          ) : (
+                            <span aria-hidden className="text-gold-deep">
+                              ✓
+                            </span>
+                          )}
                           <span>
                             {feature.title}
                             {"text" in feature && feature.text ? (
@@ -299,7 +340,28 @@ export default function HomePage() {
                         </li>
                       ),
                     )}
+                    {item.id === "starter"
+                      ? ultimateExtras.slice(0, 3).map((feature) => (
+                          <li key={feature.title} className="flex items-start gap-3 px-0.5 text-sm text-neutral-500">
+                            <span aria-hidden className="mt-0.5 w-4 shrink-0 text-center">
+                              —
+                            </span>
+                            <span>
+                              <span className="line-through decoration-neutral-300">{feature.title}</span>{" "}
+                              <span className="font-semibold text-gold-deep">Ultimate</span>
+                            </span>
+                          </li>
+                        ))
+                      : null}
                   </ul>
+                  {"alsoNote" in item ? (
+                    <p className="mt-3 flex items-center gap-3 rounded-2xl bg-gold/[0.12] px-4 py-2.5 text-sm font-bold text-black ring-1 ring-gold/40">
+                      <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-gold-deep text-[11px] leading-none text-white">
+                        ✓
+                      </span>
+                      {item.alsoNote}
+                    </p>
+                  ) : null}
                   <div className="mt-auto pt-6">
                     <AskAboutPlan plan={item.plan} className={`${btnGold} w-full ${featured ? "sheen" : ""}`}>
                       {item.cta}
@@ -312,7 +374,7 @@ export default function HomePage() {
 
           <OneOffSession />
 
-          <div className="mx-auto mt-6 max-w-5xl rounded-3xl bg-white px-6 py-3 shadow-sm ring-1 ring-black/5 sm:px-8">
+          <div className="mx-auto mt-6 max-w-6xl rounded-3xl bg-white px-6 py-3 shadow-sm ring-1 ring-black/5 sm:px-8">
             <PlanDetails label="Everything inside Ultimate and Ultimate Yearly">
               <ul className="grid gap-x-8 gap-y-3 pb-3 sm:grid-cols-2 lg:grid-cols-3">
                 {ultimateFullList.map((point) => (
@@ -419,7 +481,7 @@ export default function HomePage() {
             <div className="rise-ltr absolute top-8 left-0 z-30 flex items-center gap-3 rounded-2xl bg-gold-deep px-4 py-3 text-white shadow-lg sm:top-12">
               <Image src="/mff/muscle.png" alt="" width={40} height={40} className="h-10 w-10" />
               <p className="leading-tight">
-                <span className="block text-sm font-black">17 yrs as a professional chef</span>
+                <span className="block text-sm font-black">17+ yrs as a professional chef</span>
                 <span className="mt-1 block text-[11px] font-semibold tracking-wide uppercase">
                   Coaching since {site.established}
                 </span>
@@ -432,7 +494,7 @@ export default function HomePage() {
             </SectionHeading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
               <p>
-                I spent 17 years as a professional chef, working in Michelin-star kitchens across Scotland and
+                I spent 17+ years as a professional chef, working in Michelin-star kitchens across Scotland and
                 England. Food, discipline and performance under pressure — every day.
               </p>
               <p>
