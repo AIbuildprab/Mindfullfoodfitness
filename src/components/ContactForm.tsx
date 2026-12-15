@@ -34,7 +34,7 @@ export function ContactForm() {
     lastAuto.current = prefill;
   }, [prefill, nonce]);
 
-  // `/?plan=12-months#contact` (a link from social or email) opens the form with that plan chosen.
+  // `/?plan=yearly#contact` (a link from social or email) opens the form with that plan chosen.
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("plan");
     const match = planChoices.find((choice) => choice.id === wanted);

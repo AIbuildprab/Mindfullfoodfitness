@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 const proof = [
   { value: String(site.reviewsCount), label: "Five-star Google reviews" },
-  { value: "17 yrs", label: "In Michelin-star kitchens" },
+  { value: "17 yrs", label: "As a professional chef" },
   { value: String(site.established), label: "Coaching since" },
   { value: "1:1", label: "Online and in Leicester" },
 ] as const;

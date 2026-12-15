@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { AskAboutPlan } from "@/components/AskAboutPlan";
-import { BeforeAfter } from "@/components/BeforeAfter";
+import { GalleryCarousel } from "@/components/GalleryCarousel";
 import { btnGold, SectionHeading } from "@/components/Brand";
 import { ContactForm } from "@/components/ContactForm";
 import { GuideForm } from "@/components/GuideForm";
@@ -11,17 +11,16 @@ import { PlanDetails } from "@/components/PlanDetails";
 import { Reveal } from "@/components/Reveal";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { Roadmap } from "@/components/Roadmap";
-import { TermPicker } from "@/components/TermPicker";
 import { TestimonialVideos } from "@/components/TestimonialVideos";
 import {
-  exclusivePerks,
   gallery,
   included,
-  includedInBoth,
   nutritionPoints,
   packages,
   promisePoints,
+  reviewHighlights,
   testimonialVideos,
+  ultimateFullList,
 } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -43,13 +42,35 @@ export default function HomePage() {
           <Reveal>
             <SectionHeading
               kicker="Client Stories"
-              lede="Real clients, in their own words, on what changed once they stopped chasing quick fixes."
+              lede={`A few of the many people I’ve coached, in their own words. There are more stories on Instagram and ${site.reviewsCount} five-star Google reviews below.`}
               className="mx-auto max-w-3xl"
             >
-              Hear It From <span className="text-gold">My Clients</span>
+              Real Clients. <span className="text-gold">Real Results</span>
             </SectionHeading>
           </Reveal>
           <TestimonialVideos items={testimonialVideos} />
+          <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:mt-10 md:grid-cols-3">
+            {reviewHighlights.map((item) => (
+              <figure key={item.name} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+                <blockquote className="text-sm leading-relaxed text-neutral-800">“{item.quote}”</blockquote>
+                <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm font-bold">
+                  {item.name}
+                  <span className="text-xs font-semibold text-gold-deep">Google review</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm font-semibold">
+            <a href="#reviews" className="inline-flex min-h-11 items-center text-gold-deep underline decoration-gold/50 underline-offset-4 hover:decoration-gold-deep">
+              Read all {site.reviewsCount} reviews
+            </a>
+            <span aria-hidden className="mx-2 text-neutral-400">
+              ·
+            </span>
+            <a href="#gallery" className="inline-flex min-h-11 items-center text-gold-deep underline decoration-gold/50 underline-offset-4 hover:decoration-gold-deep">
+              See the transformations
+            </a>
+          </p>
         </div>
       </section>
 
@@ -113,7 +134,7 @@ export default function HomePage() {
             <SectionHeading kicker="Included" align="split" tone="dark">
               What&apos;s <span className="text-gold">Included</span>
             </SectionHeading>
-            <p className="mt-4 text-white/70">Included in every package:</p>
+            <p className="mt-4 text-white/70">Included in Ultimate and Ultimate Yearly:</p>
             <div className="mt-4 grid gap-x-8 gap-y-3 text-left sm:grid-cols-2">
               {[included.slice(0, 4), included.slice(4)].map((column) => (
                 <ul key={column[0]} className="space-y-3">
@@ -151,15 +172,7 @@ export default function HomePage() {
           <SectionHeading kicker="Gallery">
             Transformations <span className="text-gold">Gallery</span>
           </SectionHeading>
-          <div className="scroll-row -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
-            {gallery.map((item) => (
-              <article key={item.before} className="w-[84%] shrink-0 snap-center overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm sm:w-auto">
-                <Image src="/mff/1000065805-1.webp" alt="" width={1024} height={134} className="h-auto w-full" />
-                <BeforeAfter before={item.before} after={item.after} alt="MFF client before and after transformation" />
-                <Image src={item.banner} alt="" width={1024} height={260} className="h-auto w-full" />
-              </article>
-            ))}
-          </div>
+          <GalleryCarousel items={gallery} />
         </div>
       </section>
 
@@ -194,12 +207,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading
             kicker="Pricing"
-            lede="Two ways in, both 1:1 online coaching with Paul. Every phase is included in both; only the length of time together differs."
+            lede="Online 1:1 coaching with Paul, with a plan for every budget. Start lighter with Starter, or get the full Ultimate experience monthly or yearly."
             className="mx-auto max-w-3xl"
           >
             Invest In The Result. <span className="text-gold">Not Another Quick Fix</span>
           </SectionHeading>
-          <div className="mx-auto mt-8 grid max-w-5xl items-stretch gap-8 lg:grid-cols-2 lg:gap-6">
+          <div className="mx-auto mt-10 grid max-w-6xl items-stretch gap-8 lg:grid-cols-3 lg:gap-6">
             {packages.map((item) => {
               const featured = "highlighted" in item && item.highlighted;
               return (
@@ -208,12 +221,12 @@ export default function HomePage() {
                   id={`package-${item.id}`}
                   className={`lift relative flex h-full flex-col rounded-3xl p-6 shadow-sm sm:p-7 ${
                     featured
-                      ? "bg-gradient-to-b from-gold/[0.12] via-white to-white ring-2 ring-gold"
+                      ? "order-first bg-gradient-to-b from-gold/[0.14] via-white to-white ring-2 ring-gold lg:order-none"
                       : "bg-white ring-1 ring-gold/55"
                   }`}
                 >
                   {"badge" in item && item.badge ? (
-                    <p className="absolute top-0 left-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-gold-deep px-4 py-1.5 text-xs font-bold tracking-[0.14em] text-white uppercase">
+                    <p className="absolute top-0 left-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-gold-deep px-4 py-1.5 text-xs font-bold tracking-[0.14em] whitespace-nowrap text-white uppercase">
                       <StarIcon className="h-3.5 w-3.5" />
                       {item.badge}
                     </p>
@@ -222,28 +235,30 @@ export default function HomePage() {
                     <p className="text-xs font-bold tracking-[0.16em] text-gold-deep uppercase">{item.tag}</p>
                     <h3 className="mt-2 flex items-center justify-center gap-2.5 text-xl font-extrabold text-black">
                       <Image src={item.icon} alt="" width={48} height={48} className="h-8 w-8 brightness-0" />
-                      {item.kicker}
+                      {item.name}
                     </h3>
-                    {"save" in item && item.save ? (
-                      <p className="mt-1 text-sm font-semibold text-gold-deep">{item.save}</p>
-                    ) : null}
                   </div>
-                  {"terms" in item ? (
-                    <TermPicker terms={item.terms} />
-                  ) : (
-                    <div className="mt-4 text-center">
-                      <p className="text-3xl font-black">{item.priceLabel}</p>
-                    </div>
-                  )}
                   <div className="mt-4 text-center">
-                    <p className="text-sm font-semibold">{item.lead}</p>
-                    {"note" in item && item.note ? (
-                      <p className="mt-1 text-sm text-neutral-700">{item.note}</p>
+                    {"was" in item ? (
+                      <p className="text-lg font-semibold text-neutral-500">
+                        <span className="sr-only">Usual price </span>
+                        <s className="decoration-red-600/70 decoration-2">{item.was}</s>
+                      </p>
                     ) : null}
+                    <p className="text-4xl font-black text-black">
+                      {item.price}
+                      <span className="ml-1 text-base font-semibold text-neutral-600">{item.unit}</span>
+                    </p>
+                    {"save" in item && item.save ? (
+                      <p className="mt-2 inline-flex rounded-full bg-gold-deep px-3.5 py-1 text-sm font-bold text-white">
+                        {item.save}
+                      </p>
+                    ) : null}
+                    <p className="mt-3 text-sm font-semibold">{item.lead}</p>
                     {featured ? (
                       <a
                         href="#roadmap"
-                        className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-gold-deep underline decoration-gold/50 underline-offset-4 transition hover:decoration-gold-deep"
+                        className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-gold-deep underline decoration-gold/50 underline-offset-4 transition hover:decoration-gold-deep"
                       >
                         See your 12-month roadmap
                         <svg viewBox="0 0 12 12" className="size-3" fill="none" aria-hidden>
@@ -253,48 +268,40 @@ export default function HomePage() {
                     ) : null}
                   </div>
                   <ul className="mt-5 space-y-2.5 border-t border-black/10 pt-5">
-                    <li className="flex gap-3 text-sm font-semibold text-black">
-                      <span aria-hidden className="text-gold-deep">
-                        ✓
-                      </span>
-                      All four MFF phases, start to finish
-                    </li>
-                    <li className="flex gap-3 text-sm font-semibold text-black">
-                      <span aria-hidden className="text-gold-deep">
-                        ✓
-                      </span>
-                      Everything in the full list below
-                    </li>
-                    {exclusivePerks.map((perk) =>
+                    <li className="text-xs font-bold tracking-[0.14em] text-neutral-600 uppercase">{item.intro}</li>
+                    {item.features.map((feature) =>
                       featured ? (
                         <li
-                          key={perk.title}
+                          key={feature.title}
                           className="sheen relative flex items-start gap-3 rounded-2xl bg-gradient-to-r from-gold/25 via-gold/10 to-gold/25 px-4 py-3 ring-1 ring-gold/60"
                         >
                           <StarIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
                           <span>
-                            <strong className="block text-[15px] font-extrabold text-black">{perk.title}</strong>
-                            <span className="block text-[13px] leading-snug text-neutral-700">{perk.text}</span>
+                            <strong className="block text-[15px] font-extrabold text-black">{feature.title}</strong>
+                            {"text" in feature && feature.text ? (
+                              <span className="block text-[13px] leading-snug text-neutral-700">{feature.text}</span>
+                            ) : null}
                           </span>
                         </li>
                       ) : (
-                        <li key={perk.title} className="flex items-start gap-3 px-1 text-sm text-neutral-400">
-                          <span aria-hidden className="mt-0.5 w-4 shrink-0 text-center">
-                            —
+                        <li key={feature.title} className="flex gap-3 text-sm font-semibold text-black">
+                          <span aria-hidden className="text-gold-deep">
+                            ✓
                           </span>
                           <span>
-                            <span className="line-through decoration-neutral-300">{perk.title}</span>{" "}
-                            <span className="font-semibold text-gold-deep">12-month only</span>
+                            {feature.title}
+                            {"text" in feature && feature.text ? (
+                              <span className="block text-[13px] leading-snug font-normal text-neutral-600">
+                                {feature.text}
+                              </span>
+                            ) : null}
                           </span>
                         </li>
                       ),
                     )}
                   </ul>
                   <div className="mt-auto pt-6">
-                    <AskAboutPlan
-                      plan={"terms" in item ? "coaching" : "12-months"}
-                      className={`${btnGold} w-full ${featured ? "sheen" : ""}`}
-                    >
+                    <AskAboutPlan plan={item.plan} className={`${btnGold} w-full ${featured ? "sheen" : ""}`}>
                       {item.cta}
                     </AskAboutPlan>
                   </div>
@@ -306,9 +313,9 @@ export default function HomePage() {
           <OneOffSession />
 
           <div className="mx-auto mt-6 max-w-5xl rounded-3xl bg-white px-6 py-3 shadow-sm ring-1 ring-black/5 sm:px-8">
-            <PlanDetails label="Everything included in both packages">
+            <PlanDetails label="Everything inside Ultimate and Ultimate Yearly">
               <ul className="grid gap-x-8 gap-y-3 pb-3 sm:grid-cols-2 lg:grid-cols-3">
-                {includedInBoth.map((point) => (
+                {ultimateFullList.map((point) => (
                   <li key={point.title} className="flex gap-2.5 text-sm leading-snug text-neutral-700">
                     <span aria-hidden className="text-gold-deep">
                       ✓
@@ -412,7 +419,7 @@ export default function HomePage() {
             <div className="rise-ltr absolute top-8 left-0 z-30 flex items-center gap-3 rounded-2xl bg-gold-deep px-4 py-3 text-white shadow-lg sm:top-12">
               <Image src="/mff/muscle.png" alt="" width={40} height={40} className="h-10 w-10" />
               <p className="leading-tight">
-                <span className="block text-sm font-black">17 yrs in Michelin kitchens</span>
+                <span className="block text-sm font-black">17 yrs as a professional chef</span>
                 <span className="mt-1 block text-[11px] font-semibold tracking-wide uppercase">
                   Coaching since {site.established}
                 </span>
@@ -425,8 +432,8 @@ export default function HomePage() {
             </SectionHeading>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
               <p>
-                For 17 years I worked in Michelin-star kitchens. Food, discipline and performance under pressure —
-                every day.
+                I spent 17 years as a professional chef, working in Michelin-star kitchens across Scotland and
+                England. Food, discipline and performance under pressure — every day.
               </p>
               <p>
                 Then personal loss, and watching my own family struggle with their health, changed how I saw all of

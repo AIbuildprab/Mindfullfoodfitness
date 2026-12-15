@@ -51,9 +51,9 @@ export const phases = [
       [
         "Reverse Dieting or Maintenance Strategy",
         "Lifestyle Freedom Coaching",
-        "Final Peak Week Plan + Professional Photoshoot (12-month only)",
+        "Final Peak Week Plan + Professional Photoshoot (Yearly only)",
       ],
-      ["Mindfull Living Graduation Session", "Lifetime Access to the MFF Community + App (12-month only)"],
+      ["Mindfull Living Graduation Session", "Lifetime Access to the MFF Community + App (Yearly only)"],
     ],
   },
 ] as const;
@@ -79,10 +79,11 @@ export const nutritionPoints = [
 
 export const included = [
   "The MFF 4-Phase System — mindset, nutrition & training",
-  "Weekly Video Check-ins",
+  "Weekly check-ins with video feedback from Paul",
+  "Form-correction video feedback",
   "Private 1:1 WhatsApp support — replies within 24 hours, Mon–Sat",
   "Unlimited Plan Updates",
-  "Access to the MFF App (Mindset, Nutrition, Training Tracking)",
+  "24-hour access to the MFF App (Mindset, Nutrition, Training Tracking)",
   "MFF Recipe Book",
   "Monthly MFF Challenges (Steps, Mindfulness, Sleep, Consistency)",
   "MFF Private Community",
@@ -108,6 +109,13 @@ export const testimonialVideos = [
   { src: "/mff/17025.mp4" },
   { src: "/mff/17024.mp4" },
   { src: "/mff/17027.mp4" },
+] as const;
+
+/** Short excerpts, word for word, from the Google reviews below. Shown under the testimonial videos. */
+export const reviewHighlights = [
+  { name: "Mariusz Dabrowski", quote: "I started training with Paul in December, and so far I’ve lost 11 kg." },
+  { name: "James Atkinson", quote: "So far I have lost over 2 stone, but more importantly I feel fitter and healthier." },
+  { name: "Martin Willerton", quote: "I would 100% recommend Paul to anyone looking for a personal trainer." },
 ] as const;
 
 export const reviews = [
@@ -178,62 +186,81 @@ export const reviews = [
   },
 ] as const;
 
-/** Shared by both packages: every phase of the system is included whichever term you pick. */
-export const includedInBoth = [
-  { title: "Complete lifestyle audit & goal-setting call", text: "mindset, nutrition and training" },
-  {
-    title: "Personalised nutrition blueprint",
-    text: "built around food you actually like, with training-day and rest-day versions",
-  },
-  { title: "Personalised, progressive training plan", text: "gym or home, increasing as you do" },
-  { title: "The MFF Habit System", text: "sleep, hydration, movement, mindfulness" },
-  { title: "Weekly 1:1 video check-in with Paul", text: "" },
+/** One line in a package card. `text` is the quiet second line. */
+export type Feature = { title: string; text?: string };
+
+/** Everything Starter gets. Ultimate (and Yearly) start from this list, then add their own extras. */
+export const starterFeatures: readonly Feature[] = [
+  { title: "The MFF 4-phase system", text: "mindset, nutrition and training, in that order" },
+  { title: "Personalised nutrition and training plan", text: "built around food you actually like" },
+  { title: "WhatsApp check-ins, Monday to Friday" },
+  { title: "1 check-in per week, by voice note" },
+];
+
+/** What Ultimate adds on top of Starter. */
+export const ultimateExtras: readonly Feature[] = [
+  { title: "Weekly check-in with video feedback", text: "Paul reviews your week on video" },
+  { title: "Form-correction video feedback", text: "send your lifts, get coached on technique" },
+  { title: "24-hour access to the MFF App", text: "training, nutrition and mindset tracking" },
   { title: "Private 1:1 WhatsApp support", text: "replies within 24 hours, Mon–Sat" },
   { title: "Unlimited plan updates", text: "as your body changes" },
-  { title: "Access to the MFF App", text: "training, nutrition and mindset tracking" },
-  { title: "Custom nutrition updates", text: "as you move from fat loss into building" },
-  { title: "Fuel Source Education", text: "what to eat, when, and why it matters for your body" },
-  { title: "Mindset challenges & accountability tasks", text: "" },
-  { title: "Metabolism & nutrition education", text: "fat-loss to muscle-building progression" },
-  { title: "Reverse-diet or maintenance strategy", text: "so the results stay" },
-  { title: "MFF Welcome Pack & Recipe Book", text: "" },
-  { title: "Monthly MFF Challenges", text: "steps, mindfulness, sleep, consistency" },
-  { title: "MFF Private Community", text: "lifetime access comes with the 12-month package" },
-] as const;
+  { title: "Recipe book, monthly challenges and private community" },
+];
 
-/** The two extras that only the 12-month package includes. */
-export const exclusivePerks = [
-  { title: "Professional transformation photoshoot", text: "a final peak-week plan, then the shoot that captures it" },
-  { title: "Lifetime MFF community & app access", text: "yours for good after graduation" },
-] as const;
+/** The extras that only come when you pay for the year up front. Shown in full on the Yearly card. */
+export const yearlyBonuses: readonly Feature[] = [
+  { title: "1 month free", text: "12 months of coaching for the price of 11" },
+  { title: "Free MFF hoodie", text: "yours the day you sign up" },
+  { title: "Free professional photoshoot", text: "a final peak-week plan, then the shoot that captures it" },
+];
+
+/** Used for the "What's inside Ultimate" disclosure under the cards. */
+export const ultimateFullList: readonly Feature[] = [...starterFeatures.slice(0, 2), ...ultimateExtras];
+
+export const yearlyPricing = { was: "£3,000", price: "£2,750", save: "£250", percent: 8 } as const;
 
 export const packages = [
   {
-    id: "coaching",
-    name: "MFF Coaching",
-    kicker: "MFF Coaching",
-    tag: "Focused start",
-    lead: "The full MFF system over the term that suits you.",
-    terms: [
-      { months: 3, label: "3 months", price: "£750", priceLabel: "£750 Paid in Full" },
-      { months: 6, label: "6 months", price: "£1,500", priceLabel: "£1,500 Paid in Full" },
-    ],
-    cta: "Enquire About This Package",
+    id: "starter",
+    name: "Starter",
+    tag: "A lighter way in",
+    lead: "Online coaching with Paul at a lower price. Less support, same system.",
+    price: "£149",
+    unit: "/ month",
+    cta: "Enquire About Starter",
+    plan: "starter",
     icon: "/mff/calendar.png",
+    intro: "You get:",
+    features: starterFeatures,
   },
   {
-    id: "12-month",
-    name: "12-Month Transformation",
-    kicker: "12-Month Transformation",
-    tag: "The complete journey",
-    lead: "One year. One complete system. One body you finally understand.",
-    note: "Pay in full or spread it into monthly payments.",
+    id: "ultimate",
+    name: "Ultimate",
+    tag: "Full coaching",
+    lead: "Everything in Starter, plus video feedback and 24-hour app access.",
+    price: "£250",
+    unit: "/ month",
+    cta: "Enquire About Ultimate",
+    plan: "ultimate",
+    icon: "/mff/muscle.png",
+    intro: "Everything in Starter, plus:",
+    features: ultimateExtras.slice(0, 3),
+  },
+  {
+    id: "yearly",
+    name: "Ultimate Yearly",
+    tag: "Pay yearly, save more",
+    lead: "Everything in Ultimate for the year, with the bonuses on top.",
+    price: yearlyPricing.price,
+    was: yearlyPricing.was,
+    unit: "/ year",
+    save: `Save ${yearlyPricing.save} (${yearlyPricing.percent}% off)`,
     badge: "Best value",
-    save: "Save £250 vs two 6-month terms",
-    price: "£2,750",
-    priceLabel: "£2,750 Paid in Full",
-    cta: "Enquire About This Package",
+    cta: "Get Yearly Now",
+    plan: "yearly",
     icon: "/mff/crown-1.png",
+    intro: "Everything in Ultimate, plus:",
+    features: yearlyBonuses,
     highlighted: true,
   },
 ] as const;
@@ -241,7 +268,7 @@ export const packages = [
 export const offers = packages.map((item) => ({
   id: item.id,
   name: item.name,
-  fromPrice: "terms" in item ? item.terms[0].price : item.price,
+  fromPrice: item.price,
 }));
 
 export const roadmap = [
@@ -307,9 +334,9 @@ export const promisePoints = [
 
 /** What an enquiry can be about. Prices are read from the packages, so the form can never disagree with Pricing. */
 export const planChoices = [
-  { id: "3-months", value: "3 Months", price: packages[0].terms[0].price },
-  { id: "6-months", value: "6 Months", price: packages[0].terms[1].price },
-  { id: "12-months", value: "12 Months", price: packages[1].price },
+  { id: "starter", value: "Starter", price: `${packages[0].price}/mo` },
+  { id: "ultimate", value: "Ultimate", price: `${packages[1].price}/mo` },
+  { id: "yearly", value: "Ultimate Yearly", price: `${packages[2].price}/yr` },
   { id: "one-off", value: "One-off session", price: `£${inPersonPricing.perSession}` },
   { id: "not-sure", value: "Not sure yet", price: "" },
 ] as const;
@@ -318,9 +345,9 @@ export type PlanId = (typeof planChoices)[number]["id"];
 
 /** Opening line dropped into the message box when a plan is chosen, so the visitor only has to finish the sentence. */
 export const planMessages: Record<PlanId, string> = {
-  "3-months": `Hi Paul, I'm interested in the 3-month MFF Coaching package (${packages[0].terms[0].price}). My question: `,
-  "6-months": `Hi Paul, I'm interested in the 6-month MFF Coaching package (${packages[0].terms[1].price}). My question: `,
-  "12-months": `Hi Paul, I'm interested in the 12-Month Transformation (${packages[1].price}). My question: `,
+  starter: `Hi Paul, I'm interested in the Starter package (${packages[0].price} a month). My question: `,
+  ultimate: `Hi Paul, I'm interested in the Ultimate package (${packages[1].price} a month). My question: `,
+  yearly: `Hi Paul, I'm interested in the Ultimate Yearly package (${packages[2].price}, with the free hoodie, photoshoot and month free). My question: `,
   "one-off": `Hi Paul, I'd like to book a one-off 1:1 session (£${inPersonPricing.perSession} each). I'm thinking of ___ session(s) and my goal is: `,
   "not-sure": "Hi Paul, I'm not sure which option is right for me yet. A bit about my goals: ",
 };
