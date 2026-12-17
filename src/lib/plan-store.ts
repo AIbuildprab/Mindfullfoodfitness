@@ -5,9 +5,16 @@ import { planMessages, type PlanId } from "@/lib/content";
  * Tiny shared store that links the page to the contact form: a button says which plan the visitor
  * is asking about (and optionally what to say), the form shows it selected with the message filled in.
  */
-type State = { plan: PlanId | null; prefill: string | null; nonce: number };
+type Billing = "yearly" | "monthly";
+type State = {
+  plan: PlanId | null;
+  prefill: string | null;
+  nonce: number;
+  /** How Ultimate is paid. Yearly is the default, and the full offer. */
+  billing: Billing;
+};
 
-const initial: State = { plan: null, prefill: null, nonce: 0 };
+const initial: State = { plan: null, prefill: null, nonce: 0, billing: "yearly" };
 let state = initial;
 const listeners = new Set<() => void>();
 
@@ -39,4 +46,8 @@ export function askAbout(plan: PlanId, message?: string) {
   if (!target) return;
   target.scrollIntoView({ behavior: "smooth", block: "start" });
   history.replaceState(null, "", "#contact");
+}
+
+export function setBilling(billing: Billing) {
+  update({ billing });
 }

@@ -88,11 +88,15 @@ export function PromiseCard({ children }: { children: ReactNode }) {
         {children}
         <div
           ref={panel}
-          className="promise-panel relative order-first h-[340px] overflow-hidden bg-black sm:h-[400px] lg:order-none lg:h-auto lg:min-h-0"
+          className="promise-panel relative order-first h-[380px] overflow-hidden bg-black sm:h-[420px] lg:order-none lg:h-auto lg:min-h-0"
         >
           <div
             aria-hidden
-            className="absolute inset-0 bg-[url('/mff/promise-bg.webp')] bg-cover bg-right lg:hidden"
+            className="absolute inset-0 bg-[url('/mff/promise-bg.webp')] bg-[length:auto_125%] bg-[position:78%_8%] bg-no-repeat sm:bg-cover sm:bg-[position:right_20%] lg:hidden"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-black to-transparent lg:hidden"
           />
           <div
             aria-hidden
@@ -106,7 +110,7 @@ export function PromiseCard({ children }: { children: ReactNode }) {
       </div>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-20 rounded-[22px] border-[7px] border-gold shadow-[0_0_4px_rgba(0,0,0,0.34)] [transform:translateZ(0)]"
+        className="pointer-events-none absolute inset-0 z-20 rounded-[22px] border-[5px] border-gold sm:border-[7px] shadow-[0_0_4px_rgba(0,0,0,0.34)] [transform:translateZ(0)]"
       />
     </div>
   );

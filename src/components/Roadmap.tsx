@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AskAboutPlan } from "@/components/AskAboutPlan";
 import { btnGold } from "@/components/Brand";
-import { packages, phases, roadmap } from "@/lib/content";
+import { phases, roadmap } from "@/lib/content";
+import { setBilling } from "@/lib/plan-store";
 
-const yearly = packages.find((item) => item.id === "yearly");
 const ONLY_SUFFIX = " (Yearly only)";
 const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
@@ -17,9 +17,10 @@ function StarIcon({ className }: { className?: string }) {
   );
 }
 
-/** Make the Yearly card pulse once after the page scrolls to it. */
+/** Switch Ultimate to yearly, then make its card pulse once after the page scrolls to it. */
 function flashPackage() {
-  const el = document.getElementById("package-yearly");
+  setBilling("yearly");
+  const el = document.getElementById("package-ultimate");
   if (!el) return;
   window.setTimeout(() => {
     el.classList.remove("pkg-flash");
@@ -143,12 +144,9 @@ export function Roadmap() {
             See the Yearly Package
           </a>
         </div>
-        {yearly ? (
-          <p className="text-sm text-white/75">
-            Ultimate is {packages[1].price} a month; the yearly package is {yearly.price} with a free month, hoodie and
-            photoshoot.
-          </p>
-        ) : null}
+        <p className="max-w-md text-sm text-white/75">
+          Pay for the year and you get your 12th month free, an MFF hoodie and a professional photoshoot.
+        </p>
       </div>
 
       <dialog
