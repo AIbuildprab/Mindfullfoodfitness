@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Open_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { TapTracker } from "@/components/TapTracker";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { JsonLd } from "@/components/JsonLd";
 import { ServiceWorker } from "@/components/ServiceWorker";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <TapTracker />
       </body>
     </html>
   );
