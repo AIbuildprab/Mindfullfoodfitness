@@ -1,4 +1,4 @@
-import { inPersonPricing, packages } from "@/lib/content";
+import { inPersonPricing, starterPlan, ultimatePlan } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export function JsonLd() {
@@ -19,7 +19,11 @@ export function JsonLd() {
           addressCountry: "GB",
         },
         priceRange: "£40–£2750",
-        makesOffer: packages
+        makesOffer: [
+          { name: starterPlan.name, price: starterPlan.price },
+          { name: "Ultimate Yearly", price: ultimatePlan.billing.yearly.price },
+          { name: "Ultimate Monthly", price: ultimatePlan.billing.monthly.price },
+        ]
           .map((item) => ({
             "@type": "Offer",
             name: `${item.name} online coaching`,

@@ -629,13 +629,6 @@ textarea {
     display 0.3s allow-discrete;
 }
 
-/* Wider, horizontal layout on desktop. */
-@media (min-width: 1024px) {
-  .info-dialog.info-dialog--wide {
-    width: min(92vw, 66rem);
-  }
-}
-
 .info-dialog[open] {
   opacity: 1;
   transform: none;
@@ -903,5 +896,196 @@ html:has(dialog.info-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .whatsapp-ping {
     animation: none;
+  }
+}
+
+/* Hero ticker (phones): two identical runs side by side, shifted by exactly one run so the loop is seamless. */
+.ticker-track {
+  animation: ticker-run 26s linear infinite;
+}
+
+.ticker-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@keyframes ticker-run {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
+  .ticker-mask {
+    overflow-x: auto;
+  }
+}
+
+/* A slow glint that crosses the highlighted ticker item. */
+.ticker-featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: ticker-glint 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ticker-glint {
+  60%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-featured::after {
+    animation: none;
+  }
+}
+
+/* Browser autofill would paint the dark enquiry fields white; keep them dark. */
+#contact-card input:-webkit-autofill,
+#contact-card textarea:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  box-shadow: 0 0 0 1000px #1b1a17 inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Short phones (about 700px of screen or less): tighten the hero so the ticker and scroll cue stay on the first screen. */
+@media (max-width: 639px) and (max-height: 760px) {
+  .hero-root {
+    padding-top: 26svh;
+  }
+  .hero-photo-box {
+    height: 41svh;
+  }
+  .hero-title {
+    font-size: 31px;
+    margin-top: 0.6rem;
+  }
+  .hero-lede {
+    margin-top: 0.6rem;
+    font-size: 14px;
+    line-height: 1.4rem;
+  }
+  .hero-cta {
+    margin-top: 1rem;
+  }
+  .hero-ticker {
+    margin-top: 1rem;
+    padding-block: 0.5rem;
+  }
+  .hero-cue {
+    margin-top: 0.75rem;
+  }
+  .hero-cue-label {
+    display: none;
+  }
+}
+
+/* Contact rows: a gold wash sweeps in from the left, the icon tips, an arrow slides out; a press squeezes the row. */
+.contact-row {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.contact-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(196, 173, 98, 0.32), rgba(196, 173, 98, 0.06) 70%, transparent);
+  transform: translateX(-101%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-row-icon {
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+.contact-row-arrow {
+  opacity: 0;
+  transform: translate(-8px, 8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-row:focus-visible,
+.contact-row:active {
+  border-color: var(--color-gold-2);
+}
+
+.contact-row:active {
+  transform: scale(0.98);
+}
+
+.contact-row:focus-visible::before,
+.contact-row:active::before {
+  transform: none;
+}
+
+.contact-row:focus-visible .contact-row-icon,
+.contact-row:active .contact-row-icon {
+  background-color: var(--color-gold-2);
+  color: #000;
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.contact-row:focus-visible .contact-row-arrow,
+.contact-row:active .contact-row-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .contact-row:hover {
+    transform: translateX(4px);
+    border-color: var(--color-gold-2);
+    box-shadow: 0 10px 30px -12px rgba(196, 173, 98, 0.55);
+  }
+
+  .contact-row:hover::before {
+    transform: none;
+  }
+
+  .contact-row:hover .contact-row-icon {
+    background-color: var(--color-gold-2);
+    color: #000;
+    transform: scale(1.1) rotate(-8deg);
+    box-shadow: 0 0 0 5px rgba(196, 173, 98, 0.18);
+  }
+
+  .contact-row:hover .contact-row-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-row,
+  .contact-row::before,
+  .contact-row-icon,
+  .contact-row-arrow {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Desktop proof bar: hovering it holds the loop still so people can read. */
+@media (hover: hover) {
+  .ticker-pause:hover .ticker-track {
+    animation-play-state: paused;
   }
 }

@@ -5,19 +5,43 @@ import { nav, site } from "@/lib/site";
 
 const quickLinks = [{ href: "/#home", label: "Home" }, ...nav];
 
-function Social({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+/** Each network keeps its own brand colour so the icons are recognised at a glance. */
+const brand = {
+  Facebook: "bg-[#1877F2]",
+  Instagram: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)]",
+  YouTube: "bg-[#ff0000]",
+} as const;
+
+function Social({ href, label, children }: { href: string; label: keyof typeof brand; children: ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold-deep text-white transition hover:bg-white hover:text-black"
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-full text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] ring-1 ring-white/15 transition duration-200 hover:-translate-y-0.5 hover:scale-105 hover:ring-white/50 ${brand[label]}`}
     >
       {children}
     </a>
   );
 }
+
+function Action({ href, label, external = false, tone = "border border-gold-2/60 text-gold-2 hover:bg-gold-2 hover:text-black", children }: { href: string; label: string; external?: boolean; tone?: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition ${tone}`}
+    >
+      {children}
+    </a>
+  );
+}
+
+const socialIcons = {
+  facebook: "M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z",
+} as const;
 
 export function Footer() {
   const left = quickLinks.slice(0, 5);
@@ -25,7 +49,51 @@ export function Footer() {
 
   return (
     <footer data-site-chrome className="pb-cta bg-forge text-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 text-center sm:gap-10 sm:px-8 sm:py-12 lg:gap-14 lg:py-10 lg:grid-cols-[minmax(0,1.5fr)_auto_minmax(0,1fr)] lg:text-left">
+      {/* Phones: just the logo, one line on where, and six tap targets. The menu already has every page link. */}
+      <div className="px-5 pt-9 pb-5 text-center sm:hidden">
+        <Link href="/#home" className="inline-flex min-h-11 items-center">
+          <Image src="/brand/Logo_Inverted.png" alt="Mindfull Food Fitness" width={116} height={28} className="h-7 w-auto" style={{ width: "auto" }} />
+        </Link>
+        <p className="mt-2 text-xs tracking-wide text-white/70">Online worldwide · 1:1 in Leicester</p>
+        <div className="mt-5 flex items-center justify-center gap-2.5">
+          <Action href={site.phoneHref} label={`Call ${site.phoneDisplay}`}>
+            <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+            </svg>
+          </Action>
+          <Action href={site.whatsapp} label="WhatsApp Paul" external tone="bg-[#25d366] text-white shadow-[0_4px_14px_rgba(0,0,0,0.35)] ring-1 ring-white/15 hover:scale-105">
+            <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+          </Action>
+          <Action href={`mailto:${site.email}`} label={`Email ${site.email}`}>
+            <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+              <path d="M3 6.5h18v11H3v-11Z" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </Action>
+          <span aria-hidden className="mx-1 h-6 w-px bg-white/20" />
+          <Social href={site.facebook} label="Facebook">
+            <svg viewBox="0 0 512 512" className="h-4 w-4" fill="currentColor" aria-hidden>
+              <path d={socialIcons.facebook} />
+            </svg>
+          </Social>
+          <Social href={site.instagram} label="Instagram">
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <rect x="4" y="4" width="16" height="16" rx="4.5" />
+              <circle cx="12" cy="12" r="3.6" />
+              <circle cx="16.8" cy="7.2" r="0.6" fill="currentColor" />
+            </svg>
+          </Social>
+          <Social href={site.youtube} label="YouTube">
+            <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden>
+              <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
+            </svg>
+          </Social>
+        </div>
+      </div>
+
+      <div className="mx-auto hidden grid max-w-6xl gap-8 px-5 py-12 text-center sm:gap-10 sm:px-8 sm:py-12 lg:gap-14 lg:py-10 lg:grid-cols-[minmax(0,1.5fr)_auto_minmax(0,1fr)] lg:text-left sm:grid">
         <div>
           <Link href="/#home" className="inline-flex min-h-11 items-center">
             <Image
@@ -79,9 +147,9 @@ export function Footer() {
                 <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.6" />
               </svg>
               <span>
-                Online coaching — UK &amp; Worldwide
+                Online coaching: UK &amp; Worldwide
                 <br />
-                1:1 training — Leicester
+                1:1 training: Leicester
               </span>
             </li>
             <li className="flex items-center justify-center gap-3 lg:justify-start">
@@ -128,7 +196,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between px-5 py-1 text-xs text-white/80 sm:flex-row sm:gap-3 sm:px-8 sm:py-0">
+        <div className="mx-auto flex max-w-6xl flex-row items-center justify-between px-5 py-0 text-[11px] text-white/70 sm:gap-3 sm:px-8 sm:text-xs sm:text-white/80">
           <p>© {new Date().getFullYear()} Mindfull Food Fitness</p>
           <div className="flex gap-6 sm:gap-4">
             <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-gold sm:min-h-12">

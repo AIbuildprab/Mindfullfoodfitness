@@ -37,7 +37,7 @@ export const phases = [
     columns: [
       [
         "Metabolism & Hormone Education",
-        "Food Manipulation Strategies — using food, not more restriction, to keep results moving.",
+        "Food Manipulation Strategies: using food, not more restriction, to keep results moving.",
       ],
       ["Biofeedback Systems", "Advanced Tracking Tools"],
     ],
@@ -75,18 +75,6 @@ export const nutritionPoints = [
     title: "Understand how food affects your energy and composition",
     icon: "/mff/supplementary-food-2.png",
   },
-] as const;
-
-export const included = [
-  "The MFF 4-Phase System — mindset, nutrition & training",
-  "Weekly check-ins with video feedback from Paul",
-  "Form-correction video feedback",
-  "Private 1:1 WhatsApp support — replies within 24 hours, Mon–Sat",
-  "Unlimited Plan Updates",
-  "24-hour access to the MFF App (Mindset, Nutrition, Training Tracking)",
-  "MFF Recipe Book",
-  "Monthly MFF Challenges (Steps, Mindfulness, Sleep, Consistency)",
-  "MFF Private Community",
 ] as const;
 
 export const gallery = [
@@ -207,71 +195,45 @@ export const ultimateExtras: readonly Feature[] = [
   { emoji: "🍽️", title: "Recipe book, monthly challenges and private community", text: "steps, sleep, mindfulness and consistency" },
 ];
 
-/** The extras that only come when you pay for the year up front. Shown in full on the Yearly card. */
+/** The extras that only come when you pay for the year up front. Shown as included on yearly, and as missing on monthly. */
 export const yearlyBonuses: readonly Feature[] = [
   { emoji: "🎁", title: "Your 12th month free", text: "pay for 11 months, get coached for 12" },
   { icon: "hoodie", title: "Free MFF hoodie", text: "wear the result, yours when you join" },
   { emoji: "📸", title: "Free professional photoshoot", text: "a peak-week plan, then a shoot to capture your transformation" },
+  { emoji: "🔑", title: "Lifetime access to the MFF App and community" },
 ];
 
-/** Everything Ultimate includes: the core system plus Ultimate's extras. Listed under the cards. */
-export const ultimateFullList: readonly Feature[] = [...starterFeatures.slice(0, 2), ...ultimateExtras];
+export const yearlyPricing = { was: "£3,000", price: "£2,750" } as const;
 
-export const yearlyPricing = { was: "£3,000", price: "£2,750", save: "£250", percent: 8 } as const;
+export const starterPlan = {
+  id: "starter",
+  name: "Starter",
+  tag: "Guided coaching",
+  lead: "The full MFF system and a plan built around you, with Paul on hand through the working week.",
+  price: "£149",
+  unit: "/ month",
+  cta: "Start With Starter",
+  plan: "starter",
+  icon: "/mff/calendar.png",
+  intro: "What you get:",
+  features: starterFeatures,
+} as const;
 
-export const packages = [
-  {
-    id: "starter",
-    name: "Starter",
-    tag: "A lighter way in",
-    lead: "The full MFF system with Paul, at a lower monthly price.",
-    price: "£149",
-    unit: "/ month",
-    cta: "Start With Starter",
-    plan: "starter",
-    icon: "/mff/calendar.png",
-    intro: "What you get:",
-    features: starterFeatures,
+/** One Ultimate package, paid yearly or monthly. Yearly is the full offer; monthly leaves the yearly-only extras out. */
+export const ultimatePlan = {
+  id: "ultimate",
+  name: "Ultimate",
+  tag: "Complete coaching",
+  lead: "The complete coaching experience: video feedback, form checks and 24-hour access to the MFF App.",
+  icon: "/mff/muscle.png",
+  intro: "What Ultimate adds:",
+  features: ultimateExtras,
+  alsoNote: "Everything in Starter is included",
+  billing: {
+    yearly: { label: "Pay yearly", price: yearlyPricing.price, was: yearlyPricing.was, unit: "/ year", cta: "Start My Ultimate Year", plan: "yearly" },
+    monthly: { label: "Pay monthly", price: "£250", unit: "/ month", cta: "Start Ultimate Monthly", plan: "ultimate" },
   },
-  {
-    id: "ultimate",
-    name: "Ultimate",
-    tag: "Full coaching",
-    lead: "The complete coaching experience, with video feedback and 24-hour app access.",
-    price: "£250",
-    unit: "/ month",
-    cta: "Go Ultimate",
-    plan: "ultimate",
-    icon: "/mff/muscle.png",
-    intro: "What Ultimate adds:",
-    features: ultimateExtras,
-    alsoNote: "Everything in Starter is included",
-  },
-  {
-    id: "yearly",
-    name: "Ultimate Yearly",
-    tag: "Pay yearly, save more",
-    lead: "The complete Ultimate year, with a free month, hoodie and photoshoot on top.",
-    price: yearlyPricing.price,
-    was: yearlyPricing.was,
-    unit: "/ year",
-    save: `Save ${yearlyPricing.save} (${yearlyPricing.percent}% off)`,
-    badge: "Best value",
-    cta: `Get Yearly & Save ${yearlyPricing.save}`,
-    plan: "yearly",
-    icon: "/mff/crown-1.png",
-    intro: "Yearly-only bonuses:",
-    features: yearlyBonuses,
-    alsoNote: "Everything in Ultimate monthly is included",
-    highlighted: true,
-  },
-] as const;
-
-export const offers = packages.map((item) => ({
-  id: item.id,
-  name: item.name,
-  fromPrice: item.price,
-}));
+} as const;
 
 export const roadmap = [
   {
@@ -315,8 +277,7 @@ export const inPersonPricing = { perSession: 40, blockSessions: 10, blockDiscoun
 export const gymMembership = {
   name: "Fitness Factory",
   walkIn: "£50",
-  cash: "£35",
-  card: "£40",
+  client: "£35",
   saving: "£15",
 } as const;
 
@@ -334,23 +295,35 @@ export const promisePoints = [
   "Build a sustainable lifestyle that lasts forever",
 ] as const;
 
-/** What an enquiry can be about. Prices are read from the packages, so the form can never disagree with Pricing. */
+/** The Promise copy, split into beats so the phone version can show one at a time. The desktop card joins them back into paragraphs. */
+export const promiseCopy = {
+  lead: "This isn’t about quick fixes, trends, or six-week plans.",
+  body: "It’s about teaching you how to fuel your body with precision, train with purpose, and live with balance for life.",
+  learn: "You’ll learn how to:",
+  closing: [
+    "At the end of this journey, you won’t just have a new body.",
+    "You’ll have the knowledge and mindset to stay in control for life.",
+    "That’s the promise: you won’t need me, or anyone else, again.",
+  ],
+} as const;
+
+/** What an enquiry can be about. Prices stay out of the form: they are revealed in the Pricing section only. */
 export const planChoices = [
-  { id: "starter", value: "Starter", price: `${packages[0].price}/mo` },
-  { id: "ultimate", value: "Ultimate", price: `${packages[1].price}/mo` },
-  { id: "yearly", value: "Ultimate Yearly", price: `${packages[2].price}/yr` },
-  { id: "one-off", value: "One-off session", price: `£${inPersonPricing.perSession}` },
-  { id: "not-sure", value: "Not sure yet", price: "" },
+  { id: "starter", value: "Starter" },
+  { id: "yearly", value: "Ultimate Yearly" },
+  { id: "ultimate", value: "Ultimate Monthly" },
+  { id: "one-off", value: "One-off session" },
+  { id: "not-sure", value: "Not sure yet" },
 ] as const;
 
 export type PlanId = (typeof planChoices)[number]["id"];
 
 /** Opening line dropped into the message box when a plan is chosen, so the visitor only has to finish the sentence. */
 export const planMessages: Record<PlanId, string> = {
-  starter: `Hi Paul, I'm interested in the Starter package (${packages[0].price} a month). My question: `,
-  ultimate: `Hi Paul, I'm interested in the Ultimate package (${packages[1].price} a month). My question: `,
-  yearly: `Hi Paul, I'm interested in the Ultimate Yearly package (${packages[2].price}, with the free hoodie, photoshoot and month free). My question: `,
-  "one-off": `Hi Paul, I'd like to book a one-off 1:1 session (£${inPersonPricing.perSession} each). I'm thinking of ___ session(s) and my goal is: `,
+  starter: "Hi Paul, I'm interested in the Starter package. My question: ",
+  ultimate: "Hi Paul, I'm interested in Ultimate, paid monthly. My question: ",
+  yearly: "Hi Paul, I'm interested in Ultimate, paid yearly, with the free month, hoodie and photoshoot. My question: ",
+  "one-off": "Hi Paul, I'd like to book a one-off 1:1 session. I'm thinking of ___ session(s) and my goal is: ",
   "not-sure": "Hi Paul, I'm not sure which option is right for me yet. A bit about my goals: ",
 };
 

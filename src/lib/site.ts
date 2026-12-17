@@ -22,14 +22,13 @@ export const site = {
   established: 2018,
   responseTime: "I’ll come back to you within 24 hours.",
   footerStory:
-    "At 30, my world shifted. My sister was diagnosed with cancer, and after five years of fighting she passed away. Losing her — and watching the rest of my family struggle with their health — changed how I saw everything. I left the kitchen to learn how food, training and mindset actually work, so I could help people take control of their health while they still can.",
+    "At 30, my world shifted. My sister was diagnosed with cancer, and after five years of fighting she passed away. Losing her, and watching the rest of my family struggle with their health, changed how I saw everything. I left the kitchen to learn how food, training and mindset actually work, so I could help people take control of their health while they still can.",
 } as const;
 
 export const nav = [
   { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
   { href: "/#programme", id: "programme", label: "The Programme" },
   { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
-  { href: "/#whats-included", id: "whats-included", label: "What’s Included" },
   { href: "/#gallery", id: "gallery", label: "Gallery" },
   { href: "/#reviews", id: "reviews", label: "Reviews" },
   { href: "/#pricing", id: "pricing", label: "Pricing" },
@@ -50,8 +49,7 @@ export const navGroups: readonly NavGroup[] = [
     items: [
       { href: "/#programme", id: "programme", label: "The Programme" },
       { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
-      { href: "/#whats-included", id: "whats-included", label: "What’s Included" },
-    ],
+        ],
   },
   {
     label: "Results",
