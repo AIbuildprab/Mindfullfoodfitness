@@ -1089,3 +1089,46 @@ html:has(dialog.info-dialog[open]) {
     animation-play-state: paused;
   }
 }
+
+/* "Who this is for" on phones. Everything is visible by default; the animation only adds the entrance. */
+.rise .who-tick {
+  animation: who-tick 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes who-tick {
+  from {
+    transform: scale(0);
+  }
+}
+
+.who-line {
+  transform-origin: top;
+}
+
+.rise .who-line {
+  animation: who-line 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes who-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.who-ring {
+  animation: who-ring 30s linear infinite;
+}
+
+@keyframes who-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .who-ring {
+    animation: none;
+  }
+}

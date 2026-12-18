@@ -349,6 +349,8 @@ export const whoItsFor = {
     },
   ],
   notFor: "Not for you if you want a six-week crash diet or a quick fix.",
+  /** The same message as `notFor`, split into short chips for the phone layout. */
+  notForChips: ["A six-week crash diet", "A quick fix"],
 } as const;
 
 /** "How it works": the path from first call to results, in four steps. */
