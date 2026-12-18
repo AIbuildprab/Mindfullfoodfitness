@@ -94,16 +94,9 @@ export const gallery = [
 
 /** Client testimonial clips, shown in this order. Add a `name` (and optional `result` line) to a clip to show a caption under it. */
 export const testimonialVideos = [
-  { src: "/mff/17025.mp4" },
-  { src: "/mff/17024.mp4" },
-  { src: "/mff/17027.mp4" },
-] as const;
-
-/** Short excerpts, word for word, from the Google reviews below. Shown under the testimonial videos. */
-export const reviewHighlights = [
-  { name: "Mariusz Dabrowski", quote: "I started training with Paul in December, and so far I’ve lost 11 kg." },
-  { name: "James Atkinson", quote: "So far I have lost over 2 stone, but more importantly I feel fitter and healthier." },
-  { name: "Martin Willerton", quote: "I would 100% recommend Paul to anyone looking for a personal trainer." },
+  { src: "/mff/17025.mp4", poster: "/mff/17025-poster.webp" },
+  { src: "/mff/17024.mp4", poster: "/mff/17024-poster.webp" },
+  { src: "/mff/17027.mp4", poster: "/mff/17027-poster.webp" },
 ] as const;
 
 export const reviews = [
@@ -118,40 +111,40 @@ export const reviews = [
     name: "Adam Bhaiyat",
     avatar: "",
     quote:
-      "Not only has paul help me achieve my goals in the gym he has also helped with my meniscus injury. This has saved me from any injections or a key hole surgery. Paul is an absolutely amazing Personal Trainer who is positive and really supportive. He is always ready to answer questions you have. His training programme and diet plan has made an absolute difference to my body and my mindset. I highly recommend Paul. He is not your average PT. If you want to see real change make that move and contact Paul.",
+      "Not only has Paul helped me achieve my goals in the gym, he has also helped with my meniscus injury. This has saved me from any injections or keyhole surgery. Paul is an absolutely amazing Personal Trainer who is positive and really supportive. He is always ready to answer questions you have. His training programme and diet plan has made an absolute difference to my body and my mindset. I highly recommend Paul. He is not your average PT. If you want to see real change make that move and contact Paul.",
   },
   {
     name: "Martin Willerton",
     avatar: "",
     quote:
-      "Paul and I have been working together for the last 4 months. After a consultation Paul developed a personalised plan for me that helped me loose 28lb in the first 13 weeks. All this was done online. I trusted Paul and followed his nutrition and training plan to the dot. He has helped and supported every step of the way providing information on what we’re doing, why we’re doing it and what the changes in my body mean with regards to digestion, energy levels etc. I would 100% recommend Paul to anyone looking for a personal trainer.",
+      "Paul and I have been working together for the last 4 months. After a consultation Paul developed a personalised plan for me that helped me lose 28lb in the first 13 weeks. All this was done online. I trusted Paul and followed his nutrition and training plan to the dot. He has helped and supported every step of the way providing information on what we’re doing, why we’re doing it and what the changes in my body mean with regards to digestion, energy levels etc. I would 100% recommend Paul to anyone looking for a personal trainer.",
   },
   {
-    name: "swati mistry",
+    name: "Swati Mistry",
     avatar:
       "https://lh3.googleusercontent.com/a/ACg8ocInfX7Edv1uEPEWsuR-YCfZuI40XFi02hQ9-nS8ct1TjzXWEQ=w80-h80-c-rp-mo-br100",
     quote:
       "Paul is a great coach. Even as a fussy vegetarian, he’s managed to create a great menu that supports my goals. His tips make nutrition easy to understand, and his training sessions are fun and engaging. I highly recommend him!",
   },
   {
-    name: "chris larkin",
+    name: "Chris Larkin",
     avatar:
       "https://lh3.googleusercontent.com/a-/ALV-UjUdaQQc0GU8GNEVRGvWhgVk3MbmQcDqMICOFdy8IWjhlLvapd4j=w80-h80-c-rp-mo-ba12-br100",
     quote:
-      "Paul is my pt he is brilliant knows his stuff and helps me with food and day to day life top guy highly recommended",
+      "Paul is my PT. He is brilliant, knows his stuff and helps me with food and day-to-day life. Top guy, highly recommended.",
   },
   {
     name: "Chad Dewar",
     avatar:
       "https://lh3.googleusercontent.com/a-/ALV-UjUVKqFdAMWGRVi_4nTBwZ8X-JjNPWw55kXqZWwbGKNHYRwxkGFP=w80-h80-c-rp-mo-br100",
     quote:
-      "Paul is a god send he helped me learn all about nutrition how to trading when I though I already knew, he’s there everytime I need him or I’m struggling he’s there to reassure me and always give me that push I require, I highly recommend Paul the best in the city without a doubt",
+      "Paul is a godsend. He helped me learn all about nutrition and how to train when I thought I already knew. He’s there every time I need him, and when I’m struggling he’s there to reassure me and always give me that push I require. I highly recommend Paul, the best in the city without a doubt.",
   },
   {
     name: "Nathan Cox",
     avatar: "",
     quote:
-      "I have been with Paul for the last 6 months and I cannot thank him anymore, he has completely transformed my life I am healthier and fitter than ever. Lets keep this journey going coach. Thanks for everything.",
+      "I have been with Paul for the last 6 months and I cannot thank him anymore, he has completely transformed my life I am healthier and fitter than ever. Let’s keep this journey going, coach. Thanks for everything.",
   },
   {
     name: "James Atkinson",
@@ -337,3 +330,68 @@ export const appFeatures = [
   "Unlimited plan updates",
   "MFF recipe book and private community",
 ] as const;
+
+/** "Who this is for", near the top. Names the audience plainly so the right people stay and the wrong people leave. */
+export const whoItsFor = {
+  lede: "Men and women aged 35 and over who want to lose fat and build muscle, without crash diets and without giving up real food.",
+  points: [
+    {
+      title: "You’re 35 or over",
+      text: "Your plan is built around your real week, your energy and your recovery, not a twenty-year-old’s routine.",
+    },
+    {
+      title: "You want to lose fat and build muscle",
+      text: "Train with a plan, get stronger, and let the fat come off on a base that holds.",
+    },
+    {
+      title: "You want to keep eating real food",
+      text: "Meals you enjoy, built the way a chef would. Nothing to cut out for six weeks and then abandon.",
+    },
+  ],
+  notFor: "Not for you if you want a six-week crash diet or a quick fix.",
+} as const;
+
+/** "How it works": the path from first call to results, in four steps. */
+export const howItWorks = [
+  {
+    title: "Book the free strategy call",
+    text: "Thirty minutes with Paul. We look at where you are now, where you want to go, and whether MFF is the right fit.",
+  },
+  {
+    title: "Agree the plan",
+    text: "You get a personalised nutrition and training plan, built around food you enjoy and your real week.",
+  },
+  {
+    title: "Start coaching",
+    text: "Weekly check-ins and feedback from Paul keep you moving, with help whenever you’re stuck.",
+  },
+  {
+    title: "Track your progress",
+    text: "Your plan is adjusted as your results come in, so it keeps working as your body changes.",
+  },
+] as const;
+
+/**
+ * FAQ, shown after pricing. An `answer` of null means Paul hasn't confirmed it yet: that question stays hidden
+ * until it has an answer. "support" is built from the package data above, so it can never disagree with pricing.
+ */
+export const faqs: readonly { id: string; question: string; answer: string | null }[] = [
+  { id: "who", question: "Who is this for?", answer: whoItsFor.lede },
+  {
+    id: "foods",
+    question: "Do I have to give up foods I enjoy?",
+    answer:
+      "No. Your plan is built around food you actually enjoy, and you learn how to build meals that fit your life and your goal. It’s fat loss without restriction or boredom.",
+  },
+  {
+    id: "checkins",
+    question: "How do check-ins work?",
+    answer:
+      "Every week you check in with Paul. On Starter you talk him through your week by voice note. On Ultimate he watches your week and replies on video, and you can send your lifts for form-correction feedback.",
+  },
+  { id: "support", question: "What support do I get on each package?", answer: "" },
+  // Paul and AuraRush to agree the timing line before this goes live.
+  { id: "app", question: "When is the app ready?", answer: null },
+  // Paul to confirm the minimum term, notice, refund position. Then link to /terms.
+  { id: "cancel", question: "What are the cancellation terms?", answer: null },
+];

@@ -3,24 +3,81 @@ import { AskAboutPlan } from "@/components/AskAboutPlan";
 import { GalleryCarousel } from "@/components/GalleryCarousel";
 import { btnGold, SectionHeading } from "@/components/Brand";
 import { ContactForm } from "@/components/ContactForm";
+import { Faq } from "@/components/Faq";
 import { GuideForm } from "@/components/GuideForm";
 import { HeroMotion } from "@/components/HeroMotion";
 import { OneOffSession } from "@/components/OneOffSession";
 import { PricingPlans } from "@/components/PricingPlans";
+import { LazyVideo } from "@/components/LazyVideo";
 import { PromiseText } from "@/components/PromiseText";
 import { PromiseCard } from "@/components/PromiseCard";
 import { PromiseSlides } from "@/components/PromiseSlides";
 import { Reveal } from "@/components/Reveal";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { StrategyCallButton } from "@/components/StrategyCallButton";
 import { Roadmap } from "@/components/Roadmap";
 import { TestimonialVideos } from "@/components/TestimonialVideos";
-import { gallery, nutritionPoints, reviewHighlights, testimonialVideos } from "@/lib/content";
+import { gallery, howItWorks, nutritionPoints, testimonialVideos, whoItsFor } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default function HomePage() {
   return (
     <>
       <HeroMotion />
+
+      <section id="who-for" className="bg-ivory py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading kicker="Who This Is For" lede={whoItsFor.lede} className="mx-auto max-w-3xl">
+              Built for People <span className="text-gold">35 and Over</span>
+            </SectionHeading>
+          </Reveal>
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+            {whoItsFor.points.map((point, i) => (
+              <li key={point.title}>
+                <Reveal delay={i * 80} className="h-full">
+                  <div className="h-full rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+                    <span aria-hidden className="grid size-9 place-items-center rounded-full bg-gold-deep text-sm leading-none font-black text-white">
+                      ✓
+                    </span>
+                    <h3 className="mt-4 text-lg font-extrabold">{point.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-700">{point.text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center text-sm font-semibold text-neutral-600">{whoItsFor.notFor}</p>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="bg-cream py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading kicker="How It Works" className="mx-auto max-w-3xl">
+              Four Steps <span className="text-gold">From Call to Results</span>
+            </SectionHeading>
+          </Reveal>
+          <ol className="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {howItWorks.map((step, i) => (
+              <li key={step.title}>
+                <Reveal delay={i * 80} className="h-full">
+                  <div className="h-full rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gold/40">
+                    <span aria-hidden className="text-4xl leading-none font-black text-gold">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-3 text-lg font-extrabold">
+                      <span className="sr-only">Step {i + 1}: </span>
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-700">{step.text}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       <section id="testimonials" className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -34,28 +91,42 @@ export default function HomePage() {
             </SectionHeading>
           </Reveal>
           <TestimonialVideos items={testimonialVideos} />
-          <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:mt-10 md:grid-cols-3">
-            {reviewHighlights.map((item) => (
-              <figure key={item.name} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-                <blockquote className="text-sm leading-relaxed text-neutral-800">“{item.quote}”</blockquote>
-                <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm font-bold">
-                  {item.name}
-                  <span className="text-xs font-semibold text-gold-deep">Google review</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="mt-6 text-center text-sm font-semibold">
-            <a href="#reviews" className="inline-flex min-h-11 items-center text-gold-deep underline decoration-gold/50 underline-offset-4 hover:decoration-gold-deep">
-              Read all {site.reviewsCount} reviews
-            </a>
-            <span aria-hidden className="mx-2 text-neutral-400">
-              ·
-            </span>
-            <a href="#gallery" className="inline-flex min-h-11 items-center text-gold-deep underline decoration-gold/50 underline-offset-4 hover:decoration-gold-deep">
-              See the transformations
-            </a>
-          </p>
+        </div>
+      </section>
+
+      <section id="reviews" className="relative overflow-hidden bg-[#202020] py-10 text-white sm:py-[70px]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-80"
+          style={{
+            backgroundImage: "url(/mff/reviews-bg.svg)",
+            backgroundRepeat: "repeat",
+            backgroundPosition: "center",
+            backgroundSize: "600px",
+          }}
+        />
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+          <SectionHeading tone="dark">
+            What <span className="text-gold">Clients Say</span>
+          </SectionHeading>
+          <a
+            href={site.googleReviews}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 hidden min-h-11 items-center justify-center text-center text-sm text-white/80 hover:text-white sm:flex"
+          >
+            {site.reviewsCount} five-star reviews on Google
+          </a>
+          <ReviewCarousel />
+        </div>
+      </section>
+
+      <section id="gallery" className="bg-ivory py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <SectionHeading kicker="Gallery">
+            Transformations <span className="text-gold">Gallery</span>
+          </SectionHeading>
+          <GalleryCarousel items={gallery} />
         </div>
       </section>
 
@@ -85,6 +156,7 @@ export default function HomePage() {
               alt="Food prepared for MFF nutrition coaching"
               width={819}
               height={1024}
+              sizes="(min-width: 1024px) 460px, 100vw"
               className="w-full rounded-2xl object-cover"
             />
           </Reveal>
@@ -117,42 +189,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="gallery" className="bg-ivory py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <SectionHeading kicker="Gallery">
-            Transformations <span className="text-gold">Gallery</span>
-          </SectionHeading>
-          <GalleryCarousel items={gallery} />
-        </div>
-      </section>
-
-      <section id="reviews" className="relative overflow-hidden bg-[#202020] py-10 text-white sm:py-[70px]">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-80"
-          style={{
-            backgroundImage: "url(/mff/reviews-bg.svg)",
-            backgroundRepeat: "repeat",
-            backgroundPosition: "center",
-            backgroundSize: "600px",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <SectionHeading tone="dark">
-            What <span className="text-gold">Clients Say</span>
-          </SectionHeading>
-          <a
-            href={site.googleReviews}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 hidden min-h-11 items-center justify-center text-center text-sm text-white/80 hover:text-white sm:flex"
-          >
-            {site.reviewsCount} five-star reviews on Google
-          </a>
-          <ReviewCarousel />
-        </div>
-      </section>
-
       <section id="pricing" className="bg-cream py-12 sm:py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHeading
@@ -160,7 +196,7 @@ export default function HomePage() {
             lede="Online 1:1 coaching with Paul, held to a chef’s standard. Begin with Starter, or choose Ultimate for the complete experience."
             className="mx-auto max-w-3xl"
           >
-            Invest In The Result. <span className="text-gold">Not Another Quick Fix</span>
+            Invest in the Result. <span className="text-gold">Not Another Quick Fix</span>
           </SectionHeading>
           <PricingPlans />
 
@@ -171,9 +207,7 @@ export default function HomePage() {
             <h3 className="text-xl font-black tracking-wide uppercase">Not sure which option is right for you?</h3>
             <p className="mx-auto mt-4 max-w-2xl">You don’t have to figure it out alone.</p>
             <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${btnGold} sheen`}>
-                Book a Free Strategy Call
-              </a>
+              <StrategyCallButton />
               <AskAboutPlan
                 plan="not-sure"
                 className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-gold-deep px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-gold-deep transition hover:bg-gold-deep hover:text-white"
@@ -189,7 +223,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="promise" className="bg-ivory px-3 py-12 sm:px-8 sm:py-[70px]">
+      <section id="faq" className="bg-ivory py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading kicker="FAQ" className="mx-auto max-w-3xl">
+              Before You <span className="text-gold">Book</span>
+            </SectionHeading>
+          </Reveal>
+          <Faq />
+          <div className="mt-10 text-center">
+            <StrategyCallButton />
+          </div>
+        </div>
+      </section>
+
+      <section id="promise" className="bg-ivory px-3 py-12 sm:px-8 sm:py-[70px] lg:scroll-mt-16 lg:py-10">
         {/* Phones get a scroll-driven slide show. Everyone else, and anyone who prefers reduced motion, gets the card. */}
         <div className="md:hidden motion-reduce:hidden">
           <PromiseSlides />
@@ -214,7 +262,7 @@ export default function HomePage() {
                 className="absolute z-20 overflow-hidden rounded-b-[1.35rem] bg-black sm:rounded-b-[1.6rem]"
                 style={{ left: "6%", right: "6%", top: "5%", bottom: "2.5%" }}
               >
-                <video
+                <LazyVideo
                   className="absolute inset-x-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 bg-black object-cover"
                   src="/mff/Hero.mp4"
                   poster="/mff/fallback.webp"
@@ -224,7 +272,7 @@ export default function HomePage() {
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                 />
               </div>
               <img
@@ -298,8 +346,8 @@ export default function HomePage() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#FAFAFA]/65" />
         <div className="relative mx-auto w-full max-w-3xl px-5 text-center sm:px-8">
           <Reveal from="pop">
-            <SectionHeading kicker="Start with the free guide">
-              High protein <span className="text-gold">Indian vegan</span> recipe book
+            <SectionHeading kicker="Start With the Free Guide">
+              High-Protein <span className="text-gold">Indian Vegan</span> Recipe Book
             </SectionHeading>
           </Reveal>
           <Reveal delay={160}>
@@ -332,7 +380,7 @@ export default function HomePage() {
             </div>
             <div className="relative -mt-16 p-7 pt-0 sm:p-9 sm:pt-0 lg:mt-0 lg:pt-9">
             <h2 className="text-3xl leading-tight font-black text-balance sm:text-4xl lg:text-[1.7rem]">
-              Ready To Feel Your Best, <span className="text-gold-2 whitespace-nowrap">In Body &amp; In Life?</span>
+              Ready to Feel Your Best, <span className="text-gold-2 whitespace-nowrap">in Body &amp; in Life?</span>
             </h2>
             <ul className="mt-6 space-y-2.5">
               {[
@@ -420,7 +468,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="font-bold text-gold-2 underline decoration-gold-2/50 underline-offset-4 hover:decoration-gold-2"
               >
-                Book a free strategy call
+                {site.strategyCallLabel}
               </a>
               .
             </p>
