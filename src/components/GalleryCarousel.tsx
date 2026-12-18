@@ -53,9 +53,9 @@ export function GalleryCarousel({ items }: { items: readonly Item[] }) {
             key={item.before}
             className="w-[84%] shrink-0 snap-center overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm sm:w-auto"
           >
-            <Image src="/mff/1000065805-1.webp" alt="" width={1024} height={134} className="h-auto w-full" />
+            <Image src="/mff/1000065805-1.webp" alt="" width={1024} height={134} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 84vw" className="h-auto w-full" />
             <BeforeAfter before={item.before} after={item.after} alt="MFF client before and after transformation" />
-            <Image src={item.banner} alt="" width={1024} height={260} className="h-auto w-full" />
+            <Image src={item.banner} alt="" width={1024} height={260} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 84vw" className="h-auto w-full" />
           </article>
         ))}
         <aside className="flex w-[84%] shrink-0 snap-center flex-col items-center justify-center gap-4 rounded-2xl bg-forge p-6 text-center text-white ring-1 ring-gold/60 sm:hidden">

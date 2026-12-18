@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { site } from "@/lib/site";
 
 /** `name` and `result` are optional: with neither, the video stands on its own with no caption. */
-export type TestimonialVideo = { src: string; name?: string; result?: string };
+export type TestimonialVideo = { src: string; poster?: string; name?: string; result?: string };
 
 export function TestimonialVideos({ items }: { items: readonly TestimonialVideo[] }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -45,12 +45,13 @@ export function TestimonialVideos({ items }: { items: readonly TestimonialVideo[
             <video
               className="absolute inset-0 h-full w-full bg-black object-cover"
               src={item.src}
+              poster={item.poster}
               aria-label={item.name ? `${item.name} testimonial video` : `Client testimonial video ${index + 1}`}
               controls
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
             />
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gold-2" />
           </div>

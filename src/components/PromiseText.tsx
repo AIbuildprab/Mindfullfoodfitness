@@ -38,7 +38,7 @@ export function PromiseText() {
   const r = (delay: number) => rise(on, delay);
 
   return (
-    <div ref={root} className="bg-forge relative z-10 overflow-hidden px-6 py-10 text-white sm:px-[52px] sm:py-[56px]">
+    <div ref={root} className="bg-forge relative z-10 overflow-hidden px-6 py-10 text-white sm:px-[52px] sm:py-[56px] lg:px-10 lg:py-7">
       <span aria-hidden className="pointer-events-none absolute -top-6 -right-4 text-[15rem] leading-none font-black text-gold-2/[0.06] select-none">
         MFF
       </span>
@@ -47,26 +47,26 @@ export function PromiseText() {
         <span className="h-px w-10 bg-gradient-to-r from-gold-2 to-transparent" />
         <span className="text-[11px] font-semibold tracking-[0.3em] text-white/60 uppercase">Our standard</span>
       </div>
-      <h2 className={`mt-3 text-3xl leading-tight font-bold sm:text-4xl ${r(60).className}`} style={r(60).style}>
+      <h2 className={`mt-2 text-3xl leading-tight font-bold sm:text-4xl lg:text-[2rem] ${r(60).className}`} style={r(60).style}>
         The MFF <span className="text-gold-2">Promise</span>
       </h2>
 
-      <p className={`mt-5 max-w-xl text-xl leading-snug font-extrabold ${r(140).className}`} style={r(140).style}>
+      <p className={`mt-5 max-w-xl text-xl leading-snug font-extrabold lg:mt-3 lg:text-lg ${r(140).className}`} style={r(140).style}>
         This isn’t about <Struck on={on} delay={700}>quick fixes,</Struck> <Struck on={on} delay={1000}>trends,</Struck> or{" "}
         <Struck on={on} delay={1300}>six-week plans.</Struck>
       </p>
-      <p className={`mt-3 max-w-xl leading-relaxed text-white/85 ${r(240).className}`} style={r(240).style}>
+      <p className={`mt-3 max-w-xl leading-relaxed text-white/85 lg:mt-2 lg:text-[15px] ${r(240).className}`} style={r(240).style}>
         <Body text={promiseCopy.body} />
       </p>
 
-      <p className={`mt-6 text-sm font-bold tracking-[0.18em] text-gold-2 uppercase ${r(340).className}`} style={r(340).style}>
+      <p className={`mt-6 text-sm font-bold tracking-[0.18em] lg:mt-4 text-gold-2 uppercase ${r(340).className}`} style={r(340).style}>
         {promiseCopy.learn}
       </p>
-      <ul className="mt-3 grid gap-2.5">
+      <ul className="mt-3 grid gap-2.5 lg:mt-2 lg:gap-2">
         {promisePoints.map((item, i) => (
           <li
             key={item}
-            className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 ${r(420 + i * 130).className}`}
+            className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 lg:py-2 ${r(420 + i * 130).className}`}
             style={r(420 + i * 130).style}
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-2/10 text-gold-2 ring-1 ring-gold-2/60">
@@ -81,7 +81,7 @@ export function PromiseText() {
       </ul>
 
       <div
-        className={`relative mt-6 overflow-hidden rounded-2xl border border-gold-2/60 bg-gradient-to-br from-gold-deep/40 via-gold/10 to-transparent p-5 shadow-[0_10px_34px_-12px_rgba(196,173,98,0.5)] ${r(860).className}`}
+        className={`relative mt-6 overflow-hidden rounded-2xl border border-gold-2/60 lg:mt-4 bg-gradient-to-br from-gold-deep/40 via-gold/10 to-transparent p-5 lg:p-4 shadow-[0_10px_34px_-12px_rgba(196,173,98,0.5)] ${r(860).className}`}
         style={r(860).style}
       >
         <span aria-hidden className="absolute -top-3 right-4 text-7xl leading-none font-black text-gold-2/25">”</span>

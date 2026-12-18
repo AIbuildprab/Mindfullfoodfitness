@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { AskAboutPlan } from "@/components/AskAboutPlan";
-import { btnGold } from "@/components/Brand";
+import { StrategyCallButton } from "@/components/StrategyCallButton";
 import { site } from "@/lib/site";
 
 const GoogleG = () => (
@@ -29,18 +28,6 @@ const Stars = () => (
     ★★★★★
   </span>
 );
-
-const proof = [
-  { value: "Michelin", label: "Star kitchen experience", icon: <span aria-hidden>👨‍🍳</span>, extra: null },
-  { value: "1:1", label: "Personal coaching, online or in Leicester", icon: <span aria-hidden>🎯</span>, extra: null },
-  { value: String(site.established), label: "Coaching clients since", icon: <span aria-hidden>📅</span>, extra: null },
-  {
-    value: String(site.reviewsCount),
-    label: "Five-star Google reviews",
-    icon: <GoogleG />,
-    extra: <VerifiedBadge />,
-  },
-] as const;
 
 /** Hand-drawn gold line icons for the ticker, so they match the brand instead of the system emoji set. */
 function LineIcon({ children }: { children: React.ReactNode }) {
@@ -107,6 +94,21 @@ function TickerRun({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
+const ChefHatIcon = () => (
+  <LineIcon>
+    <path d="M7.5 19v-4.3a3.8 3.8 0 0 1-1.3-7 4.6 4.6 0 0 1 8.3-1.4 3.8 3.8 0 0 1 3.3 5.4 3.8 3.8 0 0 1-1.8 3V19z" />
+    <path d="M7.5 16.8h9" />
+  </LineIcon>
+);
+
+/** The desktop proof points: one gold line icon, a big figure and a small caption each. */
+const proof = [
+  { value: "Michelin", label: "Star kitchen experience", icon: <ChefHatIcon />, stars: true },
+  { value: "1:1", label: "Personal coaching, online or in Leicester", icon: <OneToOneIcon />, stars: false },
+  { value: String(site.established), label: "Coaching clients since", icon: <CalendarIcon />, stars: false },
+  { value: String(site.reviewsCount), label: "Five-star Google reviews", icon: <GoogleG />, stars: false, verified: true },
+] as const;
+
 /** One pass of the desktop proof bar. It repeats the four points twice so a single run is always wider than the screen. */
 function StatRun({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -117,28 +119,30 @@ function StatRun({ hidden = false }: { hidden?: boolean }) {
           return (
             <li key={`${copy}-${item.label}`} className="flex shrink-0 items-center">
               <div
-                className={`relative flex items-center gap-3 overflow-hidden whitespace-nowrap ${
+                className={`relative flex items-center gap-3.5 overflow-hidden whitespace-nowrap ${
                   featured
-                    ? "ticker-featured rounded-full border border-gold-2/70 bg-gradient-to-r from-gold-deep/60 via-gold/25 to-transparent py-1.5 pr-6 pl-2 shadow-[0_0_30px_-6px_rgba(196,173,98,0.55)]"
-                    : "px-2"
+                    ? "ticker-featured rounded-full border border-gold-2/60 bg-gradient-to-r from-gold-deep/50 via-gold/15 to-transparent py-1.5 pr-7 pl-1.5 shadow-[0_0_28px_-8px_rgba(196,173,98,0.6)]"
+                    : "px-1"
                 }`}
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-xl ring-1 ring-gold-2/60">{item.icon}</span>
-                <span className="flex flex-col">
-                  <span className="flex items-center gap-2 text-[1.4rem] leading-none font-black text-white">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-b from-gold-2/20 to-black/40 ring-1 ring-gold-2/60 [&_svg]:size-5">
+                  {item.icon}
+                </span>
+                <span className="flex flex-col gap-1">
+                  <span className="flex items-center gap-2 bg-gradient-to-b from-white via-white to-gold-2 bg-clip-text text-[1.55rem] leading-none font-black tracking-tight text-transparent">
                     {item.value}
-                    {item.extra}
+                    {"verified" in item ? <VerifiedBadge /> : null}
+                    {item.stars ? <span className="bg-none text-[10px] tracking-[0.25em] text-gold-2 [-webkit-text-fill-color:var(--color-gold-2)]">★★★</span> : null}
                   </span>
-                  <span className="mt-1 flex items-center gap-2 font-[family-name:var(--font-open-sans)] text-[10px] font-medium tracking-[0.12em] text-white/75 uppercase">
+                  <span className="flex items-center gap-2 font-[family-name:var(--font-open-sans)] text-[10px] font-semibold tracking-[0.16em] text-white/70 uppercase">
                     {item.label}
-                    {item.extra ? <Stars /> : null}
+                    {"verified" in item ? <Stars /> : null}
                   </span>
                 </span>
               </div>
-              <span aria-hidden className="mx-8 flex items-center gap-2.5 text-gold-2/80">
-                <span className="h-px w-6 bg-gradient-to-r from-transparent to-gold-2/60" />
-                <span className="size-1.5 rotate-45 bg-gold-2" />
-                <span className="h-px w-6 bg-gradient-to-l from-transparent to-gold-2/60" />
+              <span aria-hidden className="mx-9 flex h-9 items-center">
+                <span className="h-full w-px bg-gradient-to-b from-transparent via-gold-2/60 to-transparent" />
+                <span className="-ml-[3px] size-1.5 rotate-45 bg-gold-2" />
               </span>
             </li>
           );
@@ -209,33 +213,26 @@ export function HeroMotion() {
         className="hero-glow pointer-events-none absolute -right-24 top-1/4 h-[28rem] w-[28rem] rounded-full bg-gold/20 blur-[120px]"
       />
 
-      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col px-4 pb-8 max-sm:flex-1 max-sm:justify-end max-sm:pb-4 lg:min-h-[calc(100dvh-2.25rem-150px-4.5rem)] lg:pb-10">
+      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col px-4 pb-8 max-sm:flex-1 max-sm:justify-end max-sm:pb-4 lg:min-h-[calc(100dvh-2.25rem-150px-5rem)] lg:pb-10">
         <div className="hero-pop mx-auto max-w-3xl text-center lg:mx-0 lg:max-w-[600px] lg:text-left">
           <p className="font-[family-name:var(--font-open-sans)] text-[13px] font-semibold tracking-[0.22em] text-white/70 uppercase max-sm:hidden max-lg:mx-auto max-lg:inline-flex max-lg:items-center max-lg:gap-2 max-lg:rounded-full max-lg:border max-lg:border-gold-2/40 max-lg:bg-black/40 max-lg:px-3.5 max-lg:py-1.5 max-lg:text-[11px] max-lg:tracking-[0.14em] max-lg:backdrop-blur-sm sm:max-lg:text-xs">
             <span aria-hidden className="size-1.5 rounded-full bg-gold-2 shadow-[0_0_8px_var(--color-gold-2)] lg:hidden" />
             <span>Michelin-kitchen chef turned coach · Online &amp; Leicester</span>
           </p>
-          <h1 className="hero-gold-in hero-title mt-3 text-balance max-lg:mt-4 max-sm:mt-0 text-[38px] leading-[1.08] font-black sm:text-[48px] lg:text-[64px] lg:leading-[1.05]">
-            The Last Coach You&apos;ll Ever Need
+          <h1 className="hero-gold-in hero-title mt-3 text-balance max-lg:mt-4 max-sm:mt-0 text-[32px] leading-[1.1] font-black sm:text-[44px] lg:text-[54px] lg:leading-[1.06]">
+            Fat loss for people 35+, with real food. No crash diets.
           </h1>
           <p className="hero-pop-up hero-lede mx-auto mt-4 max-w-[520px] sm:mt-5 font-[family-name:var(--font-open-sans)] text-[15px] leading-6 text-white/90 sm:text-[18px] sm:leading-7 lg:mx-0">
-            Expert 1:1 coaching in mindset, nutrition and training, delivered with the precision of a Michelin kitchen.
-            I&rsquo;ll help you transform your body, then teach you to keep it.
+            1:1 coaching from Paul McGann, ex-chef. Eat food you actually enjoy, train with a plan, and lose fat without
+            giving up your life.
           </p>
-          <div className="hero-cta mt-6 flex gap-2.5 max-sm:flex-row sm:mt-7 sm:justify-center lg:justify-start">
-            <AskAboutPlan
-              plan="not-sure"
-              message="Hi Paul, I'd like to know how MFF coaching could work for me. A bit about my goals: "
-              className={`${btnGold} max-sm:flex-[1.5] sm:w-auto`}
-            >
-              Start Your Enquiry
-            </AskAboutPlan>
+          <div className="hero-cta mt-6 flex flex-col items-center gap-1 sm:mt-7 lg:items-start">
+            <StrategyCallButton tone="dark" className="w-full sm:w-auto" />
             <a
               href="#pricing"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-white/70 bg-transparent px-6 py-2.5 max-sm:flex-1 max-sm:px-3 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-white transition hover:border-white hover:bg-white hover:text-black sm:w-auto"
+              className="inline-flex min-h-11 items-center font-[family-name:var(--font-open-sans)] text-sm font-medium text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
             >
-              <span className="max-sm:hidden">See the Packages</span>
-              <span className="sm:hidden">Packages</span>
+              See the Packages
             </a>
           </div>
         </div>
@@ -276,7 +273,7 @@ export function HeroMotion() {
       </div>
 
       {/* Tablets and desktops: the four proof points live in one slow moving bar along the foot of the hero. Hover pauses it. */}
-      <div className="hero-pop-up ticker-mask ticker-pause relative hidden h-[4.5rem] items-center overflow-hidden border-t border-gold-2/25 bg-gradient-to-b from-black/50 to-black/80 backdrop-blur-sm sm:flex">
+      <div className="hero-pop-up ticker-mask ticker-pause relative hidden h-[5rem] items-center overflow-hidden border-t border-gold-2/30 bg-gradient-to-b from-black/60 to-black/90 backdrop-blur-sm sm:flex">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-2/70 to-transparent" />
         <div className="ticker-track flex w-max" style={{ animationDuration: "70s" }}>
           <StatRun />

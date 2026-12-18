@@ -8,6 +8,8 @@ export const site = {
     "No gimmicks. No guesswork. Expert coaching, real food, smart training and the knowledge to own your results for life. Online coaching with Paul McGann, plus 1:1 training in Leicester.",
   url: "https://mindfullfoodfitness.com",
   bookingUrl: "https://calendly.com/mff-2018/freestrategycall",
+  /** The one booking button, worded the same everywhere so visitors recognise it as the next step. */
+  strategyCallLabel: "Book my free 30-minute strategy call",
   whatsapp: "https://wa.link/rb80kp",
   instagram: "https://www.instagram.com/paulmcgann_mff",
   facebook: "http://facebook.com/Mindfullfoodandfitness",
@@ -27,10 +29,10 @@ export const site = {
 
 export const nav = [
   { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
+  { href: "/#reviews", id: "reviews", label: "Reviews" },
+  { href: "/#gallery", id: "gallery", label: "Gallery" },
   { href: "/#programme", id: "programme", label: "The Programme" },
   { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
-  { href: "/#gallery", id: "gallery", label: "Gallery" },
-  { href: "/#reviews", id: "reviews", label: "Reviews" },
   { href: "/#pricing", id: "pricing", label: "Pricing" },
   { href: "/#promise", id: "promise", label: "Promise" },
   { href: "/#about", id: "about", label: "About" },
@@ -56,8 +58,8 @@ export const navGroups: readonly NavGroup[] = [
     id: "results-group",
     items: [
       { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
-      { href: "/#gallery", id: "gallery", label: "Gallery" },
       { href: "/#reviews", id: "reviews", label: "Reviews" },
+      { href: "/#gallery", id: "gallery", label: "Gallery" },
     ],
   },
   { label: "Pricing", href: "/#pricing", id: "pricing" },
