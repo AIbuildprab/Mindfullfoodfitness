@@ -161,7 +161,7 @@ export function HeroMotion() {
       {/* Paul, shot against a dark wall: the photo's own background melts into the page so there is no hard edge. */}
       <div
         aria-hidden
-        className="hero-photo hero-photo-box absolute inset-x-0 top-0 h-[58svh] max-lg:top-9 max-lg:h-[46svh] max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_70px)] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[56%]"
+        className="hero-photo hero-photo-box absolute inset-x-0 top-0 h-[58svh] max-lg:top-9 max-lg:h-[46svh] max-sm:h-[56svh] max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_70px)] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[56%]"
       >
         <Image
           src="/mff/download-3-2.webp"
@@ -223,14 +223,17 @@ export function HeroMotion() {
             Fat loss for people 35+, with real food. No crash diets.
           </h1>
           <p className="hero-pop-up hero-lede mx-auto mt-4 max-w-[520px] sm:mt-5 font-[family-name:var(--font-open-sans)] text-[15px] leading-6 text-white/90 sm:text-[18px] sm:leading-7 lg:mx-0">
-            1:1 coaching from Paul McGann, ex-chef. Eat food you actually enjoy, train with a plan, and lose fat without
-            giving up your life.
+            <span className="sm:hidden">1:1 coaching from Paul McGann, ex-chef. Lose fat without giving up food you love.</span>
+            <span className="max-sm:hidden">
+              1:1 coaching from Paul McGann, ex-chef. Eat food you actually enjoy, train with a plan, and lose fat
+              without giving up your life.
+            </span>
           </p>
           <div className="hero-cta mt-6 flex flex-col items-center gap-1 sm:mt-7 lg:items-start">
             <StrategyCallButton tone="dark" className="w-full sm:w-auto" />
             <a
               href="#pricing"
-              className="inline-flex min-h-11 items-center font-[family-name:var(--font-open-sans)] text-sm font-medium text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
+              className="inline-flex min-h-11 items-center max-sm:hidden font-[family-name:var(--font-open-sans)] text-sm font-medium text-white/75 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
             >
               See the Packages
             </a>
@@ -244,8 +247,8 @@ export function HeroMotion() {
           </div>
         </div>
 
-        {/* Phones: a gold seam, a scroll cue and rings rising from the bottom edge fill the dark space under the ticker. */}
-        <div aria-hidden className="hero-cue mt-6 flex flex-col items-center sm:hidden">
+        {/* Phones: a gold seam and a scroll cue sit under the ticker, with rings rising from the bottom edge. */}
+        <div aria-hidden className="hero-cue mt-4 flex flex-col items-center sm:hidden">
           <span className="flex w-full items-center gap-3">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-2/60" />
             <span className="size-1.5 rotate-45 bg-gold-2" />
