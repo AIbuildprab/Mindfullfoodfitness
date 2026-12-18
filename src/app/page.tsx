@@ -28,11 +28,77 @@ export default function HomePage() {
       <section id="who-for" className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
-            <SectionHeading kicker="Who This Is For" lede={whoItsFor.lede} className="mx-auto max-w-3xl">
+            <SectionHeading
+              kicker="Who This Is For"
+              lede={
+                <>
+                  <span className="md:hidden">For men and women 35+ who want to lose fat and build muscle, with real food.</span>
+                  <span className="max-md:hidden">{whoItsFor.lede}</span>
+                </>
+              }
+              className="mx-auto max-w-3xl"
+            >
               Built for People <span className="text-gold">35 and Over</span>
             </SectionHeading>
           </Reveal>
-          <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+          {/* Phones: one dark panel. A 35+ medallion, ticks that pop in down a drawn line, then what it is not for. */}
+          <Reveal className="mt-8 md:hidden">
+            <div className="relative overflow-hidden rounded-3xl bg-[#0b0b0c] px-5 pt-8 pb-6 text-white shadow-[0_18px_50px_rgba(0,0,0,0.25)] ring-1 ring-gold-2/30">
+              <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 size-56 -translate-x-1/2 rounded-full bg-gold/25 blur-3xl" />
+
+              <div className="relative flex flex-col items-center text-center">
+                <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
+                  <span aria-hidden className="who-ring absolute inset-0 rounded-full border-2 border-dashed border-gold-2/60" />
+                  <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-gradient-to-b from-gold-2 to-gold-deep text-[28px] leading-none font-black text-black">
+                    35+
+                  </span>
+                </div>
+                <p className="mt-4 text-xs font-bold tracking-[0.16em] text-gold-2 uppercase">Sound like you?</p>
+                <p className="mt-1.5 text-2xl leading-tight font-extrabold">This is for you if&hellip;</p>
+              </div>
+
+              <ul className="relative mt-8">
+                {whoItsFor.points.map((point, i) => (
+                  <li key={point.title} className="relative flex gap-4 pb-7 last:pb-0">
+                    {i < whoItsFor.points.length - 1 ? (
+                      <span
+                        aria-hidden
+                        style={{ "--d": `${450 + i * 350}ms` } as React.CSSProperties}
+                        className="who-line absolute top-10 -bottom-0.5 left-[15.5px] w-px bg-gradient-to-b from-gold-2 to-gold-2/20"
+                      />
+                    ) : null}
+                    <span
+                      aria-hidden
+                      style={{ "--d": `${250 + i * 350}ms` } as React.CSSProperties}
+                      className="who-tick relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-deep text-sm leading-none font-black text-white ring-4 ring-[#0b0b0c]"
+                    >
+                      ✓
+                    </span>
+                    <div className="min-w-0 pt-0.5">
+                      <h3 className="text-base leading-snug font-extrabold">{point.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-white/70">{point.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="relative mt-7 rounded-2xl bg-white/[0.05] p-4 ring-1 ring-white/10">
+                <p className="text-xs font-bold tracking-[0.16em] text-white/60 uppercase">Not for you if you want</p>
+                <ul className="mt-3 space-y-2.5">
+                  {whoItsFor.notForChips.map((chip) => (
+                    <li key={chip} className="flex items-center gap-3 text-[15px] text-white/80">
+                      <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs leading-none text-white/70">
+                        ✕
+                      </span>
+                      <span className="line-through decoration-white/35">{chip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Reveal>
+
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-4 max-md:hidden md:grid-cols-3">
             {whoItsFor.points.map((point, i) => (
               <li key={point.title}>
                 <Reveal delay={i * 80} className="h-full">
@@ -47,7 +113,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-center text-sm font-semibold text-neutral-600">{whoItsFor.notFor}</p>
+          <p className="mt-6 text-center text-sm font-semibold text-neutral-600 max-md:hidden">{whoItsFor.notFor}</p>
         </div>
       </section>
 
