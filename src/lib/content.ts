@@ -333,10 +333,10 @@ export const appFeatures = [
 
 /** "Who this is for", near the top. Names the audience plainly so the right people stay and the wrong people leave. */
 export const whoItsFor = {
-  lede: "Men and women aged 35 and over who want to lose fat and build muscle, without crash diets and without giving up real food.",
+  lede: "Men and women who want to lose fat and build muscle, without crash diets and without giving up real food.",
   points: [
     {
-      title: "You’re 35 or over",
+      title: "Your life is busy and your body has changed",
       text: "Your plan is built around your real week, your energy and your recovery, not a twenty-year-old’s routine.",
     },
     {

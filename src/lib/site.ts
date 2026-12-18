@@ -28,14 +28,15 @@ export const site = {
 } as const;
 
 export const nav = [
+  { href: "/#gallery", id: "gallery", label: "Gallery" },
   { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
   { href: "/#reviews", id: "reviews", label: "Reviews" },
-  { href: "/#gallery", id: "gallery", label: "Gallery" },
+  { href: "/#about", id: "about", label: "About" },
   { href: "/#programme", id: "programme", label: "The Programme" },
   { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
+  { href: "/#app", id: "app", label: "The App" },
   { href: "/#pricing", id: "pricing", label: "Pricing" },
   { href: "/#promise", id: "promise", label: "Promise" },
-  { href: "/#about", id: "about", label: "About" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ] as const;
 
@@ -46,23 +47,14 @@ export type NavGroup =
 
 export const navGroups: readonly NavGroup[] = [
   {
-    label: "Programme",
-    id: "programme-group",
-    items: [
-      { href: "/#programme", id: "programme", label: "The Programme" },
-      { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
-        ],
-  },
-  {
     label: "Results",
     id: "results-group",
     items: [
+      { href: "/#gallery", id: "gallery", label: "Gallery" },
       { href: "/#testimonials", id: "testimonials", label: "Client Stories" },
       { href: "/#reviews", id: "reviews", label: "Reviews" },
-      { href: "/#gallery", id: "gallery", label: "Gallery" },
     ],
   },
-  { label: "Pricing", href: "/#pricing", id: "pricing" },
   {
     label: "About",
     id: "about-group",
@@ -71,5 +63,15 @@ export const navGroups: readonly NavGroup[] = [
       { href: "/#promise", id: "promise", label: "Our Promise" },
     ],
   },
+  {
+    label: "Programme",
+    id: "programme-group",
+    items: [
+      { href: "/#programme", id: "programme", label: "The Programme" },
+      { href: "/#mff-nutrition", id: "mff-nutrition", label: "MFF Nutrition" },
+      { href: "/#app", id: "app", label: "The App" },
+    ],
+  },
+  { label: "Pricing", href: "/#pricing", id: "pricing" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ];
