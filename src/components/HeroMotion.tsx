@@ -220,9 +220,12 @@ export function HeroMotion() {
             <span>Michelin-kitchen chef turned coach · Online &amp; Leicester</span>
           </p>
           <h1 className="hero-gold-in hero-title mt-3 text-balance max-lg:mt-4 max-sm:mt-0 text-[32px] leading-[1.1] font-black sm:text-[44px] lg:text-[54px] lg:leading-[1.06]">
-            Fat loss for people 35+, with real food. No crash diets.
+            LOOK BETTER IN YOUR 40s THAN YOU DID IN YOUR 20s.
           </h1>
-          <p className="hero-pop-up hero-lede mx-auto mt-4 max-w-[520px] sm:mt-5 font-[family-name:var(--font-open-sans)] text-[15px] leading-6 text-white/90 sm:text-[18px] sm:leading-7 lg:mx-0">
+          <p className="hero-pop-up mt-3 text-lg leading-snug font-extrabold text-balance text-gold-2 sm:mt-4 sm:text-2xl">
+            Lose body fat. Build muscle. Transform your health.
+          </p>
+          <p className="hero-pop-up hero-lede mx-auto mt-3 max-w-[520px] sm:mt-4 font-[family-name:var(--font-open-sans)] text-[15px] leading-6 text-white/90 sm:text-[18px] sm:leading-7 lg:mx-0">
             <span className="sm:hidden">1:1 coaching from Paul McGann, ex-chef. Lose fat without giving up food you love.</span>
             <span className="max-sm:hidden">
               1:1 coaching from Paul McGann, ex-chef. Eat food you actually enjoy, train with a plan, and lose fat

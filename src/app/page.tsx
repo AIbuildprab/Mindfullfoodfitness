@@ -17,13 +17,149 @@ import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { StrategyCallButton } from "@/components/StrategyCallButton";
 import { Roadmap } from "@/components/Roadmap";
 import { TestimonialVideos } from "@/components/TestimonialVideos";
-import { gallery, howItWorks, nutritionPoints, testimonialVideos, whoItsFor } from "@/lib/content";
+import { appFeatures, gallery, howItWorks, nutritionPoints, testimonialVideos, whoItsFor } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default function HomePage() {
   return (
     <>
       <HeroMotion />
+
+      <section id="gallery" className="bg-ivory py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <SectionHeading kicker="Gallery">
+            Transformations <span className="text-gold">Gallery</span>
+          </SectionHeading>
+          <GalleryCarousel items={gallery} />
+        </div>
+      </section>
+
+      <section id="testimonials" className="bg-cream py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              kicker="Client Stories"
+              lede={`A few of the many people I’ve coached, in their own words. There are more stories on Instagram and ${site.reviewsCount} five-star Google reviews below.`}
+              className="mx-auto max-w-3xl"
+            >
+              Real Clients. <span className="text-gold">Real Results</span>
+            </SectionHeading>
+          </Reveal>
+          <TestimonialVideos items={testimonialVideos} />
+        </div>
+      </section>
+
+      <section id="reviews" className="relative overflow-hidden bg-[#202020] py-10 text-white sm:py-[70px]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-80"
+          style={{
+            backgroundImage: "url(/mff/reviews-bg.svg)",
+            backgroundRepeat: "repeat",
+            backgroundPosition: "center",
+            backgroundSize: "600px",
+          }}
+        />
+        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+          <SectionHeading tone="dark">
+            What <span className="text-gold">Clients Say</span>
+          </SectionHeading>
+          <a
+            href={site.googleReviews}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 hidden min-h-11 items-center justify-center text-center text-sm text-white/80 hover:text-white sm:flex"
+          >
+            {site.reviewsCount} five-star reviews on Google
+          </a>
+          <ReviewCarousel />
+        </div>
+      </section>
+
+      <section id="about" className="bg-cream py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
+          <Reveal from="left" className="relative mx-auto w-full max-w-md">
+            <div className="relative mx-auto h-[528px] w-[252px] sm:h-[624px] sm:w-[298px]">
+              <div
+                aria-hidden
+                className="absolute z-0 rounded-[1.6rem] bg-black sm:rounded-[1.85rem]"
+                style={{ left: "4.5%", right: "4.5%", top: "1.4%", bottom: "1.4%" }}
+              />
+              <div
+                className="absolute z-20 overflow-hidden rounded-b-[1.35rem] bg-black sm:rounded-b-[1.6rem]"
+                style={{ left: "6%", right: "6%", top: "5%", bottom: "2.5%" }}
+              >
+                <LazyVideo
+                  className="absolute inset-x-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 bg-black object-cover"
+                  src="/mff/Hero.mp4"
+                  poster="/mff/fallback.webp"
+                  aria-label="Paul McGann introducing Mindfull Food Fitness"
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                />
+              </div>
+              <img
+                src="/mff/iphone-13-e1742838277438.png"
+                alt=""
+                width={332}
+                height={675}
+                className="pointer-events-none absolute inset-0 z-30 h-full w-full"
+              />
+            </div>
+            <div className="rise-ltr absolute top-8 left-0 z-30 flex items-center gap-3 rounded-2xl bg-gold-deep px-4 py-3 text-white shadow-lg sm:top-12">
+              <Image src="/mff/muscle.png" alt="" width={40} height={40} className="h-10 w-10" />
+              <p className="leading-tight">
+                <span className="block text-sm font-black">Michelin-star kitchen experience</span>
+                <span className="mt-1 block text-[11px] font-semibold tracking-wide uppercase">
+                  Coaching since {site.established}
+                </span>
+              </p>
+            </div>
+          </Reveal>
+          <Reveal from="right" className="text-center lg:text-left">
+            <SectionHeading kicker="About Paul" align="split">
+              The Story <span className="text-gold">Behind MFF</span>
+            </SectionHeading>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
+              <p>
+                I’m a professional chef with experience in Michelin-star kitchens across Scotland and England, where
+                food, discipline and performance under pressure are the everyday standard. It made me a perfectionist,
+                and I bring the same attention to detail to every client I coach.
+              </p>
+              <p>
+                Then personal loss, and watching my own family struggle with their health, changed how I saw all of
+                it. There had to be a better way. That’s what took me from the kitchen to coaching. Since 2018 I’ve
+                helped clients rebuild their nutrition, energy and body through strategies that fit real life, not a
+                diet you abandon in week six. I work in a set order: mindset first, then nutrition, then training. Get
+                the first two right and the training finally sticks.
+              </p>
+              <p>
+                <strong>My mission is simple:</strong> results that last, without extreme diets or routines you can’t
+                keep.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+              <AskAboutPlan
+                plan="not-sure"
+                message="Hi Paul, I read your story and I'd like to talk about working together. A bit about my goals: "
+                className={`${btnGold} w-full sm:w-auto`}
+              >
+                Get in Touch
+              </AskAboutPlan>
+              <a
+                href="#pricing"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-gold-deep px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-gold-deep transition hover:bg-gold-deep hover:text-white sm:w-auto"
+              >
+                See the Packages
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <section id="who-for" className="bg-ivory py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -32,16 +168,16 @@ export default function HomePage() {
               kicker="Who This Is For"
               lede={
                 <>
-                  <span className="md:hidden">For men and women 35+ who want to lose fat and build muscle, with real food.</span>
+                  <span className="md:hidden">For men and women who want to lose fat and build muscle, with real food.</span>
                   <span className="max-md:hidden">{whoItsFor.lede}</span>
                 </>
               }
               className="mx-auto max-w-3xl"
             >
-              Built for People <span className="text-gold">35 and Over</span>
+              Is This <span className="text-gold">For You?</span>
             </SectionHeading>
           </Reveal>
-          {/* Phones: one dark panel. A 35+ medallion, ticks that pop in down a drawn line, then what it is not for. */}
+          {/* Phones: one dark panel. An MFF medallion, ticks that pop in down a drawn line, then what it is not for. */}
           <Reveal className="mt-8 md:hidden">
             <div className="relative overflow-hidden rounded-3xl bg-[#0b0b0c] px-5 pt-8 pb-6 text-white shadow-[0_18px_50px_rgba(0,0,0,0.25)] ring-1 ring-gold-2/30">
               <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 size-56 -translate-x-1/2 rounded-full bg-gold/25 blur-3xl" />
@@ -49,8 +185,8 @@ export default function HomePage() {
               <div className="relative flex flex-col items-center text-center">
                 <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
                   <span aria-hidden className="who-ring absolute inset-0 rounded-full border-2 border-dashed border-gold-2/60" />
-                  <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-gradient-to-b from-gold-2 to-gold-deep text-[28px] leading-none font-black text-black">
-                    35+
+                  <span className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-gradient-to-b from-gold-2 to-gold-deep text-[22px] leading-none font-black text-black">
+                    MFF
                   </span>
                 </div>
                 <p className="mt-4 text-xs font-bold tracking-[0.16em] text-gold-2 uppercase">Sound like you?</p>
@@ -145,57 +281,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="testimonials" className="bg-ivory py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Reveal>
-            <SectionHeading
-              kicker="Client Stories"
-              lede={`A few of the many people I’ve coached, in their own words. There are more stories on Instagram and ${site.reviewsCount} five-star Google reviews below.`}
-              className="mx-auto max-w-3xl"
-            >
-              Real Clients. <span className="text-gold">Real Results</span>
-            </SectionHeading>
-          </Reveal>
-          <TestimonialVideos items={testimonialVideos} />
-        </div>
-      </section>
-
-      <section id="reviews" className="relative overflow-hidden bg-[#202020] py-10 text-white sm:py-[70px]">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-80"
-          style={{
-            backgroundImage: "url(/mff/reviews-bg.svg)",
-            backgroundRepeat: "repeat",
-            backgroundPosition: "center",
-            backgroundSize: "600px",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-          <SectionHeading tone="dark">
-            What <span className="text-gold">Clients Say</span>
-          </SectionHeading>
-          <a
-            href={site.googleReviews}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-1 hidden min-h-11 items-center justify-center text-center text-sm text-white/80 hover:text-white sm:flex"
-          >
-            {site.reviewsCount} five-star reviews on Google
-          </a>
-          <ReviewCarousel />
-        </div>
-      </section>
-
-      <section id="gallery" className="bg-ivory py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <SectionHeading kicker="Gallery">
-            Transformations <span className="text-gold">Gallery</span>
-          </SectionHeading>
-          <GalleryCarousel items={gallery} />
-        </div>
-      </section>
-
       <section id="programme" className="bg-forge py-14 text-white sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
@@ -251,6 +336,41 @@ export default function HomePage() {
               By the end you can plan, cook and adjust your own food. That’s the part that means you never need a coach
               again.
             </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="app" className="bg-ivory py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <Reveal from="up" className="text-center lg:text-left">
+            <SectionHeading
+              kicker="The MFF App"
+              align="split"
+              lede="Your plan, your training and your progress in one place on your phone, so nothing about your coaching gets lost between check-ins."
+            >
+              Your Coaching, <span className="text-gold">In Your Pocket</span>
+            </SectionHeading>
+            <ul className="mx-auto mt-8 max-w-xl space-y-3 text-left lg:mx-0">
+              {appFeatures.map((feature) => (
+                <li key={feature} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5">
+                  <span aria-hidden className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-gold-deep text-sm leading-none font-black text-white">
+                    ✓
+                  </span>
+                  <span className="font-semibold text-neutral-800">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal from="right" delay={80} className="mx-auto w-full max-w-[280px] sm:max-w-[320px]">
+            {/* Stand-in screenshot from the current app. Swap this file (or the src) for the new app's screens when they are ready. */}
+            <Image
+              src="/app/app-programs.webp"
+              alt="The MFF app showing a list of training programmes"
+              width={1356}
+              height={2536}
+              sizes="(min-width: 640px) 320px, 280px"
+              className="h-auto w-full drop-shadow-[0_24px_40px_rgba(0,0,0,0.25)]"
+            />
           </Reveal>
         </div>
       </section>
@@ -312,91 +432,6 @@ export default function HomePage() {
         <PromiseCard>
           <PromiseText />
         </PromiseCard>
-        </div>
-      </section>
-
-      <section id="about" className="bg-cream py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2">
-          <Reveal from="left" className="relative mx-auto w-full max-w-md">
-            <div className="relative mx-auto h-[528px] w-[252px] sm:h-[624px] sm:w-[298px]">
-              <div
-                aria-hidden
-                className="absolute z-0 rounded-[1.6rem] bg-black sm:rounded-[1.85rem]"
-                style={{ left: "4.5%", right: "4.5%", top: "1.4%", bottom: "1.4%" }}
-              />
-              <div
-                className="absolute z-20 overflow-hidden rounded-b-[1.35rem] bg-black sm:rounded-b-[1.6rem]"
-                style={{ left: "6%", right: "6%", top: "5%", bottom: "2.5%" }}
-              >
-                <LazyVideo
-                  className="absolute inset-x-0 top-1/2 aspect-[9/16] w-full -translate-y-1/2 bg-black object-cover"
-                  src="/mff/Hero.mp4"
-                  poster="/mff/fallback.webp"
-                  aria-label="Paul McGann introducing Mindfull Food Fitness"
-                  controls
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                />
-              </div>
-              <img
-                src="/mff/iphone-13-e1742838277438.png"
-                alt=""
-                width={332}
-                height={675}
-                className="pointer-events-none absolute inset-0 z-30 h-full w-full"
-              />
-            </div>
-            <div className="rise-ltr absolute top-8 left-0 z-30 flex items-center gap-3 rounded-2xl bg-gold-deep px-4 py-3 text-white shadow-lg sm:top-12">
-              <Image src="/mff/muscle.png" alt="" width={40} height={40} className="h-10 w-10" />
-              <p className="leading-tight">
-                <span className="block text-sm font-black">Michelin-star kitchen experience</span>
-                <span className="mt-1 block text-[11px] font-semibold tracking-wide uppercase">
-                  Coaching since {site.established}
-                </span>
-              </p>
-            </div>
-          </Reveal>
-          <Reveal from="right" className="text-center lg:text-left">
-            <SectionHeading kicker="About Paul" align="split">
-              The Story <span className="text-gold">Behind MFF</span>
-            </SectionHeading>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-neutral-700">
-              <p>
-                I’m a professional chef with experience in Michelin-star kitchens across Scotland and England, where
-                food, discipline and performance under pressure are the everyday standard. It made me a perfectionist,
-                and I bring the same attention to detail to every client I coach.
-              </p>
-              <p>
-                Then personal loss, and watching my own family struggle with their health, changed how I saw all of
-                it. There had to be a better way. That’s what took me from the kitchen to coaching. Since 2018 I’ve
-                helped clients rebuild their nutrition, energy and body through strategies that fit real life, not a
-                diet you abandon in week six. I work in a set order: mindset first, then nutrition, then training. Get
-                the first two right and the training finally sticks.
-              </p>
-              <p>
-                <strong>My mission is simple:</strong> results that last, without extreme diets or routines you can’t
-                keep.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-              <AskAboutPlan
-                plan="not-sure"
-                message="Hi Paul, I read your story and I'd like to talk about working together. A bit about my goals: "
-                className={`${btnGold} w-full sm:w-auto`}
-              >
-                Get in Touch
-              </AskAboutPlan>
-              <a
-                href="#pricing"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-gold-deep px-6 py-2.5 font-[family-name:var(--font-open-sans)] text-[15px] font-medium text-gold-deep transition hover:bg-gold-deep hover:text-white sm:w-auto"
-              >
-                See the Packages
-              </a>
-            </div>
-          </Reveal>
         </div>
       </section>
 
